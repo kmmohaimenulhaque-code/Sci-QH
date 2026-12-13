@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Ayat & Science — Component Stylesheet (Matte Black & Golden Ivory)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* ---------- App Shell & Top Bar ---------- */
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ivory-primary);
+}
+
+.pill-offline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-hairline-strong);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gold-champagne);
+  letter-spacing: 0.03em;
+}
+
+.pill-offline::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-brushed);
+  box-shadow: 0 0 8px var(--gold-brushed);
+}
+
+/* ---------- Desktop 3-Column Layout ---------- */
+.desktop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  .desktop-grid {
+    grid-template-columns: 270px 1fr 310px;
+    padding: 1.5rem 2rem;
+  }
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Search & Filter Pills ---------- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1rem;
+  transition: border-color 0.2s var(--ease-luxury);
+}
+
+.search-bar:focus-within {
+  border-color: var(--gold-brushed);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.search-bar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ivory-primary);
+  font-size: 0.92rem;
+}
+
+.search-bar input::placeholder {
+  color: var(--ivory-muted);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.filter-pill {
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ivory-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-luxury);
+}
+
+.filter-pill.is-active {
+  background: linear-gradient(135deg, #d4af37, #b8922a);
+  color: #0a0a0c;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* ---------- 12-Science Home Grid ---------- */
+.science-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .science-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.science-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s var(--ease-luxury), border-color 0.2s var(--ease-luxury),
+    box-shadow 0.2s var(--ease-luxury);
+}
+
+.science-card:hover,
+.science-card.is-selected {
+  transform: translateY(-2px);
+  border-color: var(--border-hairline-strong);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.science-card__icon {
+  color: var(--gold-brushed);
+  width: 24px;
+  height: 24px;
+}
+
+.science-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ivory-primary);
+}
+
+.science-card__counts {
+  font-size: 0.78rem;
+  color: var(--ivory-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Breadcrumb & Lesson Tree ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ivory-muted);
+  margin-bottom: 0.5rem;
+}
+
+.breadcrumb span.current {
+  color: var(--gold-champagne);
+}
+
+.lesson-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ivory-primary);
+  line-height: 1.15;
+}
+
+/* ---------- Scriptural & Hadith Entry Cards ---------- */
+.entry-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.entry-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ref-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--gold-champagne);
+  background: var(--gold-soft);
+}
+
+.strength-badge {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--ivory-secondary);
+  background: var(--bg-inset);
+}
+
+.arabic-block {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic);
+  font-size: var(--arabic-size);
+  line-height: var(--arabic-line);
+  color: var(--ivory-primary);
+  padding: 0.5rem 0;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-self: flex-start;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem;
+}
+
+.lang-toggle button {
+  background: transparent;
+  border: none;
+  color: var(--ivory-muted);
+  font-size: 0.76rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.lang-toggle button.is-active {
+  background: var(--bg-card-elevated);
+  color: var(--gold-champagne);
+}
+
+.translation-text {
+  font-size: 0.96rem;
+  color: var(--ivory-secondary);
+  line-height: 1.65;
+}
+
+.translation-text.is-bengali {
+  font-family: var(--font-bengali);
+}
+
+.science-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.science-box__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 0.45rem;
+}
+
+.science-box__body {
+  font-size: 0.88rem;
+  color: var(--ivory-secondary);
+}
+
+/* ---------- QR Sequence & Filigree Card ---------- */
+.qr-frame {
+  position: relative;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.qr-canvas-wrap {
+  padding: 0.85rem;
+  background: var(--ivory-primary);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold-brushed);
+}
+
+.qr-progress {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.qr-progress__seg {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card-elevated);
+}
+
+.qr-progress__seg.is-active {
+  background: var(--gold-brushed);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: linear-gradient(135deg, #e5c687, #c9a962);
+  color: #0a0a0c;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.2s var(--ease-luxury);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.07);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline-strong);
+  background: transparent;
+  color: var(--ivory-primary);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* ---------- Mobile Bottom Tab Bar ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.65rem 0.5rem;
+  background: rgba(10, 10, 12, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 1024px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: var(--ivory-muted);
+  font-size: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+}
+
+.bottom-nav button.is-active {
+  color: var(--gold-brushed);
+}

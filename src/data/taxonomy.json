@@ -1,0 +1,975 @@
+{
+  "version": 1,
+  "sciences": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "icon": "atom",
+      "subcategories": [
+        {
+          "id": "mechanics-and-motion",
+          "name": "Mechanics and Motion",
+          "topics": [
+            {
+              "id": "equilibrium-and-balance",
+              "name": "Equilibrium and Balance"
+            },
+            {
+              "id": "force-and-gravity",
+              "name": "Force and Gravity"
+            },
+            {
+              "id": "motion-and-velocity",
+              "name": "Motion and Velocity"
+            }
+          ]
+        },
+        {
+          "id": "light-and-optics",
+          "name": "Light and Optics",
+          "topics": [
+            {
+              "id": "light-and-darkness",
+              "name": "Light and Darkness"
+            },
+            {
+              "id": "reflection-and-shadows",
+              "name": "Reflection and Shadows"
+            },
+            {
+              "id": "vision-and-perception",
+              "name": "Vision and Perception"
+            }
+          ]
+        },
+        {
+          "id": "thermodynamics-and-energy",
+          "name": "Thermodynamics and Energy",
+          "topics": [
+            {
+              "id": "heat-and-fire",
+              "name": "Heat and Fire"
+            },
+            {
+              "id": "phase-transitions",
+              "name": "Phase Transitions"
+            },
+            {
+              "id": "energy-and-work",
+              "name": "Energy and Work"
+            }
+          ]
+        },
+        {
+          "id": "waves-and-matter",
+          "name": "Waves and Matter",
+          "topics": [
+            {
+              "id": "sound-and-acoustics",
+              "name": "Sound and Acoustics"
+            },
+            {
+              "id": "states-of-matter",
+              "name": "States of Matter"
+            },
+            {
+              "id": "subatomic-order-and-measure",
+              "name": "Subatomic Order and Measure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "icon": "flask",
+      "subcategories": [
+        {
+          "id": "water-and-solutions",
+          "name": "Water and Solutions",
+          "topics": [
+            {
+              "id": "properties-of-pure-water",
+              "name": "Properties of Pure Water"
+            },
+            {
+              "id": "salinity-barriers-and-mixing",
+              "name": "Salinity Barriers and Mixing"
+            },
+            {
+              "id": "solvent-cycles",
+              "name": "Solvent Cycles"
+            }
+          ]
+        },
+        {
+          "id": "elements-and-minerals",
+          "name": "Elements and Minerals",
+          "topics": [
+            {
+              "id": "iron-and-metals",
+              "name": "Iron and Metals"
+            },
+            {
+              "id": "clay-and-silicates",
+              "name": "Clay and Silicates"
+            },
+            {
+              "id": "carbon-and-combustibles",
+              "name": "Carbon and Combustibles"
+            }
+          ]
+        },
+        {
+          "id": "chemical-transformation",
+          "name": "Chemical Transformation",
+          "topics": [
+            {
+              "id": "fermentation-and-preservation",
+              "name": "Fermentation and Preservation"
+            },
+            {
+              "id": "oxidation-and-decay",
+              "name": "Oxidation and Decay"
+            },
+            {
+              "id": "purity-and-contamination",
+              "name": "Purity and Contamination"
+            }
+          ]
+        },
+        {
+          "id": "biochemistry-of-sustenance",
+          "name": "Biochemistry of Sustenance",
+          "topics": [
+            {
+              "id": "milk-synthesis",
+              "name": "Milk Synthesis"
+            },
+            {
+              "id": "honey-and-sugar-chemistry",
+              "name": "Honey and Sugar Chemistry"
+            },
+            {
+              "id": "lipids-and-oils",
+              "name": "Lipids and Oils"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "icon": "geometry",
+      "subcategories": [
+        {
+          "id": "number-and-arithmetic",
+          "name": "Number and Arithmetic",
+          "topics": [
+            {
+              "id": "counting-and-place-value",
+              "name": "Counting and Place Value"
+            },
+            {
+              "id": "ratios-and-fractions",
+              "name": "Ratios and Fractions"
+            },
+            {
+              "id": "inheritance-division-algebra",
+              "name": "Inheritance Division Algebra"
+            }
+          ]
+        },
+        {
+          "id": "geometry-and-space",
+          "name": "Geometry and Space",
+          "topics": [
+            {
+              "id": "symmetry-and-proportion",
+              "name": "Symmetry and Proportion"
+            },
+            {
+              "id": "celestial-geometry",
+              "name": "Celestial Geometry"
+            },
+            {
+              "id": "measurement-and-surveying",
+              "name": "Measurement and Surveying"
+            }
+          ]
+        },
+        {
+          "id": "time-and-calendars",
+          "name": "Time and Calendars",
+          "topics": [
+            {
+              "id": "lunar-vs-solar-reckoning",
+              "name": "Lunar vs Solar Reckoning"
+            },
+            {
+              "id": "timekeeping-and-intervals",
+              "name": "Timekeeping and Intervals"
+            },
+            {
+              "id": "periodic-cycles",
+              "name": "Periodic Cycles"
+            }
+          ]
+        },
+        {
+          "id": "logic-and-probability",
+          "name": "Logic and Probability",
+          "topics": [
+            {
+              "id": "reasoning-and-evidence",
+              "name": "Reasoning and Evidence"
+            },
+            {
+              "id": "witness-corroboration",
+              "name": "Witness Corroboration"
+            },
+            {
+              "id": "weighing-uncertainty",
+              "name": "Weighing Uncertainty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "icon": "dna",
+      "subcategories": [
+        {
+          "id": "human-body",
+          "name": "Human Body",
+          "topics": [
+            {
+              "id": "embryology",
+              "name": "Embryology"
+            },
+            {
+              "id": "skeletal-and-muscular-structure",
+              "name": "Skeletal and Muscular Structure"
+            },
+            {
+              "id": "senses-and-skin-receptors",
+              "name": "Senses and Skin Receptors"
+            },
+            {
+              "id": "heart-and-circulation",
+              "name": "Heart and Circulation"
+            }
+          ]
+        },
+        {
+          "id": "genetics-and-reproduction",
+          "name": "Genetics and Reproduction",
+          "topics": [
+            {
+              "id": "pairs-and-sexual-reproduction",
+              "name": "Pairs and Sexual Reproduction"
+            },
+            {
+              "id": "heredity-and-lineage",
+              "name": "Heredity and Lineage"
+            },
+            {
+              "id": "conception-and-development",
+              "name": "Conception and Development"
+            }
+          ]
+        },
+        {
+          "id": "botany-and-plant-life",
+          "name": "Botany and Plant Life",
+          "topics": [
+            {
+              "id": "germination-and-seeds",
+              "name": "Germination and Seeds"
+            },
+            {
+              "id": "pollination-and-fruit",
+              "name": "Pollination and Fruit"
+            },
+            {
+              "id": "photosynthesis-and-greenery",
+              "name": "Photosynthesis and Greenery"
+            }
+          ]
+        },
+        {
+          "id": "zoology-and-animal-behavior",
+          "name": "Zoology and Animal Behavior",
+          "topics": [
+            {
+              "id": "animal-communities",
+              "name": "Animal Communities"
+            },
+            {
+              "id": "social-insects-bees-and-ants",
+              "name": "Social Insects (Bees and Ants)"
+            },
+            {
+              "id": "bird-flight-and-migration",
+              "name": "Bird Flight and Migration"
+            }
+          ]
+        },
+        {
+          "id": "microbiology-and-hygiene",
+          "name": "Microbiology and Hygiene",
+          "topics": [
+            {
+              "id": "invisible-agents-of-disease",
+              "name": "Invisible Agents of Disease"
+            },
+            {
+              "id": "quarantine-and-contagion",
+              "name": "Quarantine and Contagion"
+            },
+            {
+              "id": "handwashing-and-oral-hygiene",
+              "name": "Handwashing and Oral Hygiene"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuroscience",
+      "name": "Neuroscience",
+      "icon": "brain",
+      "subcategories": [
+        {
+          "id": "brain-and-cognition",
+          "name": "Brain and Cognition",
+          "topics": [
+            {
+              "id": "prefrontal-cortex-and-decision-making",
+              "name": "Prefrontal Cortex and Decision-Making"
+            },
+            {
+              "id": "memory-and-recall",
+              "name": "Memory and Recall"
+            },
+            {
+              "id": "attention-and-reflection",
+              "name": "Attention and Reflection"
+            }
+          ]
+        },
+        {
+          "id": "sensory-processing",
+          "name": "Sensory Processing",
+          "topics": [
+            {
+              "id": "auditory-pathways",
+              "name": "Auditory Pathways"
+            },
+            {
+              "id": "visual-processing",
+              "name": "Visual Processing"
+            },
+            {
+              "id": "pain-nociception",
+              "name": "Pain Nociception"
+            }
+          ]
+        },
+        {
+          "id": "sleep-and-consciousness",
+          "name": "Sleep and Consciousness",
+          "topics": [
+            {
+              "id": "sleep-architecture-and-rest",
+              "name": "Sleep Architecture and Rest"
+            },
+            {
+              "id": "dreams-and-rem-states",
+              "name": "Dreams and REM States"
+            },
+            {
+              "id": "circadian-rhythm",
+              "name": "Circadian Rhythm"
+            }
+          ]
+        },
+        {
+          "id": "neural-plasticity-and-habit",
+          "name": "Neural Plasticity and Habit",
+          "topics": [
+            {
+              "id": "habit-formation",
+              "name": "Habit Formation"
+            },
+            {
+              "id": "emotional-regulation-circuits",
+              "name": "Emotional Regulation Circuits"
+            },
+            {
+              "id": "learning-and-repetition",
+              "name": "Learning and Repetition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "name": "Astronomy",
+      "icon": "moon",
+      "subcategories": [
+        {
+          "id": "cosmology-and-origins",
+          "name": "Cosmology and Origins",
+          "topics": [
+            {
+              "id": "cosmic-expansion-and-origin",
+              "name": "Cosmic Expansion and Origin"
+            },
+            {
+              "id": "early-smoke-and-nebulae",
+              "name": "Early Smoke and Nebulae"
+            },
+            {
+              "id": "cosmic-order-and-fine-tuning",
+              "name": "Cosmic Order and Fine-Tuning"
+            }
+          ]
+        },
+        {
+          "id": "solar-system-mechanics",
+          "name": "Solar System Mechanics",
+          "topics": [
+            {
+              "id": "solar-and-lunar-orbits",
+              "name": "Solar and Lunar Orbits"
+            },
+            {
+              "id": "eclipses-as-natural-phenomena",
+              "name": "Eclipses as Natural Phenomena"
+            },
+            {
+              "id": "day-night-and-axial-tilt",
+              "name": "Day, Night, and Axial Tilt"
+            }
+          ]
+        },
+        {
+          "id": "stars-and-galaxies",
+          "name": "Stars and Galaxies",
+          "topics": [
+            {
+              "id": "stellar-lifecycles",
+              "name": "Stellar Lifecycles"
+            },
+            {
+              "id": "navigation-by-stars",
+              "name": "Navigation by Stars"
+            },
+            {
+              "id": "scale-of-the-cosmos",
+              "name": "Scale of the Cosmos"
+            }
+          ]
+        },
+        {
+          "id": "space-and-atmosphere",
+          "name": "Space and Atmosphere",
+          "topics": [
+            {
+              "id": "atmospheric-shielding",
+              "name": "Atmospheric Shielding"
+            },
+            {
+              "id": "gravity-and-escape",
+              "name": "Gravity and Escape"
+            },
+            {
+              "id": "meteoroids-and-upper-atmosphere",
+              "name": "Meteoroids and Upper Atmosphere"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geology",
+      "name": "Geology",
+      "icon": "crystal",
+      "subcategories": [
+        {
+          "id": "earth-structure-and-tectonics",
+          "name": "Earth Structure and Tectonics",
+          "topics": [
+            {
+              "id": "mountain-roots-and-isostasy",
+              "name": "Mountain Roots and Isostasy"
+            },
+            {
+              "id": "earthquakes-and-faults",
+              "name": "Earthquakes and Faults"
+            },
+            {
+              "id": "crustal-layers",
+              "name": "Crustal Layers"
+            }
+          ]
+        },
+        {
+          "id": "hydrology-and-water-cycle",
+          "name": "Hydrology and Water Cycle",
+          "topics": [
+            {
+              "id": "evaporation-and-cloud-formation",
+              "name": "Evaporation and Cloud Formation"
+            },
+            {
+              "id": "precipitation-and-runoff",
+              "name": "Precipitation and Runoff"
+            },
+            {
+              "id": "groundwater-and-springs",
+              "name": "Groundwater and Springs"
+            }
+          ]
+        },
+        {
+          "id": "oceanography",
+          "name": "Oceanography",
+          "topics": [
+            {
+              "id": "deep-sea-currents-and-darkness",
+              "name": "Deep-Sea Currents and Darkness"
+            },
+            {
+              "id": "estuaries-and-haloclines",
+              "name": "Estuaries and Haloclines"
+            },
+            {
+              "id": "marine-waves-and-tides",
+              "name": "Marine Waves and Tides"
+            }
+          ]
+        },
+        {
+          "id": "soil-and-paleoclimate",
+          "name": "Soil and Paleoclimate",
+          "topics": [
+            {
+              "id": "soil-fertility-and-revival",
+              "name": "Soil Fertility and Revival"
+            },
+            {
+              "id": "sedimentary-strata",
+              "name": "Sedimentary Strata"
+            },
+            {
+              "id": "climate-shifts-and-drought",
+              "name": "Climate Shifts and Drought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine",
+      "icon": "caduceus",
+      "subcategories": [
+        {
+          "id": "preventive-medicine-and-hygiene",
+          "name": "Preventive Medicine and Hygiene",
+          "topics": [
+            {
+              "id": "contagion-control",
+              "name": "Contagion Control"
+            },
+            {
+              "id": "sanitation-and-clean-water",
+              "name": "Sanitation and Clean Water"
+            },
+            {
+              "id": "oral-and-nail-hygiene",
+              "name": "Oral and Nail Hygiene"
+            }
+          ]
+        },
+        {
+          "id": "nutrition-and-metabolism",
+          "name": "Nutrition and Metabolism",
+          "topics": [
+            {
+              "id": "moderation-and-caloric-balance",
+              "name": "Moderation and Caloric Balance"
+            },
+            {
+              "id": "fasting-physiology",
+              "name": "Fasting Physiology"
+            },
+            {
+              "id": "hydration-and-digestive-health",
+              "name": "Hydration and Digestive Health"
+            }
+          ]
+        },
+        {
+          "id": "therapeutics-and-pharmacology",
+          "name": "Therapeutics and Pharmacology",
+          "topics": [
+            {
+              "id": "evidence-based-medical-treatment",
+              "name": "Evidence-Based Medical Treatment"
+            },
+            {
+              "id": "honey-and-natural-remedies",
+              "name": "Honey and Natural Remedies"
+            },
+            {
+              "id": "fever-cooling-and-care",
+              "name": "Fever Cooling and Care"
+            }
+          ]
+        },
+        {
+          "id": "maternal-and-child-health",
+          "name": "Maternal and Child Health",
+          "topics": [
+            {
+              "id": "breastfeeding-and-immunity",
+              "name": "Breastfeeding and Immunity"
+            },
+            {
+              "id": "prenatal-care",
+              "name": "Prenatal Care"
+            },
+            {
+              "id": "infant-nutrition",
+              "name": "Infant Nutrition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "icon": "mind",
+      "subcategories": [
+        {
+          "id": "emotion-and-stress",
+          "name": "Emotion and Stress",
+          "topics": [
+            {
+              "id": "grief-and-coping",
+              "name": "Grief and Coping"
+            },
+            {
+              "id": "anxiety-and-tranquility",
+              "name": "Anxiety and Tranquility"
+            },
+            {
+              "id": "anger-regulation",
+              "name": "Anger Regulation"
+            }
+          ]
+        },
+        {
+          "id": "motivation-and-behavior",
+          "name": "Motivation and Behavior",
+          "topics": [
+            {
+              "id": "delayed-gratification-and-self-control",
+              "name": "Delayed Gratification and Self-Control"
+            },
+            {
+              "id": "gratitude-and-well-being",
+              "name": "Gratitude and Well-Being"
+            },
+            {
+              "id": "intention-and-cognitive-framing",
+              "name": "Intention and Cognitive Framing"
+            }
+          ]
+        },
+        {
+          "id": "social-psychology",
+          "name": "Social Psychology",
+          "topics": [
+            {
+              "id": "empathy-and-altruism",
+              "name": "Empathy and Altruism"
+            },
+            {
+              "id": "conflict-resolution",
+              "name": "Conflict Resolution"
+            },
+            {
+              "id": "community-cohesion-and-loneliness",
+              "name": "Community Cohesion and Loneliness"
+            }
+          ]
+        },
+        {
+          "id": "mental-health-and-resilience",
+          "name": "Mental Health and Resilience",
+          "topics": [
+            {
+              "id": "trauma-recovery",
+              "name": "Trauma Recovery"
+            },
+            {
+              "id": "hope-vs-learned-helplessness",
+              "name": "Hope vs Learned Helplessness"
+            },
+            {
+              "id": "humility-and-ego-bias",
+              "name": "Humility and Ego Bias"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecology",
+      "name": "Ecology",
+      "icon": "globe",
+      "subcategories": [
+        {
+          "id": "ecosystems-and-food-webs",
+          "name": "Ecosystems and Food Webs",
+          "topics": [
+            {
+              "id": "biodiversity-and-balance",
+              "name": "Biodiversity and Balance"
+            },
+            {
+              "id": "trophic-interdependence",
+              "name": "Trophic Interdependence"
+            },
+            {
+              "id": "pollinator-networks",
+              "name": "Pollinator Networks"
+            }
+          ]
+        },
+        {
+          "id": "resource-stewardship",
+          "name": "Resource Stewardship",
+          "topics": [
+            {
+              "id": "water-conservation",
+              "name": "Water Conservation"
+            },
+            {
+              "id": "sustainable-agriculture",
+              "name": "Sustainable Agriculture"
+            },
+            {
+              "id": "avoiding-waste-and-overconsumption",
+              "name": "Avoiding Waste and Overconsumption"
+            }
+          ]
+        },
+        {
+          "id": "habitat-and-climate-balance",
+          "name": "Habitat and Climate Balance",
+          "topics": [
+            {
+              "id": "reforestation-and-tree-planting",
+              "name": "Reforestation and Tree Planting"
+            },
+            {
+              "id": "land-degradation",
+              "name": "Land Degradation"
+            },
+            {
+              "id": "animal-welfare-and-habitats",
+              "name": "Animal Welfare and Habitats"
+            }
+          ]
+        },
+        {
+          "id": "biogeochemical-cycles",
+          "name": "Biogeochemical Cycles",
+          "topics": [
+            {
+              "id": "water-and-carbon-renewal",
+              "name": "Water and Carbon Renewal"
+            },
+            {
+              "id": "soil-nutrient-recycling",
+              "name": "Soil Nutrient Recycling"
+            },
+            {
+              "id": "seasonal-regeneration",
+              "name": "Seasonal Regeneration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "icon": "chip",
+      "subcategories": [
+        {
+          "id": "information-and-encoding",
+          "name": "Information and Encoding",
+          "topics": [
+            {
+              "id": "preservation-and-checksums",
+              "name": "Preservation and Checksums"
+            },
+            {
+              "id": "linguistic-structure-and-compression",
+              "name": "Linguistic Structure and Compression"
+            },
+            {
+              "id": "symbolic-representation",
+              "name": "Symbolic Representation"
+            }
+          ]
+        },
+        {
+          "id": "algorithms-and-decision-rules",
+          "name": "Algorithms and Decision Rules",
+          "topics": [
+            {
+              "id": "step-by-step-legal-algorithms-inheritance",
+              "name": "Step-by-Step Legal Algorithms (Inheritance)"
+            },
+            {
+              "id": "rule-based-verification",
+              "name": "Rule-Based Verification"
+            },
+            {
+              "id": "edge-case-handling",
+              "name": "Edge-Case Handling"
+            }
+          ]
+        },
+        {
+          "id": "data-integrity-and-provenance",
+          "name": "Data Integrity and Provenance",
+          "topics": [
+            {
+              "id": "transmission-chains-isnad-as-provenance-graphs",
+              "name": "Transmission Chains (Isnad) as Provenance Graphs"
+            },
+            {
+              "id": "tamper-detection",
+              "name": "Tamper Detection"
+            },
+            {
+              "id": "source-authentication",
+              "name": "Source Authentication"
+            }
+          ]
+        },
+        {
+          "id": "human-computer-ethics",
+          "name": "Human-Computer Ethics",
+          "topics": [
+            {
+              "id": "privacy-and-surveillance-boundaries",
+              "name": "Privacy and Surveillance Boundaries"
+            },
+            {
+              "id": "truthfulness-and-misinformation-filtering",
+              "name": "Truthfulness and Misinformation Filtering"
+            },
+            {
+              "id": "algorithmic-accountability",
+              "name": "Algorithmic Accountability"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "icon": "cube",
+      "subcategories": [
+        {
+          "id": "civil-and-structural-engineering",
+          "name": "Civil and Structural Engineering",
+          "topics": [
+            {
+              "id": "foundations-and-load-bearing",
+              "name": "Foundations and Load Bearing"
+            },
+            {
+              "id": "dams-and-reservoirs",
+              "name": "Dams and Reservoirs"
+            },
+            {
+              "id": "irrigation-canals-and-aqueducts",
+              "name": "Irrigation Canals and Aqueducts"
+            }
+          ]
+        },
+        {
+          "id": "materials-and-metallurgy",
+          "name": "Materials and Metallurgy",
+          "topics": [
+            {
+              "id": "smelting-and-iron-forging",
+              "name": "Smelting and Iron Forging"
+            },
+            {
+              "id": "composite-strength",
+              "name": "Composite Strength"
+            },
+            {
+              "id": "structural-durability",
+              "name": "Structural Durability"
+            }
+          ]
+        },
+        {
+          "id": "naval-and-transport-engineering",
+          "name": "Naval and Transport Engineering",
+          "topics": [
+            {
+              "id": "hull-buoyancy-and-shipbuilding",
+              "name": "Hull Buoyancy and Shipbuilding"
+            },
+            {
+              "id": "navigation-and-wayfinding",
+              "name": "Navigation and Wayfinding"
+            },
+            {
+              "id": "load-capacity",
+              "name": "Load Capacity"
+            }
+          ]
+        },
+        {
+          "id": "urban-planning-and-sanitation",
+          "name": "Urban Planning and Sanitation",
+          "topics": [
+            {
+              "id": "public-roads-and-rights-of-way",
+              "name": "Public Roads and Rights-of-Way"
+            },
+            {
+              "id": "clean-water-infrastructure",
+              "name": "Clean Water Infrastructure"
+            },
+            {
+              "id": "urban-green-space",
+              "name": "Urban Green Space"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

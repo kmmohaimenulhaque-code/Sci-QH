@@ -1,8 +1,8 @@
 [package]
 name = "sci-qh"
 version = "0.1.0"
-description = "Ayat & Science (Sci-QH) desktop shell"
-authors = ["Sci-QH"]
+description = "Ayat & Science (Sci-QH): Quran and Hadith sorted by science"
+authors = ["K. M. MOHAIMENUL HAQUE"]
 edition = "2021"
 
 [lib]

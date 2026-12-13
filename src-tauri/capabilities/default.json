@@ -1,13 +1,1 @@
-{
-  "$schema": "../gen/schemas/desktop-schema.json",
-  "description": "Default capability for the main window. Shell open is limited to https links (sources, downloads).",
-  "identifier": "default",
-  "permissions": [
-    "core:default",
-    {
-      "identifier": "shell:allow-open",
-      "allow": [{ "url": "https://*" }]
-    }
-  ],
-  "windows": ["main"]
-}
+{"$schema":"../gen/schemas/desktop-schema.json","description":"Default capability for the main window. Shell open is limited to https links (sources, downloads).","identifier":"default","permissions":["core:default",{"allow":[{"url":"https://*"}],"identifier":"shell:allow-open"}],"windows":["main"]}

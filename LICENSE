@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Sci-QH Contributors
+Copyright (c) 2026 K. M. MOHAIMENUL HAQUE
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Note on content: this licence covers the Sci-QH code and original curation
+(explanations, taxonomy, lesson titles). It does NOT cover Quranic text or
+translations served at runtime by the Quran Foundation Content API (subject to
+Quran Foundation terms; never bundled in this repository), nor third-party
+datasets listed in README.md (e.g. fawazahmed0/hadith-api, Unlicense).

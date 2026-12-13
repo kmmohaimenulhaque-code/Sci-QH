@@ -1,0 +1,329 @@
+name: Release
+
+# Push a tag like v0.1.0, or run manually with a version input.
+# Signing is wired from repository secrets (see docs/SIGNING.md). Every
+# signing secret is OPTIONAL: when absent, that platform still builds and
+# ships, clearly labelled UNSIGNED in the release notes. Missing signing
+# secrets never fail the release.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, without the v prefix (e.g. 0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  # Secret-presence flags (values are never printed).
+  HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE != '' }}
+  HAS_WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
+  HAS_ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+
+jobs:
+  desktop:
+    name: Desktop (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows x64 (NSIS .exe + .msi)
+            platform: windows-latest
+            args: ""
+          - label: macOS Apple Silicon (.dmg)
+            platform: macos-latest
+            args: "--target aarch64-apple-darwin"
+          - label: macOS Intel (.dmg)
+            platform: macos-latest
+            args: "--target x86_64-apple-darwin"
+          - label: Linux x64 (.AppImage + .deb)
+            platform: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=v${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Generate app icons (binaries not committed)
+        shell: bash
+        run: |
+          python3 -m pip install --quiet Pillow || python3 -m pip install --quiet --break-system-packages Pillow
+          python3 scripts/gen-icons.py
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install Linux system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # --- Windows Authenticode (optional) ---
+      - name: Import Windows signing certificate
+        id: wincert
+        if: matrix.platform == 'windows-latest' && env.HAS_WINDOWS_CERT == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $bytes = [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE)
+          $pfx = Join-Path $env:RUNNER_TEMP "windows-cert.pfx"
+          [IO.File]::WriteAllBytes($pfx, $bytes)
+          $secure = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $secure
+          "thumbprint=$($cert.Thumbprint)" >> $env:GITHUB_OUTPUT
+          $cfg = @{ bundle = @{ windows = @{ certificateThumbprint = $cert.Thumbprint; digestAlgorithm = "sha256"; timestampUrl = "http://timestamp.digicert.com" } } } | ConvertTo-Json -Depth 5
+          Set-Content -Path "src-tauri/tauri.windows-signing.conf.json" -Value $cfg
+          Remove-Item $pfx -Force
+
+      - name: Note unsigned Windows build
+        if: matrix.platform == 'windows-latest' && env.HAS_WINDOWS_CERT != 'true'
+        shell: bash
+        run: 'echo "::warning::WINDOWS_CERTIFICATE secret not set — Windows installers will be UNSIGNED (SmartScreen may warn). See docs/SIGNING.md."'
+
+      - name: Note unsigned macOS build
+        if: matrix.platform == 'macos-latest' && env.HAS_APPLE_CERT != 'true'
+        shell: bash
+        run: 'echo "::warning::APPLE_CERTIFICATE secret not set — macOS .dmg will be UNSIGNED and not notarized (Gatekeeper: right-click > Open). See docs/SIGNING.md."'
+
+      - name: Build and publish desktop bundles
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # macOS signing + notarization (empty when secrets are absent,
+          # which tauri-action treats as an unsigned build).
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Optional Tauri updater signing (see docs/SIGNING.md).
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ steps.tag.outputs.tag }}
+          releaseName: "Ayat & Science ${{ steps.tag.outputs.tag }}"
+          releaseBody: |
+            Ayat & Science (Sci-QH) — Quran and Hadith sorted by science.
+
+            Quran text is served at runtime via the Quran Foundation Content
+            API and synced to your device; it is never bundled in these
+            installers. Hadith data: fawazahmed0/hadith-api (Unlicense).
+
+            Signing status (see docs/SIGNING.md):
+            - Windows: ${{ env.HAS_WINDOWS_CERT == 'true' && 'Authenticode signed' || 'UNSIGNED — SmartScreen may warn; choose More info > Run anyway' }}
+            - macOS: ${{ env.HAS_APPLE_CERT == 'true' && 'Developer ID signed and notarized' || 'UNSIGNED, not notarized — right-click the app > Open on first launch' }}
+            - Android: ${{ env.HAS_ANDROID_KEYSTORE == 'true' && 'signed with the release keystore' || 'UNSIGNED (debug-signed) APK — sideload only, not for Play Store' }}
+            - Linux: unsigned (verify with SHA256SUMS.txt)
+
+            Verify downloads against SHA256SUMS.txt attached to this release.
+          releaseDraft: false
+          prerelease: false
+          generateReleaseNotes: true
+          args: ${{ matrix.args }} ${{ steps.wincert.outputs.thumbprint != '' && '--config src-tauri/tauri.windows-signing.conf.json' || '' }}
+
+  android:
+    name: Android (.apk)
+    runs-on: ubuntu-22.04
+    needs: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=v${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Generate app icons (binaries not committed)
+        shell: bash
+        run: |
+          python3 -m pip install --quiet Pillow || python3 -m pip install --quiet --break-system-packages Pillow
+          python3 scripts/gen-icons.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK
+        shell: bash
+        run: |
+          sdkmanager "ndk;26.1.10909125" "platforms;android-34" "build-tools;34.0.0"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/26.1.10909125" >> "$GITHUB_ENV"
+
+      - name: Install Rust stable with Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Initialise Android project if missing
+        shell: bash
+        run: |
+          if [ ! -d src-tauri/gen/android ]; then
+            echo "src-tauri/gen/android missing — running tauri android init"
+            npm run tauri android init
+          fi
+
+      # --- Android release signing (optional) ---
+      - name: Configure Android release signing
+        if: env.HAS_ANDROID_KEYSTORE == 'true'
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > src-tauri/gen/android/release.keystore
+          cat > src-tauri/gen/android/keystore.properties <<EOF
+          storeFile=release.keystore
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+          # Wire the signing config into the generated Gradle project if the
+          # template does not already read keystore.properties.
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("src-tauri/gen/android/app/build.gradle.kts")
+          s = p.read_text()
+          if "keystore.properties" not in s:
+              s = s.replace(
+                  "android {",
+                  """import java.io.FileInputStream
+          import java.util.Properties
+
+          val keystorePropertiesFile = rootProject.file("keystore.properties")
+          val keystoreProperties = Properties()
+          if (keystorePropertiesFile.exists()) {
+              keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+          }
+
+          android {
+              signingConfigs {
+                  create("release") {
+                      keyAlias = keystoreProperties["keyAlias"] as String
+                      keyPassword = keystoreProperties["keyPassword"] as String
+                      storeFile = file(keystoreProperties["storeFile"] as String)
+                      storePassword = keystoreProperties["storePassword"] as String
+                  }
+              }""",
+                  1,
+              )
+              s = s.replace(
+                  'getByName("release") {',
+                  'getByName("release") {\n            signingConfig = signingConfigs.getByName("release")',
+                  1,
+              )
+              p.write_text(s)
+              print("patched build.gradle.kts with release signing config")
+          else:
+              print("build.gradle.kts already reads keystore.properties")
+          PY
+
+      - name: Build signed release APK
+        if: env.HAS_ANDROID_KEYSTORE == 'true'
+        run: npm run tauri android build -- --apk
+
+      - name: Build unsigned (debug-signed) APK
+        if: env.HAS_ANDROID_KEYSTORE != 'true'
+        shell: bash
+        run: |
+          echo "::warning::ANDROID_KEYSTORE_BASE64 secret not set — building a debug-signed APK labelled UNSIGNED. See docs/SIGNING.md."
+          npm run tauri android build -- --apk --debug
+
+      - name: Collect and upload APK to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release-assets
+          find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" -print
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          test -n "$APK"
+          if [ "$HAS_ANDROID_KEYSTORE" = "true" ]; then
+            cp "$APK" "release-assets/ayat-and-science-${{ steps.tag.outputs.tag }}-android.apk"
+          else
+            cp "$APK" "release-assets/ayat-and-science-${{ steps.tag.outputs.tag }}-android-UNSIGNED.apk"
+          fi
+          gh release upload "${{ steps.tag.outputs.tag }}" release-assets/*.apk --clobber
+
+  checksums:
+    name: SHA256SUMS
+    runs-on: ubuntu-22.04
+    needs: [desktop, android]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=v${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download release assets and checksum them
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release-assets && cd release-assets
+          gh release download "${{ steps.tag.outputs.tag }}" --pattern "*" --clobber || true
+          rm -f SHA256SUMS.txt
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "${{ steps.tag.outputs.tag }}" SHA256SUMS.txt --clobber

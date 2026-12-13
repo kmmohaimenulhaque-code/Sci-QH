@@ -1,0 +1,2146 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "physics-balance-mizan",
+      "type": "ayah",
+      "topicPath": [
+        "physics",
+        "mechanics-and-motion",
+        "equilibrium-and-balance"
+      ],
+      "title": "The Balance and Equilibrium",
+      "strength": "direct-mention",
+      "explanation": "These verses name the balance as something not to transgress and to uphold with justice. In physics, equilibrium is the state where opposing forces or torques cancel, which is exactly what a well-set balance measures. The connection is a reflection on measure and fairness, not a claim that the verse teaches mechanics.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 1, chapter on static equilibrium"
+      ],
+      "ayah": {
+        "surah": 55,
+        "ayahFrom": 7,
+        "ayahTo": 9,
+        "surahName": "Ar-Rahman"
+      },
+      "relatedIds": [
+        "physics-shadow-lengthening",
+        "physics-vision-returns"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "physics-shadow-lengthening",
+      "type": "ayah",
+      "topicPath": [
+        "physics",
+        "light-and-optics",
+        "reflection-and-shadows"
+      ],
+      "title": "Shadows That Lengthen",
+      "strength": "clear-allusion",
+      "explanation": "These verses invite looking at how a shadow is extended and then gradually drawn in as the sun moves. Shadow length is simple geometry, set by the angle of incoming light and the height of the object casting it. Sundials turned this everyday observation into a way of telling time.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 3, chapter on geometric optics"
+      ],
+      "ayah": {
+        "surah": 25,
+        "ayahFrom": 45,
+        "ayahTo": 46,
+        "surahName": "Al-Furqan"
+      },
+      "relatedIds": [
+        "physics-light-niche",
+        "physics-balance-mizan"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "physics-light-niche",
+      "type": "ayah",
+      "topicPath": [
+        "physics",
+        "light-and-optics",
+        "light-and-darkness"
+      ],
+      "title": "Light Upon Light",
+      "strength": "reflection",
+      "explanation": "This famous verse uses a niche, a lamp and glass as an image of divine light. Optics studies how light is emitted, reflected and transmitted through materials such as glass, which is why the layered image feels so vivid. The entry is a reflection on the imagery, not a physics statement about light itself.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 3, chapter on the nature of light"
+      ],
+      "ayah": {
+        "surah": 24,
+        "ayahFrom": 35,
+        "ayahTo": 35,
+        "surahName": "An-Nur"
+      },
+      "relatedIds": [
+        "physics-fire-from-green-tree",
+        "physics-shadow-lengthening"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "physics-fire-from-green-tree",
+      "type": "ayah",
+      "topicPath": [
+        "physics",
+        "thermodynamics-and-energy",
+        "heat-and-fire"
+      ],
+      "title": "Fire From the Green Tree",
+      "strength": "clear-allusion",
+      "explanation": "These verses point to fire being brought forth from green trees, something people once did by friction between pieces of wood. Combustion releases chemical energy stored by photosynthesis as heat and light. The verse invites reflection on how stored energy can be released, rather than describing thermodynamics.",
+      "scienceCitations": [
+        "OpenStax, Chemistry 2e, chapter on thermochemistry"
+      ],
+      "ayah": {
+        "surah": 56,
+        "ayahFrom": 71,
+        "ayahTo": 73,
+        "surahName": "Al-Waqi'ah"
+      },
+      "relatedIds": [
+        "physics-archery-projectile",
+        "physics-light-niche"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "physics-archery-projectile",
+      "type": "hadith",
+      "topicPath": [
+        "physics",
+        "mechanics-and-motion",
+        "motion-and-velocity"
+      ],
+      "title": "Archery and Projectile Motion",
+      "strength": "reflection",
+      "explanation": "This hadith encourages practising archery, a skill built on judging distance, angle and drop. An arrow in flight follows a curved path under gravity, so archers learn projectile motion by feel long before they learn equations. The link is a reflection on embodied skill, not a claim about physics teaching.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 1, chapter on projectile motion"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "2899",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 2899,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مَسْلَمَةَ، حَدَّثَنَا حَاتِمُ بْنُ إِسْمَاعِيلَ، عَنْ يَزِيدَ بْنِ أَبِي عُبَيْدٍ، قَالَ سَمِعْتُ سَلَمَةَ بْنَ الأَكْوَعِ ـ رضى الله عنه ـ قَالَ مَرَّ النَّبِيُّ صلى الله عليه وسلم عَلَى نَفَرٍ مِنْ أَسْلَمَ يَنْتَضِلُونَ فَقَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏ ارْمُوا بَنِي إِسْمَاعِيلَ، فَإِنَّ أَبَاكُمْ كَانَ رَامِيًا ارْمُوا وَأَنَا مَعَ بَنِي فُلاَنٍ ‏\"‏‏.‏ قَالَ فَأَمْسَكَ أَحَدُ الْفَرِيقَيْنِ بِأَيْدِيهِمْ‏.‏ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏\"‏ مَا لَكُمْ لاَ تَرْمُونَ ‏\"‏‏.‏ قَالُوا كَيْفَ نَرْمِي وَأَنْتَ مَعَهُمْ‏.‏ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏\"‏ ارْمُوا فَأَنَا مَعَكُمْ كُلِّكُمْ ‏\"‏‏.‏",
+        "english": "Narrated Salama bin Al-Akwa`:The Prophet (ﷺ) passed by some people of the tribe of Bani Aslam who were practicing archery. The Prophet said, \"O Bani Isma`il ! Practice archery as your father Isma`il was a great archer. Keep on throwing arrows and I am with Bani so-and-so.\" So one of the parties ceased throwing. Allah's Apostle said, \"Why do you not throw?\" They replied, \"How should we throw while you are with them (i.e. on their side)?\" On that the Prophet (ﷺ) said, \"Throw, and I am with all of you"
+      },
+      "relatedIds": [
+        "physics-vision-returns",
+        "physics-fire-from-green-tree"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "physics-vision-returns",
+      "type": "ayah",
+      "topicPath": [
+        "physics",
+        "light-and-optics",
+        "vision-and-perception"
+      ],
+      "title": "Vision That Returns Humbled",
+      "strength": "reflection",
+      "explanation": "These verses challenge the reader to look again at the heavens for any flaw, and say the sight returns humbled and worn out. Vision science shows the eye and brain constantly scan, adapt and fatigue, so repeated looking genuinely changes what we notice. The connection is reflective, linking careful observation in faith and in science.",
+      "scienceCitations": [
+        "Kandel et al, Principles of Neural Science, chapter on visual processing"
+      ],
+      "ayah": {
+        "surah": 67,
+        "ayahFrom": 3,
+        "ayahTo": 4,
+        "surahName": "Al-Mulk"
+      },
+      "relatedIds": [
+        "physics-balance-mizan",
+        "physics-archery-projectile"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-iron-sent-down",
+      "type": "ayah",
+      "topicPath": [
+        "chemistry",
+        "elements-and-minerals",
+        "iron-and-metals"
+      ],
+      "title": "Iron, Sent Down",
+      "strength": "direct-mention",
+      "explanation": "This verse speaks of iron being sent down, with great might and benefits for people. Geochemistry shows most of Earth's iron arrived with the planet building material and sank toward the core, while surface iron is worked into tools and steel. The wording invites reflection alongside that history, without forcing the verse into a geology textbook.",
+      "scienceCitations": [
+        "OpenStax, Chemistry 2e, chapter on transition metals and coordination chemistry"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Baydawi (Anwar al-Tanzil), vol 5 p 190, discussing this passage in the context of iron as strength and benefit for people. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 57,
+        "ayahFrom": 25,
+        "ayahTo": 25,
+        "surahName": "Al-Hadid"
+      },
+      "relatedIds": [
+        "chemistry-milk-synthesis",
+        "chemistry-vinegar-fermentation"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-milk-synthesis",
+      "type": "ayah",
+      "topicPath": [
+        "chemistry",
+        "biochemistry-of-sustenance",
+        "milk-synthesis"
+      ],
+      "title": "Milk Between Digestion and Blood",
+      "strength": "clear-allusion",
+      "explanation": "This verse describes milk coming forth from between digested matter and blood in livestock, pure and pleasant to drink. Mammary glands do draw nutrients from the bloodstream and assemble milk proteins, fats and lactose in specialised cells. The image is a clear allusion to a real biochemical pathway, stated in the language of its first audience.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on animal nutrition and digestion"
+      ],
+      "ayah": {
+        "surah": 16,
+        "ayahFrom": 66,
+        "ayahTo": 66,
+        "surahName": "An-Nahl"
+      },
+      "relatedIds": [
+        "chemistry-honey-chemistry",
+        "chemistry-iron-sent-down"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-honey-chemistry",
+      "type": "ayah",
+      "topicPath": [
+        "chemistry",
+        "biochemistry-of-sustenance",
+        "honey-and-sugar-chemistry"
+      ],
+      "title": "Honey of Varying Colours",
+      "strength": "direct-mention",
+      "explanation": "These verses describe bees producing a drink of varying colours from their bellies, in which there is healing for people. Honey is mostly fructose and glucose with enzymes, acids and plant compounds that vary by flower source, which explains the colour and flavour range. Modern wound care also uses medical grade honey for some dressings, while ordinary honey is not a substitute for treatment.",
+      "scienceCitations": [
+        "National Center for Complementary and Integrative Health, Honey fact sheet"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qur'an al-Thari al-Jami by Muhammad al-Hilal, vol 14 p 168, discussing this passage in the context of the bee and its produce. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 16,
+        "ayahFrom": 68,
+        "ayahTo": 69,
+        "surahName": "An-Nahl"
+      },
+      "relatedIds": [
+        "chemistry-salinity-barrier",
+        "chemistry-milk-synthesis"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-salinity-barrier",
+      "type": "ayah",
+      "topicPath": [
+        "chemistry",
+        "water-and-solutions",
+        "salinity-barriers-and-mixing"
+      ],
+      "title": "Two Seas, a Barrier Between",
+      "strength": "clear-allusion",
+      "explanation": "This verse describes two seas, one sweet and one salty, with a barrier and a forbidding partition between them. Where fresh and salt water meet, density differences can form a halocline that slows mixing, so distinct layers persist for a while. Estuaries show this gradient clearly, though the waters do eventually mix.",
+      "scienceCitations": [
+        "NOAA Ocean Service, What is an estuary"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qur'an al-Thari al-Jami by Muhammad al-Hilal, vol 19 p 33, discussing this passage in the context of the meeting of sweet and salty water. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 25,
+        "ayahFrom": 53,
+        "ayahTo": 53,
+        "surahName": "Al-Furqan"
+      },
+      "relatedIds": [
+        "chemistry-water-life",
+        "chemistry-honey-chemistry"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-water-life",
+      "type": "ayah",
+      "topicPath": [
+        "chemistry",
+        "water-and-solutions",
+        "properties-of-pure-water"
+      ],
+      "title": "From Water, Every Living Thing",
+      "strength": "clear-allusion",
+      "explanation": "The second half of this verse says every living thing was made from water. Water is the solvent inside cells, carrying nutrients, enabling reactions and regulating temperature, and known life depends on it everywhere. The statement is read here as a clear allusion that resonates with biochemistry, not as a laboratory claim.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on water and life"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Muntasir al-Kattani, vol 52 p 2, discussing this passage in the context of water as the origin of living things. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 21,
+        "ayahFrom": 30,
+        "ayahTo": 30,
+        "surahName": "Al-Anbiya"
+      },
+      "relatedIds": [
+        "chemistry-vinegar-fermentation",
+        "chemistry-salinity-barrier"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "chemistry-vinegar-fermentation",
+      "type": "hadith",
+      "topicPath": [
+        "chemistry",
+        "chemical-transformation",
+        "fermentation-and-preservation"
+      ],
+      "title": "Vinegar, a Good Condiment",
+      "strength": "direct-mention",
+      "explanation": "This hadith praises vinegar as a condiment, a food made by fermentation. Acetic acid bacteria convert ethanol into acetic acid, giving vinegar its sharp taste and preservative effect. It is a small everyday example of controlled chemical transformation in the kitchen.",
+      "scienceCitations": [
+        "OpenStax, Microbiology, chapter on fermentation and food microbiology"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih Muslim",
+            "number": "2052a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 5352,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى، أَخْبَرَنَا أَبُو عَوَانَةَ، عَنْ أَبِي بِشْرٍ، عَنْ أَبِي سُفْيَانَ، عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ، أَنَّ النَّبِيَّ صلى الله عليه وسلم سَأَلَ أَهْلَهُ الأُدُمَ فَقَالُوا مَا عِنْدَنَا إِلاَّ خَلٌّ ‏.‏ فَدَعَا بِهِ فَجَعَلَ يَأْكُلُ بِهِ وَيَقُولُ ‏ \"‏ نِعْمَ الأُدُمُ الْخَلُّ نِعْمَ الأُدُمُ الْخَلُّ ‏\"‏ ‏.‏",
+        "english": "Jabir b. 'Abdullah reported that Allah's Apostle (ﷺ) asked his family for condiment. They (the members of his household) said:We have nothing with us but vinegar. He asked for it, he began to eat it, and then said: Vinegar is a good condiment, vinegar is a good condiment"
+      },
+      "relatedIds": [
+        "chemistry-iron-sent-down",
+        "chemistry-water-life"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-inheritance-fractions",
+      "type": "ayah",
+      "topicPath": [
+        "mathematics",
+        "number-and-arithmetic",
+        "inheritance-division-algebra"
+      ],
+      "title": "Inheritance Fractions",
+      "strength": "direct-mention",
+      "explanation": "These verses assign exact fractional shares to children, parents and spouses in an estate. Applying them is applied arithmetic, requiring common denominators and careful handling of cases where shares must be adjusted. They are among the most explicitly numerical passages in the Quran.",
+      "scienceCitations": [
+        "Encyclopaedia of Islam, article on fara'id inheritance shares"
+      ],
+      "ayah": {
+        "surah": 4,
+        "ayahFrom": 11,
+        "ayahTo": 12,
+        "surahName": "An-Nisa"
+      },
+      "relatedIds": [
+        "maths-twelve-months",
+        "maths-crescent-sighting"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-twelve-months",
+      "type": "ayah",
+      "topicPath": [
+        "mathematics",
+        "time-and-calendars",
+        "lunar-vs-solar-reckoning"
+      ],
+      "title": "Twelve Months",
+      "strength": "direct-mention",
+      "explanation": "This verse states that the number of months is twelve, four of them sacred. A lunar year of twelve moon cycles is about eleven days shorter than the solar year, so lunar months drift through the seasons. Calendar design is the mathematics of reconciling these cycles honestly.",
+      "scienceCitations": [
+        "US Naval Observatory, Astronomical Applications Department, calendar systems"
+      ],
+      "ayah": {
+        "surah": 9,
+        "ayahFrom": 36,
+        "ayahTo": 36,
+        "surahName": "At-Tawbah"
+      },
+      "relatedIds": [
+        "maths-cave-years",
+        "maths-inheritance-fractions"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-cave-years",
+      "type": "ayah",
+      "topicPath": [
+        "mathematics",
+        "number-and-arithmetic",
+        "counting-and-place-value"
+      ],
+      "title": "Three Hundred Years, and Nine More",
+      "strength": "clear-allusion",
+      "explanation": "This verse gives the sleepers' stay as three hundred years, increased by nine. Readers have long noted that three hundred solar years correspond closely to three hundred and nine lunar years, a neat conversion between calendars. The entry presents that well known reading as an allusion, not as proof of intent.",
+      "scienceCitations": [
+        "US Naval Observatory, Astronomical Applications Department, calendar systems"
+      ],
+      "ayah": {
+        "surah": 18,
+        "ayahFrom": 25,
+        "ayahTo": 25,
+        "surahName": "Al-Kahf"
+      },
+      "relatedIds": [
+        "maths-sun-moon-reckoning",
+        "maths-twelve-months"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-sun-moon-reckoning",
+      "type": "ayah",
+      "topicPath": [
+        "mathematics",
+        "geometry-and-space",
+        "celestial-geometry"
+      ],
+      "title": "Sun and Moon by Precise Calculation",
+      "strength": "direct-mention",
+      "explanation": "This verse says the sun and the moon move by precise calculation. Their apparent motions are regular enough that astronomers predict eclipses and moon phases years ahead with spherical geometry. It is a direct pointer to the orderly mathematics of the sky.",
+      "scienceCitations": [
+        "NASA Science, Moon phases and eclipses"
+      ],
+      "ayah": {
+        "surah": 55,
+        "ayahFrom": 5,
+        "ayahTo": 5,
+        "surahName": "Ar-Rahman"
+      },
+      "relatedIds": [
+        "maths-two-witnesses",
+        "maths-cave-years"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-two-witnesses",
+      "type": "ayah",
+      "topicPath": [
+        "mathematics",
+        "logic-and-probability",
+        "witness-corroboration"
+      ],
+      "title": "Two Witnesses and a Written Record",
+      "strength": "reflection",
+      "explanation": "This long verse on debts asks for writing, a scribe, and two witnesses so that if one forgets the other can remind. Corroboration reduces error in the same spirit as redundancy in statistics and record keeping. The connection is a reflection on evidence, not a claim about probability theory.",
+      "scienceCitations": [
+        "OpenStax, Introductory Statistics, chapter on probability and evidence"
+      ],
+      "ayah": {
+        "surah": 2,
+        "ayahFrom": 282,
+        "ayahTo": 282,
+        "surahName": "Al-Baqarah"
+      },
+      "relatedIds": [
+        "maths-crescent-sighting",
+        "maths-sun-moon-reckoning"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "maths-crescent-sighting",
+      "type": "hadith",
+      "topicPath": [
+        "mathematics",
+        "time-and-calendars",
+        "lunar-vs-solar-reckoning"
+      ],
+      "title": "Fasting by the Crescent",
+      "strength": "direct-mention",
+      "explanation": "This hadith ties the start and end of Ramadan fasting to sighting the crescent, completing thirty days when the sky is overcast. It is a practical rule for a lunar calendar that must work without instruments. Modern moon phase calculation now predicts sighting windows, while communities still value the sighting itself.",
+      "scienceCitations": [
+        "US Naval Observatory, Astronomical Applications Department, crescent moon visibility"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "1909",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 1909,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا آدَمُ، حَدَّثَنَا شُعْبَةُ، حَدَّثَنَا مُحَمَّدُ بْنُ زِيَادٍ، قَالَ سَمِعْتُ أَبَا هُرَيْرَةَ ـ رضى الله عنه ـ يَقُولُ قَالَ النَّبِيُّ صلى الله عليه وسلم أَوْ قَالَ قَالَ أَبُو الْقَاسِمِ صلى الله عليه وسلم ‏ \"‏ صُومُوا لِرُؤْيَتِهِ، وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلاَثِينَ ‏\"‏‏.‏",
+        "english": "Narrated Abu Huraira:The Prophet (ﷺ) or Abul-Qasim said, \"Start fasting on seeing the crescent (of Ramadan), and give up fasting on seeing the crescent (of Shawwal), and if the sky is overcast (and you cannot see it), complete thirty days of Sha'ban"
+      },
+      "relatedIds": [
+        "maths-inheritance-fractions",
+        "maths-two-witnesses"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-embryology-stages",
+      "type": "ayah",
+      "topicPath": [
+        "biology",
+        "human-body",
+        "embryology"
+      ],
+      "title": "Stages in the Womb",
+      "strength": "clear-allusion",
+      "explanation": "These verses describe human creation in stages, from a drop in a secure lodging, to a clinging form, to a lump, then bones clothed with flesh. Embryology likewise describes development as a sequence of distinct stages over the first weeks. The language is that of the seventh century, and the entry presents a clear allusion rather than a modern textbook in verse.",
+      "scienceCitations": [
+        "Moore, Persaud and Torchia, The Developing Human, chapter on early embryonic development"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Khazin (Lubab al-Ta'wil), vol 3 p 268, discussing this passage in the context of the stages of creation in the womb. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 23,
+        "ayahFrom": 12,
+        "ayahTo": 14,
+        "surahName": "Al-Mu'minun"
+      },
+      "relatedIds": [
+        "biology-creation-in-womb",
+        "biology-three-hundred-sixty-joints"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-creation-in-womb",
+      "type": "hadith",
+      "topicPath": [
+        "biology",
+        "human-body",
+        "embryology"
+      ],
+      "title": "Collected in the Womb",
+      "strength": "clear-allusion",
+      "explanation": "This hadith, reported in both Sahih collections, describes creation gathered in the womb over successive forty day periods before the soul is breathed. Developmental biology confirms that the major organ systems form across the first weeks in an ordered sequence. The timing language belongs to its era, so the card is labelled a clear allusion, not a clinical timetable.",
+      "scienceCitations": [
+        "Moore, Persaud and Torchia, The Developing Human, chapter on the embryonic period"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "3208",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 3208,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "2643a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 6723,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا الْحَسَنُ بْنُ الرَّبِيعِ، حَدَّثَنَا أَبُو الأَحْوَصِ، عَنِ الأَعْمَشِ، عَنْ زَيْدِ بْنِ وَهْبٍ، قَالَ عَبْدُ اللَّهِ حَدَّثَنَا رَسُولُ اللَّهِ صلى الله عليه وسلم وَهْوَ الصَّادِقُ الْمَصْدُوقُ قَالَ ‏ \"‏ إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا، ثُمَّ يَكُونُ عَلَقَةً مِثْلَ ذَلِكَ، ثُمَّ يَكُونُ مُضْغَةً مِثْلَ ذَلِكَ، ثُمَّ يَبْعَثُ اللَّهُ مَلَكًا، فَيُؤْمَرُ بِأَرْبَعِ كَلِمَاتٍ، وَيُقَالُ لَهُ اكْتُبْ عَمَلَهُ وَرِزْقَهُ وَأَجَلَهُ وَشَقِيٌّ أَوْ سَعِيدٌ‏.‏ ثُمَّ يُنْفَخُ فِيهِ الرُّوحُ، فَإِنَّ الرَّجُلَ مِنْكُمْ لَيَعْمَلُ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَ الْجَنَّةِ إِلاَّ ذِرَاعٌ، فَيَسْبِقُ عَلَيْهِ كِتَابُهُ، فَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ، وَيَعْمَلُ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَ النَّارِ إِلاَّ ذِرَاعٌ، فَيَسْبِقُ عَلَيْهِ الْكِتَابُ، فَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ ‏\"‏‏.‏",
+        "english": "Narrated `Abdullah bin Mas'ud:Allah's Messenger (ﷺ), the true and truly inspired said, \"(The matter of the Creation of) a human being is put together in the womb of the mother in forty days, and then he becomes a clot of thick blood for a similar period, and then a piece of flesh for a similar period. Then Allah sends an angel who is ordered to write four things. He is ordered to write down his (i.e. the new creature's) deeds, his livelihood, his (date of) death, and whether he will be blessed or wretched (in religion). Then the soul is breathed into him. So, a man amongst you may do (good deeds till there is only a cubit between him and Paradise and then what has been written for him decides his behavior and he starts doing (evil) deeds characteristic of the people of the (Hell) Fire. And similarly a man amongst you may do (evil) deeds till there is only a cubit between him and the (Hell) Fire, and then what has been written for him decides his behavior, and he starts doing deeds characteristic of the people of Paradise"
+      },
+      "relatedIds": [
+        "biology-animal-communities",
+        "biology-embryology-stages"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-animal-communities",
+      "type": "ayah",
+      "topicPath": [
+        "biology",
+        "zoology-and-animal-behavior",
+        "animal-communities"
+      ],
+      "title": "Communities Like You",
+      "strength": "direct-mention",
+      "explanation": "This verse says there is no creature on earth or bird on wings but that they are communities like you. Animal behaviour science studies exactly this, from ant colonies and bee hives to wolf packs and bird flocks with shared roles. It is a direct invitation to take animal societies seriously.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on behavioural ecology"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Tabari (Jami' al-Bayan), vol 9 p 232, discussing this passage in the context of animal communities. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 6,
+        "ayahFrom": 38,
+        "ayahTo": 38,
+        "surahName": "Al-An'am"
+      },
+      "relatedIds": [
+        "biology-ant-warning",
+        "biology-creation-in-womb"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-ant-warning",
+      "type": "ayah",
+      "topicPath": [
+        "biology",
+        "zoology-and-animal-behavior",
+        "social-insects-bees-and-ants"
+      ],
+      "title": "The Ant Who Warned Her Colony",
+      "strength": "clear-allusion",
+      "explanation": "These verses tell of an ant warning her colony to enter their dwellings so Solomon army does not crush them unknowingly. Ants really do communicate alarm through chemical signals, and colonies respond as a coordinated whole. The story is read here as an allusion that fits social insect behaviour, told as narrative rather than entomology.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on behavioural ecology and animal communication"
+      ],
+      "ayah": {
+        "surah": 27,
+        "ayahFrom": 18,
+        "ayahTo": 19,
+        "surahName": "An-Naml"
+      },
+      "relatedIds": [
+        "biology-created-in-pairs",
+        "biology-animal-communities"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-created-in-pairs",
+      "type": "ayah",
+      "topicPath": [
+        "biology",
+        "genetics-and-reproduction",
+        "pairs-and-sexual-reproduction"
+      ],
+      "title": "Created in Pairs",
+      "strength": "clear-allusion",
+      "explanation": "This verse says all things were created in pairs, so that people may reflect. Sexual reproduction, with paired chromosomes and two parents contributing genes, is the dominant strategy among complex life. The verse is broader than biology, so the card labels the link a clear allusion.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on meiosis and sexual life cycles"
+      ],
+      "ayah": {
+        "surah": 36,
+        "ayahFrom": 36,
+        "ayahTo": 36,
+        "surahName": "Ya-Sin"
+      },
+      "relatedIds": [
+        "biology-three-hundred-sixty-joints",
+        "biology-ant-warning"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "biology-three-hundred-sixty-joints",
+      "type": "hadith",
+      "topicPath": [
+        "biology",
+        "human-body",
+        "skeletal-and-muscular-structure"
+      ],
+      "title": "Charity for Every Joint",
+      "strength": "reflection",
+      "explanation": "This hadith speaks of a person being created with three hundred and sixty joints, each owing a daily act of charity. Anatomists count joints differently depending on definition, so totals vary, but the body plainly contains hundreds of articulations. The reflection is on gratitude for a moving body, not on an exact anatomical census.",
+      "scienceCitations": [
+        "OpenStax, Anatomy and Physiology, chapter on joints"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih Muslim",
+            "number": "1007a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 2330,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا حَسَنُ بْنُ عَلِيٍّ الْحُلْوَانِيُّ، حَدَّثَنَا أَبُو تَوْبَةَ الرَّبِيعُ بْنُ نَافِعٍ، حَدَّثَنَا مُعَاوِيَةُ، - يَعْنِي ابْنَ سَلاَّمٍ - عَنْ زَيْدٍ، أَنَّهُ سَمِعَ أَبَا سَلاَّمٍ، يَقُولُ حَدَّثَنِي عَبْدُ اللَّهِ بْنُ فَرُّوخَ، أَنَّهُ سَمِعَ عَائِشَةَ، تَقُولُ إِنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ إِنَّهُ خُلِقَ كُلُّ إِنْسَانٍ مِنْ بَنِي آدَمَ عَلَى سِتِّينَ وَثَلاَثِمَائَةِ مَفْصِلٍ فَمَنْ كَبَّرَ اللَّهَ وَحَمِدَ اللَّهَ وَهَلَّلَ اللَّهَ وَسَبَّحَ اللَّهَ وَاسْتَغْفَرَ اللَّهَ وَعَزَلَ حَجَرًا عَنْ طَرِيقِ النَّاسِ أَوْ شَوْكَةً أَوْ عَظْمًا عَنْ طَرِيقِ النَّاسِ وَأَمَرَ بِمَعْرُوفٍ أَوْ نَهَى عَنْ مُنْكَرٍ عَدَدَ تِلْكَ السِّتِّينَ وَالثَّلاَثِمِائَةِ السُّلاَمَى فَإِنَّهُ يَمْشِي يَوْمَئِذٍ وَقَدْ زَحْزَحَ نَفْسَهُ عَنِ النَّارِ ‏\"‏ ‏.‏ قَالَ أَبُو تَوْبَةَ وَرُبَّمَا قَالَ ‏\"‏ يُمْسِي ‏\"‏ ‏.‏",
+        "english": "A'isha reported Allah's Messenger (ﷺ) as saying:Every one of the children of Adam has been created with three hundred and sixty joints; so he who declares the Glory of Allah, praises Allah, declares Allah to be One, Glorifies Allah, and seeks forgiveness from Allah, and removes stone, or thorn, or bone from people's path, and enjoins what is good and forbids from evil, to the number of those three hundred and sixty joints, will walk that day having saved himself from the Fire. Abu Taubah said: \"Perhaps he said: 'Will reach the evening"
+      },
+      "relatedIds": [
+        "biology-embryology-stages",
+        "biology-created-in-pairs"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-forelock",
+      "type": "ayah",
+      "topicPath": [
+        "neuroscience",
+        "brain-and-cognition",
+        "prefrontal-cortex-and-decision-making"
+      ],
+      "title": "The Lying, Sinful Forelock",
+      "strength": "reflection",
+      "explanation": "These verses call the forelock of the defiant man lying and sinful. The prefrontal cortex behind the forehead is central to planning, impulse control and honest decision making, which makes the image striking to modern readers. Classical commentators read it morally, so this card is honestly labelled a reflection.",
+      "scienceCitations": [
+        "Kandel et al, Principles of Neural Science, chapter on prefrontal cortex"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Liqa' al-Bab al-Maftuh by Ibn Uthaymin, vol 158 p 17, discussing this passage in the context of the forelock passage. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 96,
+        "ayahFrom": 15,
+        "ayahTo": 16,
+        "surahName": "Al-'Alaq"
+      },
+      "relatedIds": [
+        "neuro-sleep-souls",
+        "neuro-remember-when-forget"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-sleep-souls",
+      "type": "ayah",
+      "topicPath": [
+        "neuroscience",
+        "sleep-and-consciousness",
+        "sleep-architecture-and-rest"
+      ],
+      "title": "Souls Taken in Sleep",
+      "strength": "reflection",
+      "explanation": "This verse describes Allah taking souls at death and also in sleep, returning those not decreed to die. Sleep science shows consciousness is genuinely suspended and restored each night through cycles of deep and dreaming sleep. The verse frames sleep as a small daily surrender, a reflection neuroscientists can appreciate without overclaiming.",
+      "scienceCitations": [
+        "Walker, Why We Sleep, chapter on sleep cycles"
+      ],
+      "ayah": {
+        "surah": 39,
+        "ayahFrom": 42,
+        "ayahTo": 42,
+        "surahName": "Az-Zumar"
+      },
+      "relatedIds": [
+        "neuro-skin-pain",
+        "neuro-forelock"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-skin-pain",
+      "type": "ayah",
+      "topicPath": [
+        "neuroscience",
+        "sensory-processing",
+        "pain-nociception"
+      ],
+      "title": "Skins Replaced to Taste Punishment",
+      "strength": "clear-allusion",
+      "explanation": "This verse says skins will be replaced so that punishment continues to be tasted. Pain receptors called nociceptors are concentrated in the skin, so burning destroys the very sensors that register the pain. The image aligns with where pain is actually sensed, and is presented as a clear allusion.",
+      "scienceCitations": [
+        "Kandel et al, Principles of Neural Science, chapter on pain"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Zad al-Masir fi Ilm al-Tafsir by Ibn al-Jawzi, vol 1 p 422, discussing this passage in the context of the replaced skins. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 4,
+        "ayahFrom": 56,
+        "ayahTo": 56,
+        "surahName": "An-Nisa"
+      },
+      "relatedIds": [
+        "neuro-consistent-deeds-habit",
+        "neuro-sleep-souls"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-consistent-deeds-habit",
+      "type": "hadith",
+      "topicPath": [
+        "neuroscience",
+        "neural-plasticity-and-habit",
+        "habit-formation"
+      ],
+      "title": "Small Deeds, Done Consistently",
+      "strength": "reflection",
+      "explanation": "This hadith says the most beloved deeds are the most regular and constant, even if few. Habit research agrees that small repeated actions, cued consistently, rewire behaviour more reliably than rare bursts of effort. It is a reflection linking spiritual discipline with how brains actually change.",
+      "scienceCitations": [
+        "Wood, Good Habits, Bad Habits, chapter on habit formation"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "6465",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 6465,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنِي مُحَمَّدُ بْنُ عَرْعَرَةَ، حَدَّثَنَا شُعْبَةُ، عَنْ سَعْدِ بْنِ إِبْرَاهِيمَ، عَنْ أَبِي سَلَمَةَ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ أَنَّهَا قَالَتْ سُئِلَ النَّبِيُّ صلى الله عليه وسلم أَىُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ قَالَ ‏\"‏ أَدْوَمُهَا وَإِنْ قَلَّ ‏\"‏‏.‏ وَقَالَ ‏\"‏ اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ ‏\"‏‏.‏",
+        "english": "Narrated `Aisha:The Prophet (ﷺ) was asked, \"What deeds are loved most by Allah?\" He said, \"The most regular constant deeds even though they may be few.\" He added, 'Don't take upon yourselves, except the deeds which are within your ability"
+      },
+      "relatedIds": [
+        "neuro-anger-control",
+        "neuro-skin-pain"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-anger-control",
+      "type": "hadith",
+      "topicPath": [
+        "neuroscience",
+        "neural-plasticity-and-habit",
+        "emotional-regulation-circuits"
+      ],
+      "title": "Strength Is Self Control in Anger",
+      "strength": "direct-mention",
+      "explanation": "This hadith, in both Sahih collections, redefines strength as controlling oneself while angry rather than overpowering others. Emotion regulation research shows the prefrontal cortex can dampen amygdala driven rage, and that this control can be trained. The teaching and the neuroscience point the same way.",
+      "scienceCitations": [
+        "Kandel et al, Principles of Neural Science, chapter on emotion"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "6114",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 6114,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "2609b",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 6644,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ ‏\"‏‏.‏",
+        "english": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger"
+      },
+      "relatedIds": [
+        "neuro-remember-when-forget",
+        "neuro-consistent-deeds-habit"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "neuro-remember-when-forget",
+      "type": "ayah",
+      "topicPath": [
+        "neuroscience",
+        "brain-and-cognition",
+        "memory-and-recall"
+      ],
+      "title": "Remember When You Forget",
+      "strength": "reflection",
+      "explanation": "This verse instructs remembering your Lord when you forget, in the middle of the Cave story. Memory science shows recall is cue dependent, and a deliberate reminder habit rescues intentions that would otherwise slip. The card reflects on prospective memory, the remembering to remember.",
+      "scienceCitations": [
+        "Baddeley, Eysenck and Anderson, Memory, chapter on prospective memory"
+      ],
+      "ayah": {
+        "surah": 18,
+        "ayahFrom": 24,
+        "ayahTo": 24,
+        "surahName": "Al-Kahf"
+      },
+      "relatedIds": [
+        "neuro-forelock",
+        "neuro-anger-control"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-heavens-earth-joined",
+      "type": "ayah",
+      "topicPath": [
+        "astronomy",
+        "cosmology-and-origins",
+        "cosmic-expansion-and-origin"
+      ],
+      "title": "Heavens and Earth Were Joined",
+      "strength": "clear-allusion",
+      "explanation": "This verse asks whether disbelievers have not seen that the heavens and earth were a joined entity, then separated. Cosmology describes the universe expanding from an extremely hot, dense early state in which matter was not yet separated into stars and planets. The resemblance is presented as a clear allusion in pre-modern language, not as the Big Bang model itself.",
+      "scienceCitations": [
+        "NASA Science, Universe 101, Big Bang theory"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Baydawi (Anwar al-Tanzil), vol 4 p 50, discussing this passage in the context of the joined heavens and earth. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 21,
+        "ayahFrom": 30,
+        "ayahTo": 30,
+        "surahName": "Al-Anbiya"
+      },
+      "relatedIds": [
+        "astro-expanding-heaven",
+        "astro-stars-navigation"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-expanding-heaven",
+      "type": "ayah",
+      "topicPath": [
+        "astronomy",
+        "cosmology-and-origins",
+        "cosmic-expansion-and-origin"
+      ],
+      "title": "The Heaven, Ever Expanding",
+      "strength": "clear-allusion",
+      "explanation": "This verse says the heaven was built with might and that Allah is expanding it, in a common modern rendering. Astronomers since Hubble have measured galaxies receding as space itself expands. Translators debate the exact sense of the Arabic, so the card is labelled a clear allusion and notes that debate honestly.",
+      "scienceCitations": [
+        "NASA Science, Universe 101, dark energy and expansion"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Liqa' al-Bab al-Maftuh by Ibn Uthaymin, vol 151 p 7, discussing this passage in the context of the expanding heaven. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 51,
+        "ayahFrom": 47,
+        "ayahTo": 47,
+        "surahName": "Adh-Dhariyat"
+      },
+      "relatedIds": [
+        "astro-smoke",
+        "astro-heavens-earth-joined"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-smoke",
+      "type": "ayah",
+      "topicPath": [
+        "astronomy",
+        "cosmology-and-origins",
+        "early-smoke-and-nebulae"
+      ],
+      "title": "Then He Turned to the Smoke",
+      "strength": "clear-allusion",
+      "explanation": "This verse describes the heaven, when Allah turned to it, as smoke. Stars and planets form from vast clouds of gas and dust, and the early universe passed through an opaque, fog like phase before light travelled freely. Smoke is an apt pre-modern image for such a state, offered here as allusion rather than technical description.",
+      "scienceCitations": [
+        "NASA Science, Nebulae and star formation"
+      ],
+      "ayah": {
+        "surah": 41,
+        "ayahFrom": 11,
+        "ayahTo": 11,
+        "surahName": "Fussilat"
+      },
+      "relatedIds": [
+        "astro-orbits",
+        "astro-expanding-heaven"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-orbits",
+      "type": "ayah",
+      "topicPath": [
+        "astronomy",
+        "solar-system-mechanics",
+        "solar-and-lunar-orbits"
+      ],
+      "title": "Each in an Orbit, Swimming",
+      "strength": "direct-mention",
+      "explanation": "These verses describe the sun running to its resting place and the moon in measured phases, with neither overtaking the other and each swimming in an orbit. Orbital mechanics explains these regular motions through gravity, predicting positions with great precision. The passage names orbits directly, in the language of its time.",
+      "scienceCitations": [
+        "OpenStax, Astronomy, chapter on orbits and gravity"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: al-Tafsir al-Wasit by Majma' al-Buhuth, vol 8 p 366, discussing this passage in the context of the sun running its course. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 36,
+        "ayahFrom": 38,
+        "ayahTo": 40,
+        "surahName": "Ya-Sin"
+      },
+      "relatedIds": [
+        "astro-eclipse-sign",
+        "astro-smoke"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-eclipse-sign",
+      "type": "hadith",
+      "topicPath": [
+        "astronomy",
+        "solar-system-mechanics",
+        "eclipses-as-natural-phenomena"
+      ],
+      "title": "Eclipses Are Signs, Not Omens",
+      "strength": "direct-mention",
+      "explanation": "This hadith says the sun and moon do not eclipse for anyone's death or birth, but are signs of Allah, so people should pray. Eclipses are predictable alignments of sun, moon and earth, not omens tied to human events. The teaching separates natural phenomena from superstition while keeping wonder.",
+      "scienceCitations": [
+        "NASA Science, Eclipses overview"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "1041",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 1041,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا شِهَابُ بْنُ عَبَّادٍ، حَدَّثَنَا إِبْرَاهِيمُ بْنُ حُمَيْدٍ، عَنْ إِسْمَاعِيلَ، عَنْ قَيْسٍ، قَالَ سَمِعْتُ أَبَا مَسْعُودٍ، يَقُولُ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ \"‏ إِنَّ الشَّمْسَ وَالْقَمَرَ لاَ يَنْكَسِفَانِ لِمَوْتِ أَحَدٍ مِنَ النَّاسِ، وَلَكِنَّهُمَا آيَتَانِ مِنْ آيَاتِ اللَّهِ، فَإِذَا رَأَيْتُمُوهُمَا فَقُومُوا فَصَلُّوا ‏\"‏‏.‏",
+        "english": "Narrated Abu Mas`ud:The Prophet (ﷺ) said, \"The sun and the moon do not eclipse because of the death of someone from the people but they are two signs amongst the signs of Allah. When you see them stand up and pray"
+      },
+      "relatedIds": [
+        "astro-stars-navigation",
+        "astro-orbits"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "astro-stars-navigation",
+      "type": "ayah",
+      "topicPath": [
+        "astronomy",
+        "stars-and-galaxies",
+        "navigation-by-stars"
+      ],
+      "title": "Stars to Guide You in Darkness",
+      "strength": "direct-mention",
+      "explanation": "This verse says stars were made so people may be guided through the darkness of land and sea. For millennia, sailors and desert travellers navigated by constellations and the pole star. Celestial navigation remains a taught backup skill even in the satellite age.",
+      "scienceCitations": [
+        "OpenStax, Astronomy, chapter on the sky and navigation"
+      ],
+      "ayah": {
+        "surah": 6,
+        "ayahFrom": 97,
+        "ayahTo": 97,
+        "surahName": "Al-An'am"
+      },
+      "relatedIds": [
+        "astro-heavens-earth-joined",
+        "astro-eclipse-sign"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-mountains-firm",
+      "type": "ayah",
+      "topicPath": [
+        "geology",
+        "earth-structure-and-tectonics",
+        "mountain-roots-and-isostasy"
+      ],
+      "title": "Mountains Set Firm",
+      "strength": "reflection",
+      "explanation": "This verse speaks of firm mountains placed in the earth lest it shake with people, and of paths through them. Geology shows mountain ranges have deep crustal roots and sit in isostatic balance, like icebergs in denser rock below. The verse is a reflection on stability, not a statement of plate tectonics.",
+      "scienceCitations": [
+        "USGS, Plate tectonics and mountain building"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qasimi (Mahasin al-Ta'wil), vol 7 p 191, discussing this passage in the context of firm mountains in the earth. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 21,
+        "ayahFrom": 31,
+        "ayahTo": 31,
+        "surahName": "Al-Anbiya"
+      },
+      "relatedIds": [
+        "geo-clouds-hail",
+        "geo-well-groundwater"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-clouds-hail",
+      "type": "ayah",
+      "topicPath": [
+        "geology",
+        "hydrology-and-water-cycle",
+        "evaporation-and-cloud-formation"
+      ],
+      "title": "Clouds Piled and Hail",
+      "strength": "clear-allusion",
+      "explanation": "This verse describes clouds driven, joined and piled in layers, with rain and hail emerging from within. Meteorology confirms hail grows in towering cumulonimbus clouds where updrafts cycle ice pellets through supercooled water. The description matches storm cloud structure remarkably well as an allusion.",
+      "scienceCitations": [
+        "NOAA National Weather Service, Hail formation"
+      ],
+      "ayah": {
+        "surah": 24,
+        "ayahFrom": 43,
+        "ayahTo": 43,
+        "surahName": "An-Nur"
+      },
+      "relatedIds": [
+        "geo-two-seas-barrier",
+        "geo-mountains-firm"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-two-seas-barrier",
+      "type": "ayah",
+      "topicPath": [
+        "geology",
+        "oceanography",
+        "estuaries-and-haloclines"
+      ],
+      "title": "Two Seas Meeting, a Barrier",
+      "strength": "clear-allusion",
+      "explanation": "These verses describe two seas meeting with a barrier between them that they do not transgress. At estuaries and straits, waters of different salinity and temperature form fronts that resist immediate mixing. Oceanographers map these boundaries because they shape currents and marine life.",
+      "scienceCitations": [
+        "NOAA Ocean Service, Estuaries and salinity"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qasimi (Mahasin al-Ta'wil), vol 9 p 104, discussing this passage in the context of the two seas and their barrier. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 55,
+        "ayahFrom": 19,
+        "ayahTo": 20,
+        "surahName": "Ar-Rahman"
+      },
+      "relatedIds": [
+        "geo-deep-sea-darkness",
+        "geo-clouds-hail"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-deep-sea-darkness",
+      "type": "ayah",
+      "topicPath": [
+        "geology",
+        "oceanography",
+        "deep-sea-currents-and-darkness"
+      ],
+      "title": "Darkness in a Vast Deep Sea",
+      "strength": "clear-allusion",
+      "explanation": "This verse layers darkness upon darkness in a deep sea, wave above wave and cloud above, so a hand can scarcely be seen. Sunlight fades within the first hundred metres of ocean, and internal waves move unseen below the surface. The image is a clear allusion to a realm no seventh century diver could visit.",
+      "scienceCitations": [
+        "NOAA Ocean Exploration, Light in the deep ocean"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Baydawi (Anwar al-Tanzil), vol 4 p 109, discussing this passage in the context of darkness in the deep sea. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 24,
+        "ayahFrom": 40,
+        "ayahTo": 40,
+        "surahName": "An-Nur"
+      },
+      "relatedIds": [
+        "geo-rain-revives-land",
+        "geo-two-seas-barrier"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-rain-revives-land",
+      "type": "ayah",
+      "topicPath": [
+        "geology",
+        "soil-and-paleoclimate",
+        "soil-fertility-and-revival"
+      ],
+      "title": "Rain Revives Dead Land",
+      "strength": "direct-mention",
+      "explanation": "This verse describes winds stirring clouds, rain sent to a dead land, and the earth revived after its death. Soil science shows dormant seeds and microbes respond rapidly to moisture, greening dry landscapes within days. It is a direct observation anyone in an arid land can verify each season.",
+      "scienceCitations": [
+        "USDA Natural Resources Conservation Service, Soil health basics"
+      ],
+      "ayah": {
+        "surah": 35,
+        "ayahFrom": 9,
+        "ayahTo": 9,
+        "surahName": "Fatir"
+      },
+      "relatedIds": [
+        "geo-well-groundwater",
+        "geo-deep-sea-darkness"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "geo-well-groundwater",
+      "type": "hadith",
+      "topicPath": [
+        "geology",
+        "hydrology-and-water-cycle",
+        "groundwater-and-springs"
+      ],
+      "title": "Digging a Well",
+      "strength": "direct-mention",
+      "explanation": "This hadith grants whoever digs a well a protected surround of forty forearms for his flocks. Wells tap groundwater stored in aquifers, and protecting the area around a wellhead keeps that water cleaner. The ruling reflects practical hydrogeology in a dry land, graded Hasan by Al-Albani in the dataset.",
+      "scienceCitations": [
+        "USGS, Groundwater wells and aquifers"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sunan Ibn Majah",
+            "number": "2486",
+            "datasetEdition": "eng-ibnmajah",
+            "datasetNumber": 2486,
+            "grade": "Hasan",
+            "gradedBy": "Al-Albani"
+          }
+        ],
+        "arabic": "حَدَّثَنَا الْوَلِيدُ بْنُ عَمْرِو بْنِ سُكَيْنٍ، حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ الْمُثَنَّى، ح وَحَدَّثَنَا الْحَسَنُ بْنُ مُحَمَّدِ بْنِ الصَّبَّاحِ، حَدَّثَنَا عَبْدُ الْوَهَّابِ بْنُ عَطَاءٍ، قَالاَ حَدَّثَنَا إِسْمَاعِيلُ الْمَكِّيُّ، عَنِ الْحَسَنِ، عَنْ عَبْدِ اللَّهِ بْنِ مُغَفَّلٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ \"‏ مَنْ حَفَرَ بِئْرًا فَلَهُ أَرْبَعُونَ ذِرَاعًا عَطَنًا لِمَاشِيَتِهِ ‏\"‏ ‏.‏",
+        "english": "It was narrated from 'Abdullah bin Mughaffal that the Prophet (ﷺ) said:“Whoever digs a well, is entitled to forty forearms' length surrounding it is as a resting place for his flocks.”"
+      },
+      "relatedIds": [
+        "geo-mountains-firm",
+        "geo-rain-revives-land"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-honey-abdomen",
+      "type": "hadith",
+      "topicPath": [
+        "medicine",
+        "therapeutics-and-pharmacology",
+        "honey-and-natural-remedies"
+      ],
+      "title": "Let Him Drink Honey",
+      "strength": "direct-mention",
+      "explanation": "In this hadith a man's brother with abdominal trouble is repeatedly told to drink honey, and is cured. Honey has antimicrobial and soothing properties and is used in some modern wound and cough care, though it is not a cure-all. The card reports the narration honestly and leaves treatment decisions to clinicians.",
+      "scienceCitations": [
+        "National Center for Complementary and Integrative Health, Honey fact sheet"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "5684",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 5684,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَيَّاشُ بْنُ الْوَلِيدِ، حَدَّثَنَا عَبْدُ الأَعْلَى، حَدَّثَنَا سَعِيدٌ، عَنْ قَتَادَةَ، عَنْ أَبِي الْمُتَوَكِّلِ، عَنْ أَبِي سَعِيدٍ، أَنَّ رَجُلاً، أَتَى النَّبِيَّ صلى الله عليه وسلم فَقَالَ أَخِي يَشْتَكِي بَطْنَهُ‏.‏ فَقَالَ ‏\"‏ اسْقِهِ عَسَلاً ‏\"‏‏.‏ ثُمَّ أَتَى الثَّانِيَةَ فَقَالَ ‏\"‏ اسْقِهِ عَسَلاً ‏\"‏‏.‏ ثُمَّ أَتَاهُ فَقَالَ فَعَلْتُ‏.‏ فَقَالَ ‏\"‏ صَدَقَ اللَّهُ، وَكَذَبَ بَطْنُ أَخِيكَ، اسْقِهِ عَسَلاً ‏\"‏‏.‏ فَسَقَاهُ فَبَرَأَ‏.‏",
+        "english": "Narrated Abu Sa`id Al-Khudri:A man came to the Prophet (ﷺ) and said, \"My brother has some Abdominal trouble.\" The Prophet (ﷺ) said to him \"Let him drink honey.\" The man came for the second time and the Prophet (ﷺ) said to him, 'Let him drink honey.\" He came for the third time and the Prophet (ﷺ) said, \"Let him drink honey.\" He returned again and said, \"I have done that ' The Prophet (ﷺ) then said, \"Allah has said the truth, but your brother's `Abdomen has told a lie. Let him drink honey.\" So he made him drink honey and he was cured"
+      },
+      "relatedIds": [
+        "med-quarantine-plague",
+        "med-breastfeeding-two-years"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-quarantine-plague",
+      "type": "hadith",
+      "topicPath": [
+        "medicine",
+        "preventive-medicine-and-hygiene",
+        "contagion-control"
+      ],
+      "title": "Do Not Enter, Do Not Leave",
+      "strength": "direct-mention",
+      "explanation": "This hadith, in both Sahih collections, instructs not to enter a land where plague has broken out, and not to leave if you are already there. That is the core logic of quarantine and cordon sanitaire, still used to slow epidemics. Few pre-modern texts state movement restriction for contagion so plainly.",
+      "scienceCitations": [
+        "World Health Organization, Plague fact sheet"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "5728",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 5728,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "2218a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 5772,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا حَفْصُ بْنُ عُمَرَ، حَدَّثَنَا شُعْبَةُ، قَالَ أَخْبَرَنِي حَبِيبُ بْنُ أَبِي ثَابِتٍ، قَالَ سَمِعْتُ إِبْرَاهِيمَ بْنَ سَعْدٍ، قَالَ سَمِعْتُ أُسَامَةَ بْنَ زَيْدٍ، يُحَدِّثُ سَعْدًا عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا سَمِعْتُمْ بِالطَّاعُونِ بِأَرْضٍ فَلاَ تَدْخُلُوهَا، وَإِذَا وَقَعَ بِأَرْضٍ وَأَنْتُمْ بِهَا فَلاَ تَخْرُجُوا مِنْهَا ‏\"‏‏.‏ فَقُلْتُ أَنْتَ سَمِعْتَهُ يُحَدِّثُ سَعْدًا وَلاَ يُنْكِرُهُ قَالَ نَعَمْ‏.‏",
+        "english": "Narrated Saud:The Prophet (ﷺ) said, \"If you hear of an outbreak of plague in a land, do not enter it; but if the plague breaks out in a place while you are in it, do not leave that place"
+      },
+      "relatedIds": [
+        "med-siwak",
+        "med-honey-abdomen"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-siwak",
+      "type": "hadith",
+      "topicPath": [
+        "medicine",
+        "preventive-medicine-and-hygiene",
+        "oral-and-nail-hygiene"
+      ],
+      "title": "Siwak at Every Prayer",
+      "strength": "direct-mention",
+      "explanation": "This hadith says that, were it not a hardship, cleaning the teeth with siwak would have been ordered at every prayer. Miswak sticks contain natural antibacterial compounds and mechanically remove plaque, and dental studies find them effective when used properly. Frequent oral hygiene prevents gum disease and decay.",
+      "scienceCitations": [
+        "World Health Organization, Oral health fact sheet"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "887",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 887,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، قَالَ أَخْبَرَنَا مَالِكٌ، عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لَوْلاَ أَنْ أَشُقَّ عَلَى أُمَّتِي ـ أَوْ عَلَى النَّاسِ ـ لأَمَرْتُهُمْ بِالسِّوَاكِ مَعَ كُلِّ صَلاَةٍ ‏\"‏‏.‏",
+        "english": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"If I had not found it hard for my followers or the people, I would have ordered them to clean their teeth with Siwak for every prayer"
+      },
+      "relatedIds": [
+        "med-stomach-thirds",
+        "med-quarantine-plague"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-stomach-thirds",
+      "type": "hadith",
+      "topicPath": [
+        "medicine",
+        "nutrition-and-metabolism",
+        "moderation-and-caloric-balance"
+      ],
+      "title": "A Third for Food",
+      "strength": "direct-mention",
+      "explanation": "This hadith warns against filling the stomach, suggesting a third for food, a third for drink and a third for breath. Nutrition science links habitual overeating with obesity and metabolic disease, while moderation aids weight control. The thirds are guidance for restraint, not a measured dietary prescription.",
+      "scienceCitations": [
+        "World Health Organization, Healthy diet fact sheet"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Jami` at-Tirmidhi",
+            "number": "2380",
+            "datasetEdition": "eng-tirmidhi",
+            "datasetNumber": 2380,
+            "grade": "Sahih",
+            "gradedBy": "Al-Albani"
+          },
+          {
+            "book": "Sunan Ibn Majah",
+            "number": "3349",
+            "datasetEdition": "eng-ibnmajah",
+            "datasetNumber": 3349,
+            "grade": "Sahih",
+            "gradedBy": "Al-Albani"
+          }
+        ],
+        "arabic": "حَدَّثَنَا سُوَيْدُ بْنُ نَصْرٍ، أَخْبَرَنَا عَبْدُ اللَّهِ بْنُ الْمُبَارَكِ، أَخْبَرَنَا إِسْمَاعِيلُ بْنُ عَيَّاشٍ، حَدَّثَنِي أَبُو سَلَمَةَ الْحِمْصِيُّ، وَحَبِيبُ بْنُ صَالِحٍ، عَنْ يَحْيَى بْنِ جَابِرٍ الطَّائِيِّ، عَنْ مِقْدَامِ بْنِ مَعْدِيكَرِبَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ ‏\"‏ ‏.‏ حَدَّثَنَا الْحَسَنُ بْنُ عَرَفَةَ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ عَيَّاشٍ، نَحْوَهُ ‏.‏ وَقَالَ الْمِقْدَامُ بْنُ مَعْدِيكَرِبَ عَنِ النَّبِيِّ صلى الله عليه وسلم وَلَمْ يَذْكُرْ فِيهِ سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ ‏.‏",
+        "english": "Miqdam bin Ma'dikarib said:\"I heard the Messenger of Allah (S.a.w) saying: 'The human does not fill any container that is worse than his stomach. It is sufficient for the son of Adam to eat what will support his back. If this is not possible, then a third for food, a third for drink, and third for his breath"
+      },
+      "relatedIds": [
+        "med-seek-treatment",
+        "med-siwak"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-seek-treatment",
+      "type": "hadith",
+      "topicPath": [
+        "medicine",
+        "therapeutics-and-pharmacology",
+        "evidence-based-medical-treatment"
+      ],
+      "title": "Make Use of Medical Treatment",
+      "strength": "direct-mention",
+      "explanation": "In this hadith the Prophet ﷺ answers desert Arabs asking about medical treatment by telling them to use it, for every disease has a remedy except old age. It is a direct encouragement of medicine rather than fatalism. Seeking qualified care remains the practical reading today.",
+      "scienceCitations": [
+        "World Health Organization, Traditional and complementary medicine"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sunan Abi Dawud",
+            "number": "3855",
+            "datasetEdition": "eng-abudawud",
+            "datasetNumber": 3855,
+            "grade": "Sahih",
+            "gradedBy": "Al-Albani"
+          }
+        ],
+        "arabic": "حَدَّثَنَا حَفْصُ بْنُ عُمَرَ النَّمَرِيُّ، حَدَّثَنَا شُعْبَةُ، عَنْ زِيَادِ بْنِ عِلاَقَةَ، عَنْ أُسَامَةَ بْنِ شَرِيكٍ، قَالَ أَتَيْتُ النَّبِيَّ صلى الله عليه وسلم وَأَصْحَابُهُ كَأَنَّمَا عَلَى رُءُوسِهِمُ الطَّيْرُ فَسَلَّمْتُ ثُمَّ قَعَدْتُ فَجَاءَ الأَعْرَابُ مِنْ هَا هُنَا وَهَا هُنَا فَقَالُوا يَا رَسُولَ اللَّهِ أَنَتَدَاوَى فَقَالَ ‏ \"‏ تَدَاوَوْا فَإِنَّ اللَّهَ عَزَّ وَجَلَّ لَمْ يَضَعْ دَاءً إِلاَّ وَضَعَ لَهُ دَوَاءً غَيْرَ دَاءٍ وَاحِدٍ الْهَرَمُ ‏\"‏ ‏.‏",
+        "english": "Narrated Usamah ibn Sharik: I came to the Prophet (ﷺ) and his Companions were sitting as if they had birds on their heads. I saluted and sat down. The desert Arabs then came from here and there. They asked: Messenger of Allah, should we make use of medical treatment? He replied: Make use of medical treatment, for Allah has not made a disease without appointing a remedy for it, with the exception of one disease, namely old age"
+      },
+      "relatedIds": [
+        "med-breastfeeding-two-years",
+        "med-stomach-thirds"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "med-breastfeeding-two-years",
+      "type": "ayah",
+      "topicPath": [
+        "medicine",
+        "maternal-and-child-health",
+        "breastfeeding-and-immunity"
+      ],
+      "title": "Two Full Years of Nursing",
+      "strength": "direct-mention",
+      "explanation": "This verse sets nursing at two full years for whoever wishes to complete the term, with provision and clothing owed to the mother. Health authorities recommend continued breastfeeding to two years and beyond, as breast milk carries antibodies and tailored nutrition. The verse pairs the child's need with support for the mother.",
+      "scienceCitations": [
+        "World Health Organization, Breastfeeding recommendations"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: al-Bahr al-Madid by Ibn Ajiba, vol 1 p 261, discussing this passage in the context of the nursing period. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 2,
+        "ayahFrom": 233,
+        "ayahTo": 233,
+        "surahName": "Al-Baqarah"
+      },
+      "relatedIds": [
+        "med-honey-abdomen",
+        "med-seek-treatment"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-hearts-find-rest",
+      "type": "ayah",
+      "topicPath": [
+        "psychology",
+        "emotion-and-stress",
+        "anxiety-and-tranquility"
+      ],
+      "title": "Hearts Find Rest",
+      "strength": "direct-mention",
+      "explanation": "This verse says that in the remembrance of Allah hearts find rest. Research on contemplative practice and repetitive prayer shows measurable calming of stress responses for many people. The card links a spiritual claim with a studied psychological effect, without reducing one to the other.",
+      "scienceCitations": [
+        "American Psychological Association, Mindfulness and stress research"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qasimi (Mahasin al-Ta'wil), vol 6 p 282, discussing this passage in the context of hearts finding rest. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 13,
+        "ayahFrom": 28,
+        "ayahTo": 28,
+        "surahName": "Ar-Ra'd"
+      },
+      "relatedIds": [
+        "psych-hardship-ease",
+        "psych-jacob-grief"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-hardship-ease",
+      "type": "ayah",
+      "topicPath": [
+        "psychology",
+        "mental-health-and-resilience",
+        "hope-vs-learned-helplessness"
+      ],
+      "title": "With Hardship, Ease",
+      "strength": "direct-mention",
+      "explanation": "These verses repeat that with hardship comes ease, twice for emphasis. Resilience research shows that expecting difficulty to be temporary and survivable protects against learned helplessness. The repetition itself models the reframing psychologists teach.",
+      "scienceCitations": [
+        "American Psychological Association, Resilience guide"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: al-Tafsir al-Wasit by Muhammad Sayyid Tantawi, vol 15 p 439, discussing this passage in the context of ease with hardship. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 94,
+        "ayahFrom": 5,
+        "ayahTo": 6,
+        "surahName": "Ash-Sharh"
+      },
+      "relatedIds": [
+        "psych-gratitude-increase",
+        "psych-hearts-find-rest"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-gratitude-increase",
+      "type": "ayah",
+      "topicPath": [
+        "psychology",
+        "motivation-and-behavior",
+        "gratitude-and-well-being"
+      ],
+      "title": "Gratitude and Increase",
+      "strength": "direct-mention",
+      "explanation": "This verse promises that if people are grateful, Allah will increase them. Gratitude practice is one of the better supported positive psychology interventions, associated with improved mood and relationships. The verse frames gratitude as both worship and a path to more good.",
+      "scienceCitations": [
+        "Emmons and McCullough, Counting blessings versus burdens, Journal of Personality and Social Psychology"
+      ],
+      "ayah": {
+        "surah": 14,
+        "ayahFrom": 7,
+        "ayahTo": 7,
+        "surahName": "Ibrahim"
+      },
+      "relatedIds": [
+        "psych-intentions",
+        "psych-hardship-ease"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-intentions",
+      "type": "hadith",
+      "topicPath": [
+        "psychology",
+        "motivation-and-behavior",
+        "intention-and-cognitive-framing"
+      ],
+      "title": "Deeds Are by Intentions",
+      "strength": "direct-mention",
+      "explanation": "This opening hadith of Sahih al-Bukhari says deeds are judged by intentions, and each person gets what they intended. Psychology likewise finds that framing and purpose change how actions are experienced and sustained. It is a direct teaching on the inner side of behaviour.",
+      "scienceCitations": [
+        "American Psychological Association, Motivation and goal setting research"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "1",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 1,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا الْحُمَيْدِيُّ عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ ، قَالَ : حَدَّثَنَا سُفْيَانُ ، قَالَ : حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ ، قَالَ : أَخْبَرَنِي مُحَمَّدُ بْنُ إِبْرَاهِيمَ التَّيْمِيُّ ، أَنَّهُ سَمِعَ عَلْقَمَةَ بْنَ وَقَّاصٍ اللَّيْثِيَّ ، يَقُولُ : سَمِعْتُ عُمَرَ بْنَ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ عَلَى الْمِنْبَرِ، قَالَ : سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، يَقُولُ : \" إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+        "english": "Narrated 'Umar bin Al-Khattab: I heard Allah's Messenger (ﷺ) saying, \"The reward of deeds depends upon the intentions and every person will get the reward according to what he has intended. So whoever emigrated for worldly benefits or for a woman to marry, his emigration was for what he emigrated for"
+      },
+      "relatedIds": [
+        "psych-speak-good-silence",
+        "psych-gratitude-increase"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-speak-good-silence",
+      "type": "hadith",
+      "topicPath": [
+        "psychology",
+        "social-psychology",
+        "conflict-resolution"
+      ],
+      "title": "Speak Good or Keep Silent",
+      "strength": "direct-mention",
+      "explanation": "This hadith links belief with not harming neighbours, honouring guests, and speaking good or keeping silent. Communication research shows pausing before speaking prevents escalation in conflict. Silence, used deliberately, is a regulation skill rather than weakness.",
+      "scienceCitations": [
+        "American Psychological Association, Anger and conflict management"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "6136",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 6136,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ، حَدَّثَنَا ابْنُ مَهْدِيٍّ، حَدَّثَنَا سُفْيَانُ، عَنْ أَبِي حَصِينٍ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ ‏\"‏‏.‏",
+        "english": "Narrated Abu Huraira:The Prophet (ﷺ) said, \"Whoever believes in Allah and the Last Day, should not hurt his neighbor and whoever believes in Allah and the Last Day, should serve his guest generously and whoever believes in Allah and the Last Day, should speak what is good or keep silent"
+      },
+      "relatedIds": [
+        "psych-jacob-grief",
+        "psych-intentions"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "psych-jacob-grief",
+      "type": "ayah",
+      "topicPath": [
+        "psychology",
+        "emotion-and-stress",
+        "grief-and-coping"
+      ],
+      "title": "I Complain of My Grief to Allah",
+      "strength": "direct-mention",
+      "explanation": "In this verse Jacob, grieving for Joseph, says he complains of his anguish and sorrow only to Allah. Expressing grief to a trusted listener, rather than suppressing it, is associated with healthier coping. The verse dignifies sorrow while directing it toward support.",
+      "scienceCitations": [
+        "American Psychological Association, Grief and coping resources"
+      ],
+      "ayah": {
+        "surah": 12,
+        "ayahFrom": 86,
+        "ayahTo": 86,
+        "surahName": "Yusuf"
+      },
+      "relatedIds": [
+        "psych-hearts-find-rest",
+        "psych-speak-good-silence"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-waste-not",
+      "type": "ayah",
+      "topicPath": [
+        "ecology",
+        "resource-stewardship",
+        "avoiding-waste-and-overconsumption"
+      ],
+      "title": "Eat and Drink, But Waste Not",
+      "strength": "direct-mention",
+      "explanation": "This verse permits eating, drinking and fine dress while forbidding waste, saying Allah does not love the wasteful. Food waste drives emissions, water loss and land pressure across the supply chain. The principle of enough without excess is a direct ecological ethic.",
+      "scienceCitations": [
+        "UN Environment Programme, Food Waste Index Report"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: al-Bahr al-Madid by Ibn Ajiba, vol 2 p 210, discussing this passage in the context of the prohibition of waste. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 7,
+        "ayahFrom": 31,
+        "ayahTo": 31,
+        "surahName": "Al-A'raf"
+      },
+      "relatedIds": [
+        "eco-corruption-land-sea",
+        "eco-rain-plants"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-corruption-land-sea",
+      "type": "ayah",
+      "topicPath": [
+        "ecology",
+        "habitat-and-climate-balance",
+        "land-degradation"
+      ],
+      "title": "Corruption on Land and Sea",
+      "strength": "clear-allusion",
+      "explanation": "This verse says corruption has appeared on land and sea because of what people's hands have earned. Deforestation, pollution and overfishing are human-caused degradations now measured on every continent and ocean. Read as allusion, the verse names human responsibility for environmental harm.",
+      "scienceCitations": [
+        "UN Environment Programme, Global Environment Outlook"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Sa'di (Taysir al-Karim al-Rahman), vol 1 p 643, discussing this passage in the context of corruption on land and sea. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 30,
+        "ayahFrom": 41,
+        "ayahTo": 41,
+        "surahName": "Ar-Rum"
+      },
+      "relatedIds": [
+        "eco-planting-tree",
+        "eco-waste-not"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-planting-tree",
+      "type": "hadith",
+      "topicPath": [
+        "ecology",
+        "habitat-and-climate-balance",
+        "reforestation-and-tree-planting"
+      ],
+      "title": "Planting Is Charity",
+      "strength": "direct-mention",
+      "explanation": "This hadith, in both Sahih collections, counts planting a tree or sowing seed that birds, people or animals eat from as charity. Trees store carbon, shelter wildlife, cool streets and hold soil, so the reward language matches measurable benefit. It is a direct encouragement to plant and tend.",
+      "scienceCitations": [
+        "Food and Agriculture Organization, Trees and forests benefits"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "2320",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 2320,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "1552a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 3968,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا أَبُو عَوَانَةَ، ح وَحَدَّثَنِي عَبْدُ الرَّحْمَنِ بْنُ الْمُبَارَكِ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ قَتَادَةَ، عَنْ أَنَسٍ ـ رضى الله عنه ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلاَّ كَانَ لَهُ بِهِ صَدَقَةٌ ‏\"‏‏.‏ وَقَالَ لَنَا مُسْلِمٌ حَدَّثَنَا أَبَانُ، حَدَّثَنَا قَتَادَةُ، حَدَّثَنَا أَنَسٌ، عَنِ النَّبِيِّ صلى الله عليه وسلم‏.‏",
+        "english": "Narrated Anas bin Malik:Allah's Messenger (ﷺ) said, \"There is none amongst the Muslims who plants a tree or sows seeds, and then a bird, or a person or an animal eats from it, but is regarded as a charitable gift for him"
+      },
+      "relatedIds": [
+        "eco-cat-welfare",
+        "eco-corruption-land-sea"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-cat-welfare",
+      "type": "hadith",
+      "topicPath": [
+        "ecology",
+        "habitat-and-climate-balance",
+        "animal-welfare-and-habitats"
+      ],
+      "title": "The Woman and the Cat",
+      "strength": "direct-mention",
+      "explanation": "This hadith tells of a woman punished for tying a cat, neither feeding it nor freeing it to eat from the earth. Animal welfare science and law now recognise duties of food, water and freedom from suffering for kept animals. The narration makes neglect of a small creature a grave matter.",
+      "scienceCitations": [
+        "World Organisation for Animal Health, Animal welfare standards"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "3318",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 3318,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا نَصْرُ بْنُ عَلِيٍّ، أَخْبَرَنَا عَبْدُ الأَعْلَى، حَدَّثَنَا عُبَيْدُ اللَّهِ بْنُ عُمَرَ، عَنْ نَافِعٍ، عَنِ ابْنِ عُمَرَ ـ رضى الله عنهما ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ دَخَلَتِ امْرَأَةٌ النَّارَ فِي هِرَّةٍ رَبَطَتْهَا، فَلَمْ تُطْعِمْهَا، وَلَمْ تَدَعْهَا تَأْكُلُ مِنْ خِشَاشِ الأَرْضِ ‏\"‏‏.‏ قَالَ وَحَدَّثَنَا عُبَيْدُ اللَّهِ عَنْ سَعِيدٍ الْمَقْبُرِيِّ عَنْ أَبِي هُرَيْرَةَ عَنِ النَّبِيِّ صلى الله عليه وسلم مِثْلَهُ‏.‏",
+        "english": "Narrated Ibn `Umar:The Prophet (ﷺ) said, \"A woman entered the (Hell) Fire because of a cat which she had tied, neither giving it food nor setting it free to eat from the vermin of the earth"
+      },
+      "relatedIds": [
+        "eco-stagnant-water",
+        "eco-planting-tree"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-stagnant-water",
+      "type": "hadith",
+      "topicPath": [
+        "ecology",
+        "resource-stewardship",
+        "water-conservation"
+      ],
+      "title": "Do Not Pollute Standing Water",
+      "strength": "direct-mention",
+      "explanation": "These reports forbid urinating in standing water and then washing in it. Stagnant water concentrates pathogens and pollutants because it is not flushed by flow, a basic principle of sanitation. Protecting shared water sources is preventive public health and ecology at once.",
+      "scienceCitations": [
+        "World Health Organization, Water sanitation and health"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih Muslim",
+            "number": "281",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 655,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          },
+          {
+            "book": "Sunan Abi Dawud",
+            "number": "69",
+            "datasetEdition": "eng-abudawud",
+            "datasetNumber": 69,
+            "grade": "Sahih",
+            "gradedBy": "Al-Albani"
+          }
+        ],
+        "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ يَحْيَى، وَمُحَمَّدُ بْنُ رُمْحٍ، قَالاَ أَخْبَرَنَا اللَّيْثُ، ح وَحَدَّثَنَا قُتَيْبَةُ، حَدَّثَنَا اللَّيْثُ، عَنْ أَبِي الزُّبَيْرِ، عَنْ جَابِرٍ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ نَهَى أَنْ يُبَالَ فِي الْمَاءِ الرَّاكِدِ ‏.‏",
+        "english": "Jabir reported:The Messenger of Allah (ﷺ) forbade to urinate in stagnant water"
+      },
+      "relatedIds": [
+        "eco-rain-plants",
+        "eco-cat-welfare"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eco-rain-plants",
+      "type": "ayah",
+      "topicPath": [
+        "ecology",
+        "biogeochemical-cycles",
+        "seasonal-regeneration"
+      ],
+      "title": "Rain, Plants and Livestock",
+      "strength": "direct-mention",
+      "explanation": "These verses describe rain sent down, drink for people, and plants and trees in which livestock graze. This is the seasonal cycle of water, photosynthesis and herbivory that renews grasslands each year. The passage traces an ecosystem in a few lines.",
+      "scienceCitations": [
+        "Campbell Biology, chapter on ecosystems and nutrient cycling"
+      ],
+      "ayah": {
+        "surah": 16,
+        "ayahFrom": 10,
+        "ayahTo": 11,
+        "surahName": "An-Nahl"
+      },
+      "relatedIds": [
+        "eco-waste-not",
+        "eco-stagnant-water"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-verify-news",
+      "type": "ayah",
+      "topicPath": [
+        "computer-science",
+        "human-computer-ethics",
+        "truthfulness-and-misinformation-filtering"
+      ],
+      "title": "Verify the News",
+      "strength": "direct-mention",
+      "explanation": "This verse commands believers to verify a report brought by an unreliable person, lest they harm people in ignorance. Source checking before sharing is exactly the discipline that slows misinformation online. The verse gives a verification rule older than the printing press.",
+      "scienceCitations": [
+        "UNESCO, Media and information literacy resources"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Qur'an al-Karim by Muhammad Isma'il al-Muqaddam, vol 134 p 1, discussing this passage in the context of verifying a report. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 49,
+        "ayahFrom": 6,
+        "ayahTo": 6,
+        "surahName": "Al-Hujurat"
+      },
+      "relatedIds": [
+        "cs-taught-by-pen",
+        "cs-inheritance-shares-algorithm"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-taught-by-pen",
+      "type": "ayah",
+      "topicPath": [
+        "computer-science",
+        "information-and-encoding",
+        "preservation-and-checksums"
+      ],
+      "title": "Taught by the Pen",
+      "strength": "reflection",
+      "explanation": "These verses say Allah taught by the pen, teaching humanity what it did not know. Writing is humanity's first durable information storage, letting knowledge outlive memory and travel between minds. Computing continues that same project of encoding and preserving information.",
+      "scienceCitations": [
+        "Shannon, A Mathematical Theory of Communication, Bell System Technical Journal"
+      ],
+      "ayah": {
+        "surah": 96,
+        "ayahFrom": 4,
+        "ayahTo": 5,
+        "surahName": "Al-'Alaq"
+      },
+      "relatedIds": [
+        "cs-lie-against-me",
+        "cs-verify-news"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-lie-against-me",
+      "type": "hadith",
+      "topicPath": [
+        "computer-science",
+        "data-integrity-and-provenance",
+        "source-authentication"
+      ],
+      "title": "Do Not Fabricate Against Me",
+      "strength": "direct-mention",
+      "explanation": "This hadith warns severely against deliberately lying about the Prophet ﷺ. Hadith science grew from that warning, authenticating reports through chains of narrators, much as provenance systems verify who produced data and whether it was altered. Attribution integrity is the shared principle.",
+      "scienceCitations": [
+        "Encyclopaedia of Islam, article on isnad"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "108",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 108,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا أَبُو مَعْمَرٍ، قَالَ حَدَّثَنَا عَبْدُ الْوَارِثِ، عَنْ عَبْدِ الْعَزِيزِ، قَالَ أَنَسٌ إِنَّهُ لَيَمْنَعُنِي أَنْ أُحَدِّثَكُمْ حَدِيثًا كَثِيرًا أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ \"‏ مَنْ تَعَمَّدَ عَلَىَّ كَذِبًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ ‏\"‏‏.‏",
+        "english": "Narrated Anas:The fact which stops me from narrating a great number of Hadiths to you is that the Prophet (ﷺ) said: \"Whoever tells a lie against me intentionally, then (surely) let him occupy his seat in Hell-fire"
+      },
+      "relatedIds": [
+        "cs-shepherd-accountability",
+        "cs-taught-by-pen"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-shepherd-accountability",
+      "type": "hadith",
+      "topicPath": [
+        "computer-science",
+        "human-computer-ethics",
+        "algorithmic-accountability"
+      ],
+      "title": "Every Shepherd Is Accountable",
+      "strength": "reflection",
+      "explanation": "This hadith says each person is a shepherd responsible for their flock, from ruler to household member. As algorithms make decisions affecting people, accountability frameworks insist a human owner answer for outcomes. The reflection transfers an old duty of care to new systems.",
+      "scienceCitations": [
+        "OECD, AI Principles on accountability"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sunan Abi Dawud",
+            "number": "2928",
+            "datasetEdition": "eng-abudawud",
+            "datasetNumber": 2928,
+            "grade": "Sahih",
+            "gradedBy": "Al-Albani"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "1829a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 4724,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ مَسْلَمَةَ، عَنْ مَالِكٍ، عَنْ عَبْدِ اللَّهِ بْنِ دِينَارٍ، عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ أَلاَ كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ فَالأَمِيرُ الَّذِي عَلَى النَّاسِ رَاعٍ عَلَيْهِمْ وَهُوَ مَسْئُولٌ عَنْهُمْ وَالرَّجُلُ رَاعٍ عَلَى أَهْلِ بَيْتِهِ وَهُوَ مَسْئُولٌ عَنْهُمْ وَالْمَرْأَةُ رَاعِيَةٌ عَلَى بَيْتِ بَعْلِهَا وَوَلَدِهِ وَهِيَ مَسْئُولَةٌ عَنْهُمْ وَالَعَبْدُ رَاعٍ عَلَى مَالِ سَيِّدِهِ وَهُوَ مَسْئُولٌ عَنْهُ فَكُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ ‏\"‏ ‏.‏",
+        "english": "Narrated 'Abdullah bin 'Umar:The Messenger of Allah (ﷺ) as saying: Each of you is a shepherd and each of you is responsible for his flock. The amir (ruler) who is over the people is a shepherd and is responsible for his flock; a man is a shepherd in charge of the inhabitants of his household and he is responsible for his flock; a woman is a shepherdess in charge of her husband's house and children and she is responsible for them; and a man's slave is a shepherd in charge of his master's property and he is responsible for it. So each of you is a shepherd and each of you is responsible for his flock"
+      },
+      "relatedIds": [
+        "cs-pursue-not-unknown",
+        "cs-lie-against-me"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-pursue-not-unknown",
+      "type": "ayah",
+      "topicPath": [
+        "computer-science",
+        "algorithms-and-decision-rules",
+        "rule-based-verification"
+      ],
+      "title": "Do Not Pursue What You Do Not Know",
+      "strength": "direct-mention",
+      "explanation": "This verse forbids pursuing what one has no knowledge of, noting hearing, sight and heart will all be questioned. Evidence based decision rules, in medicine, law and software, follow the same discipline of acting only on verified input. It is a direct epistemic rule with modern echoes.",
+      "scienceCitations": [
+        "National Institute of Standards and Technology, AI Risk Management Framework"
+      ],
+      "ayah": {
+        "surah": 17,
+        "ayahFrom": 36,
+        "ayahTo": 36,
+        "surahName": "Al-Isra"
+      },
+      "relatedIds": [
+        "cs-inheritance-shares-algorithm",
+        "cs-shepherd-accountability"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "cs-inheritance-shares-algorithm",
+      "type": "hadith",
+      "topicPath": [
+        "computer-science",
+        "algorithms-and-decision-rules",
+        "step-by-step-legal-algorithms-inheritance"
+      ],
+      "title": "Give the Shares to Those Entitled",
+      "strength": "direct-mention",
+      "explanation": "This hadith instructs giving prescribed inheritance shares to those entitled, with the remainder to the nearest male relative. Together with the Quranic fractions it forms a step by step decision procedure with defined inputs, order and edge cases. Jurists computed it by hand for centuries, an algorithm before computers.",
+      "scienceCitations": [
+        "Encyclopaedia of Islam, article on fara'id inheritance shares"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "6732",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 6732,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          },
+          {
+            "book": "Sahih Muslim",
+            "number": "1615a",
+            "datasetEdition": "eng-muslim",
+            "datasetNumber": 4141,
+            "grade": "Sahih",
+            "gradedBy": "Sahih Muslim collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ، حَدَّثَنَا وُهَيْبٌ، حَدَّثَنَا ابْنُ طَاوُسٍ، عَنْ أَبِيهِ، عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهْوَ لأَوْلَى رَجُلٍ ذَكَرٍ ‏\"‏‏.‏",
+        "english": "Narrated Ibn `Abbas:The Prophet (ﷺ) said, \"Give the Fara'id (the shares of the inheritance that are prescribed in the Qur'an) to those who are entitled to receive it. Then whatever remains, should be given to the closest male relative of the deceased"
+      },
+      "relatedIds": [
+        "cs-verify-news",
+        "cs-pursue-not-unknown"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-iron-copper-barrier",
+      "type": "ayah",
+      "topicPath": [
+        "engineering",
+        "materials-and-metallurgy",
+        "smelting-and-iron-forging"
+      ],
+      "title": "Blocks of Iron and Molten Copper",
+      "strength": "direct-mention",
+      "explanation": "These verses describe Dhul-Qarnayn building a barrier from blocks of iron heated until like fire, then pouring molten copper over it. That is real metallurgy, combining iron mass with a copper coating for strength and sealing. The passage reads like a construction sequence, bellows and all.",
+      "scienceCitations": [
+        "Callister and Rethwisch, Materials Science and Engineering, chapter on metals"
+      ],
+      "classicalNote": "Classical commentary consulted via Qaf: Tafsir al-Tha'labi (al-Kashf wa al-Bayan), vol 17 p 289, discussing this passage in the context of the iron barrier. Consulted as a research aid via Qaf; the Quran text itself is not bundled and hydrates from Quran Foundation Content Sync.",
+      "ayah": {
+        "surah": 18,
+        "ayahFrom": 95,
+        "ayahTo": 96,
+        "surahName": "Al-Kahf"
+      },
+      "relatedIds": [
+        "eng-noah-ark",
+        "eng-ships-load"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-noah-ark",
+      "type": "ayah",
+      "topicPath": [
+        "engineering",
+        "naval-and-transport-engineering",
+        "hull-buoyancy-and-shipbuilding"
+      ],
+      "title": "Build the Ark Under Our Eyes",
+      "strength": "clear-allusion",
+      "explanation": "This verse commands Noah to build the ark under divine watch and not plead for the wrongdoers. A hull that floats must displace its weight in water, the buoyancy principle every shipbuilder uses. The narrative is presented as allusion to shipbuilding, not as a naval manual.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 1, chapter on fluid statics and buoyancy"
+      ],
+      "ayah": {
+        "surah": 11,
+        "ayahFrom": 37,
+        "ayahTo": 37,
+        "surahName": "Hud"
+      },
+      "relatedIds": [
+        "eng-armour-coats",
+        "eng-iron-copper-barrier"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-armour-coats",
+      "type": "ayah",
+      "topicPath": [
+        "engineering",
+        "materials-and-metallurgy",
+        "composite-strength"
+      ],
+      "title": "Coats of Armour, Measured Well",
+      "strength": "direct-mention",
+      "explanation": "This verse says Allah taught David the making of coats of armour to protect in battle, with links measured precisely. Mail armour distributes force across interlinked rings, an early composite that balances strength with flexibility. Precision in the links is the engineering detail the verse itself highlights.",
+      "scienceCitations": [
+        "Callister and Rethwisch, Materials Science and Engineering, chapter on mechanical properties"
+      ],
+      "ayah": {
+        "surah": 21,
+        "ayahFrom": 80,
+        "ayahTo": 80,
+        "surahName": "Al-Anbiya"
+      },
+      "relatedIds": [
+        "eng-foundation",
+        "eng-noah-ark"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-foundation",
+      "type": "ayah",
+      "topicPath": [
+        "engineering",
+        "civil-and-structural-engineering",
+        "foundations-and-load-bearing"
+      ],
+      "title": "A Building on a Firm Foundation",
+      "strength": "reflection",
+      "explanation": "This verse contrasts a building founded on piety with one founded on the edge of a crumbling cliff that collapses with its builder. Structural engineering begins with foundations, because loads must reach competent ground or the whole structure fails. The moral image borrows its force from a real building truth.",
+      "scienceCitations": [
+        "USGS, Earthquake hazards and building foundations"
+      ],
+      "ayah": {
+        "surah": 9,
+        "ayahFrom": 109,
+        "ayahTo": 109,
+        "surahName": "At-Tawbah"
+      },
+      "relatedIds": [
+        "eng-rights-of-road",
+        "eng-armour-coats"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-rights-of-road",
+      "type": "hadith",
+      "topicPath": [
+        "engineering",
+        "urban-planning-and-sanitation",
+        "public-roads-and-rights-of-way"
+      ],
+      "title": "The Rights of the Road",
+      "strength": "direct-mention",
+      "explanation": "This hadith sets conditions for sitting on roads, including lowering the gaze, refraining from harm, returning greetings and enjoining good. Shared streets need rules so passage, safety and dignity are preserved for everyone. Urban design still negotiates exactly these rights of way.",
+      "scienceCitations": [
+        "UN-Habitat, Streets as public spaces and drivers of urban prosperity"
+      ],
+      "hadith": {
+        "references": [
+          {
+            "book": "Sahih al-Bukhari",
+            "number": "2465",
+            "datasetEdition": "eng-bukhari",
+            "datasetNumber": 2465,
+            "grade": "Sahih",
+            "gradedBy": "Sahih al-Bukhari collection"
+          }
+        ],
+        "arabic": "حَدَّثَنَا مُعَاذُ بْنُ فَضَالَةَ، حَدَّثَنَا أَبُو عُمَرَ، حَفْصُ بْنُ مَيْسَرَةَ عَنْ زَيْدِ بْنِ أَسْلَمَ، عَنْ عَطَاءِ بْنِ يَسَارٍ، عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏ إِيَّاكُمْ وَالْجُلُوسَ عَلَى الطُّرُقَاتِ ‏\"‏‏.‏ فَقَالُوا مَا لَنَا بُدٌّ، إِنَّمَا هِيَ مَجَالِسُنَا نَتَحَدَّثُ فِيهَا‏.‏ قَالَ ‏\"‏ فَإِذَا أَبَيْتُمْ إِلاَّ الْمَجَالِسَ فَأَعْطُوا الطَّرِيقَ حَقَّهَا ‏\"‏ قَالُوا وَمَا حَقُّ الطَّرِيقِ قَالَ ‏\"‏ غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَأَمْرٌ بِالْمَعْرُوفِ، وَنَهْىٌ عَنِ الْمُنْكَرِ ‏\"‏‏.‏",
+        "english": "Narrated Abu Sa`id Al-Khudri:The Prophet (ﷺ) said, \"Beware! Avoid sitting on the roads (ways).\" The people said, \"There is no way out of it as these are our sitting places where we have talks.\" The Prophet (ﷺ) said, \"If you must sit there, then observe the rights of the way.\" They asked, \"What are the rights of the way?\" He said, \"They are the lowering of your gazes (on seeing what is illegal to look at), refraining from harming people, returning greetings, advocating good and forbidding evil"
+      },
+      "relatedIds": [
+        "eng-ships-load",
+        "eng-foundation"
+      ],
+      "reviewerStatus": "verified"
+    },
+    {
+      "id": "eng-ships-load",
+      "type": "ayah",
+      "topicPath": [
+        "engineering",
+        "naval-and-transport-engineering",
+        "load-capacity"
+      ],
+      "title": "Ships Laden on the Sea",
+      "strength": "clear-allusion",
+      "explanation": "These verses call the laden ships sailing the sea a sign, and note Allah could create the like of them for people to ride. Cargo capacity is set by displacement, stability and freeboard, calculations every vessel still requires. The image of a loaded hull invites reflection on transport engineering.",
+      "scienceCitations": [
+        "OpenStax, University Physics Volume 1, chapter on fluid statics and buoyancy"
+      ],
+      "ayah": {
+        "surah": 36,
+        "ayahFrom": 41,
+        "ayahTo": 42,
+        "surahName": "Ya-Sin"
+      },
+      "relatedIds": [
+        "eng-iron-copper-barrier",
+        "eng-rights-of-road"
+      ],
+      "reviewerStatus": "verified"
+    }
+  ]
+}
