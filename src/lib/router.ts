@@ -26,6 +26,9 @@ export type Route =
   | { name: "vault" }
   | { name: "library" }
   | { name: "settings" }
+  | { name: "halaqah"; token?: string }
+  | { name: "keepsake" }
+  | { name: "pioneers"; id?: string }
   | { name: "share"; scope: "card" | "topic" | "subcategory" | "science" | "collection"; ids: string[] }
   | { name: "not-found"; path: string };
 
@@ -49,6 +52,9 @@ export function parseHash(hash: string): Route {
   if (seg[0] === "vault") return { name: "vault" };
   if (seg[0] === "library") return { name: "library" };
   if (seg[0] === "settings") return { name: "settings" };
+  if (seg[0] === "halaqah") return { name: "halaqah", token: seg[1] };
+  if (seg[0] === "keepsake") return { name: "keepsake" };
+  if (seg[0] === "pioneers") return { name: "pioneers", id: seg[1] };
   if (seg[0] === "share") {
     if (seg[1] === "card" && seg.length === 3) return { name: "share", scope: "card", ids: [seg[2]] };
     if (seg[1] === "science" && seg.length === 3) return { name: "share", scope: "science", ids: [seg[2]] };
@@ -87,6 +93,9 @@ export const href = {
   vault: "#/vault",
   library: "#/library",
   settings: "#/settings",
+  halaqah: (token?: string) => (token ? `#/halaqah/${token}` : "#/halaqah"),
+  keepsake: "#/keepsake",
+  pioneers: (id?: string) => (id ? `#/pioneers/${encodeURIComponent(id)}` : "#/pioneers"),
   shareCard: (id: string) => `#/share/card/${encodeURIComponent(id)}`,
   shareTopic: (s: string, sub: string, t: string) => `#/share/topic/${s}/${sub}/${t}`,
   shareSubcategory: (s: string, sub: string) => `#/share/subcategory/${s}/${sub}`,

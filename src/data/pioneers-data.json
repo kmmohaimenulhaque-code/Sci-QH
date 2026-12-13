@@ -1,0 +1,1499 @@
+[
+  {
+    "id": "al-khwarizmi",
+    "arabicName": "محمد بن موسى الخوارزمي",
+    "dates": "c. 780–850 CE (c. 164–235 AH)",
+    "era": "8th–9th c.",
+    "region": "Baghdad / Central Asia",
+    "scienceIds": [
+      "mathematics",
+      "computer-science"
+    ],
+    "works": [
+      "Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala",
+      "Kitab Surat al-Ard"
+    ],
+    "primarySource": "Al-Khwarizmi, Al-Jabr wal-Muqabala (ed. Roshdi Rashed, Al-Khwarizmi: The Beginnings of Algebra, Saqi Books)",
+    "secondarySource": "Dictionary of Scientific Biography (DSB), 'al-Khwarizmi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-inheritance-fractions",
+      "cs-inheritance-shares-algorithm"
+    ],
+    "relatedPioneerIds": [
+      "al-kindi",
+      "al-karaji"
+    ],
+    "tags": [
+      "algebra",
+      "algorithms",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "al-kindi",
+    "arabicName": "أبو يوسف يعقوب بن إسحاق الكندي",
+    "dates": "c. 801–873 CE (c. 185–260 AH)",
+    "era": "9th c.",
+    "region": "Baghdad",
+    "scienceIds": [
+      "mathematics",
+      "computer-science",
+      "physics"
+    ],
+    "works": [
+      "Risala fi Istikhraj al-Mu'amma",
+      "De Aspectibus (Optics)"
+    ],
+    "primarySource": "Al-Kindi, Risala fi Istikhraj al-Mu'amma (Suleymaniye MS Aya Sofya 4832; ed. M. Mrayati et al.)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Kindi'; DSB",
+    "linkedEntryIds": [
+      "cs-verify-news",
+      "physics-light-niche"
+    ],
+    "relatedPioneerIds": [
+      "al-khwarizmi",
+      "hunayn-ibn-ishaq"
+    ],
+    "tags": [
+      "cryptography",
+      "optics",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "hunayn-ibn-ishaq",
+    "arabicName": "حنين بن إسحاق",
+    "dates": "809–873 CE (194–260 AH)",
+    "era": "9th c.",
+    "region": "Baghdad",
+    "scienceIds": [
+      "medicine",
+      "neuroscience"
+    ],
+    "works": [
+      "Kitab al-'Ashr Maqalat fi al-'Ayn",
+      "Risala ila 'Ali ibn Yahya"
+    ],
+    "primarySource": "Hunayn ibn Ishaq, The Book of the Ten Treatises on the Eye (ed. & trans. Max Meyerhof, Cairo)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Hunayn b. Ishak'; DSB",
+    "linkedEntryIds": [
+      "physics-vision-returns",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "al-kindi",
+      "thabit-ibn-qurra"
+    ],
+    "tags": [
+      "ophthalmology",
+      "translation",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "thabit-ibn-qurra",
+    "arabicName": "ثابت بن قرة",
+    "dates": "826–901 CE (211–288 AH)",
+    "era": "9th c.",
+    "region": "Baghdad",
+    "scienceIds": [
+      "mathematics",
+      "astronomy",
+      "physics"
+    ],
+    "works": [
+      "Kitab fi al-Qarastun",
+      "Maqala fi Istikhraj al-A'dad al-Mutahabba"
+    ],
+    "primarySource": "Thabit ibn Qurra, On the Sector-Figure and Related Texts (ed. R. Lorch); Kitab fi al-Qarastun",
+    "secondarySource": "DSB, 'Thabit ibn Qurra'; R. Rashed (ed.), Thabit ibn Qurra: Science and Philosophy in Ninth-Century Baghdad",
+    "linkedEntryIds": [
+      "physics-balance-mizan",
+      "physics-full-measure-justice"
+    ],
+    "relatedPioneerIds": [
+      "hunayn-ibn-ishaq",
+      "banu-musa"
+    ],
+    "tags": [
+      "statics",
+      "number-theory",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "banu-musa",
+    "arabicName": "بنو موسى (محمد وأحمد والحسن)",
+    "dates": "9th c. CE (3rd c. AH)",
+    "era": "9th c.",
+    "region": "Baghdad",
+    "scienceIds": [
+      "engineering",
+      "physics",
+      "mathematics"
+    ],
+    "works": [
+      "Kitab al-Hiyal",
+      "Kitab Ma'rifat Misahat al-Ashkal al-Basita wal-Kuriya"
+    ],
+    "primarySource": "Banu Musa, The Book of Ingenious Devices (trans. Donald R. Hill, D. Reidel)",
+    "secondarySource": "DSB, 'Banu Musa'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "eng-armour-coats",
+      "eng-ships-load"
+    ],
+    "relatedPioneerIds": [
+      "thabit-ibn-qurra",
+      "al-jazari"
+    ],
+    "tags": [
+      "hydraulics",
+      "automata",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "jabir-ibn-hayyan",
+    "arabicName": "جابر بن حيان",
+    "dates": "c. 721–815 CE (c. 103–200 AH)",
+    "era": "8th–9th c.",
+    "region": "Baghdad / Kufa",
+    "scienceIds": [
+      "chemistry"
+    ],
+    "works": [
+      "Kitab al-Sab'in",
+      "Kitab al-Kimiya"
+    ],
+    "primarySource": "Jabirian Corpus, Mukhtar Rasa'il Jabir ibn Hayyan (ed. Paul Kraus, Cairo)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Djabir b. Hayyan'; DSB",
+    "linkedEntryIds": [
+      "chemistry-vinegar-fermentation",
+      "chemistry-salt-dissolved-in-water"
+    ],
+    "relatedPioneerIds": [
+      "al-razi",
+      "al-jildaki"
+    ],
+    "tags": [
+      "alchemy",
+      "distillation",
+      "attributed-corpus"
+    ]
+  },
+  {
+    "id": "fatima-al-fihri",
+    "arabicName": "فاطمة الفهرية",
+    "dates": "c. 800–880 CE (c. 184–267 AH)",
+    "era": "9th c.",
+    "region": "Maghreb (Fez)",
+    "scienceIds": [
+      "computer-science",
+      "mathematics"
+    ],
+    "works": [
+      "Endowment of al-Qarawiyyin, Fez (historical tradition)"
+    ],
+    "primarySource": "Ibn Abi Zar', Rawd al-Qirtas (14th-century Marinid chronicle of Fez)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Karawiyyin'; Jonathan Bloom, Architecture of the Islamic West",
+    "linkedEntryIds": [
+      "cs-taught-by-pen",
+      "cs-write-what-you-hear"
+    ],
+    "relatedPioneerIds": [
+      "ibn-khaldun",
+      "al-idrisi"
+    ],
+    "tags": [
+      "women-scholars",
+      "education",
+      "fez",
+      "attributed"
+    ]
+  },
+  {
+    "id": "al-jahiz",
+    "arabicName": "عمرو بن بحر الجاحظ",
+    "dates": "c. 776–868 CE (c. 160–255 AH)",
+    "era": "9th c.",
+    "region": "Baghdad / Basra",
+    "scienceIds": [
+      "biology",
+      "ecology"
+    ],
+    "works": [
+      "Kitab al-Hayawan"
+    ],
+    "primarySource": "Al-Jahiz, Kitab al-Hayawan (ed. Abd al-Salam Harun, Cairo)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Djahiz'; DSB",
+    "linkedEntryIds": [
+      "biology-animal-communities",
+      "biology-birds-wings-mulk"
+    ],
+    "relatedPioneerIds": [
+      "al-damiri",
+      "ibn-al-nafis"
+    ],
+    "tags": [
+      "zoology",
+      "ecology",
+      "basra"
+    ]
+  },
+  {
+    "id": "al-farghani",
+    "arabicName": "أحمد بن محمد الفرغاني",
+    "dates": "c. 800–870 CE (c. 184–256 AH)",
+    "era": "9th c.",
+    "region": "Central Asia / Cairo",
+    "scienceIds": [
+      "astronomy",
+      "engineering"
+    ],
+    "works": [
+      "Jawami' 'Ilm al-Nujum",
+      "Al-Kamil fi al-Asturlab"
+    ],
+    "primarySource": "Al-Farghani, Jawami' 'Ilm al-Nujum (ed. & trans. Jacob Golius, Amsterdam)",
+    "secondarySource": "DSB, 'al-Farghani'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "astro-orbits",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "al-battani",
+      "ahmad-ibn-tulun"
+    ],
+    "tags": [
+      "astronomy",
+      "nilometer",
+      "cairo"
+    ]
+  },
+  {
+    "id": "ahmad-ibn-tulun",
+    "arabicName": "أحمد بن طولون (البيمارستان الطولوني)",
+    "dates": "835–884 CE (220–270 AH)",
+    "era": "9th c.",
+    "region": "Cairo",
+    "scienceIds": [
+      "medicine",
+      "ecology"
+    ],
+    "works": [
+      "Tulunid Bimaristan Endowment (872 CE)"
+    ],
+    "primarySource": "Al-Maqrizi, Al-Mawa'iz wal-I'tibar fi Dhikr al-Khitat wal-Athar",
+    "secondarySource": "Ahmed Ragab, The Medieval Islamic Hospital (Cambridge University Press); EI2, 'Bimaristan'",
+    "linkedEntryIds": [
+      "med-quarantine-plague",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "al-farghani",
+      "nur-al-din-zangi"
+    ],
+    "tags": [
+      "hospitals",
+      "public-health",
+      "cairo"
+    ]
+  },
+  {
+    "id": "al-battani",
+    "arabicName": "أبو عبد الله محمد بن جابر البتاني",
+    "dates": "c. 858–929 CE (c. 244–317 AH)",
+    "era": "9th–10th c.",
+    "region": "Syria (Raqqa)",
+    "scienceIds": [
+      "astronomy",
+      "mathematics"
+    ],
+    "works": [
+      "Kitab al-Zij al-Sabi'"
+    ],
+    "primarySource": "Al-Battani, Al-Zij al-Sabi' (ed. & Latin trans. C. A. Nallino, Milan)",
+    "secondarySource": "DSB, 'al-Battani'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-twelve-months",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "al-farghani",
+      "al-sufi"
+    ],
+    "tags": [
+      "zij",
+      "trigonometry",
+      "raqqa"
+    ]
+  },
+  {
+    "id": "al-razi",
+    "arabicName": "أبو بكر محمد بن زكريا الرازي",
+    "dates": "c. 865–925 CE (c. 251–313 AH)",
+    "era": "9th–10th c.",
+    "region": "Persia (Rayy) / Baghdad",
+    "scienceIds": [
+      "medicine",
+      "chemistry"
+    ],
+    "works": [
+      "Kitab al-Hawi fi al-Tibb",
+      "Kitab al-Judari wal-Hasba",
+      "Kitab Sirr al-Asrar"
+    ],
+    "primarySource": "Al-Razi, A Treatise on the Small-Pox and Measles (trans. W. A. Greenhill, Sydenham Society)",
+    "secondarySource": "DSB, 'al-Razi'; Encyclopaedia of Islam (EI2), 'al-Razi'",
+    "linkedEntryIds": [
+      "med-quarantine-plague",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "ibn-sina",
+      "jabir-ibn-hayyan"
+    ],
+    "tags": [
+      "clinical-medicine",
+      "chemistry",
+      "rayy"
+    ]
+  },
+  {
+    "id": "al-masudi",
+    "arabicName": "أبو الحسن علي بن الحسين المسعودي",
+    "dates": "c. 896–956 CE (c. 283–345 AH)",
+    "era": "10th c.",
+    "region": "Baghdad / Cairo",
+    "scienceIds": [
+      "geology",
+      "ecology"
+    ],
+    "works": [
+      "Muruj al-Dhahab wa-Ma'adin al-Jawhar",
+      "Kitab al-Tanbih wal-Ishraf"
+    ],
+    "primarySource": "Al-Mas'udi, Muruj al-Dhahab (ed. Charles Pellat, Beirut)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Mas'udi'; DSB",
+    "linkedEntryIds": [
+      "geo-rain-revives-land",
+      "geo-deep-sea-darkness"
+    ],
+    "relatedPioneerIds": [
+      "al-biruni",
+      "al-idrisi"
+    ],
+    "tags": [
+      "geography",
+      "oceanography",
+      "travel"
+    ]
+  },
+  {
+    "id": "al-sufi",
+    "arabicName": "عبد الرحمن الصوفي",
+    "dates": "903–986 CE (291–376 AH)",
+    "era": "10th c.",
+    "region": "Persia (Rayy / Shiraz)",
+    "scienceIds": [
+      "astronomy"
+    ],
+    "works": [
+      "Kitab Suwar al-Kawakib al-Thabita"
+    ],
+    "primarySource": "Al-Sufi, Kitab Suwar al-Kawakib (Bodleian Library MS Marsh 144; Haydarabad edition)",
+    "secondarySource": "DSB, 'al-Sufi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "astro-heaven-built-naziat"
+    ],
+    "relatedPioneerIds": [
+      "al-battani",
+      "ulugh-beg"
+    ],
+    "tags": [
+      "star-catalogue",
+      "andromeda",
+      "shiraz"
+    ]
+  },
+  {
+    "id": "al-ijliyyah",
+    "arabicName": "العجلية بنت العجلي الأسطرلابي",
+    "dates": "10th c. CE (4th c. AH)",
+    "era": "10th c.",
+    "region": "Syria (Aleppo)",
+    "scienceIds": [
+      "astronomy",
+      "engineering"
+    ],
+    "works": [
+      "Astrolabe craftsmanship in Aleppo (recorded in Kitab al-Fihrist)"
+    ],
+    "primarySource": "Ibn al-Nadim, Kitab al-Fihrist (ch. 7, section on geometricians and instrument makers)",
+    "secondarySource": "Encyclopaedia of Islam (EI3); Saliba, Islamic Science and the Making of the European Renaissance",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "al-zarqali",
+      "al-sufi"
+    ],
+    "tags": [
+      "women-scholars",
+      "astrolabe",
+      "aleppo",
+      "attributed"
+    ]
+  },
+  {
+    "id": "sutayta-al-mahamali",
+    "arabicName": "ستيتة المحاملي",
+    "dates": "d. 987 CE (377 AH)",
+    "era": "10th c.",
+    "region": "Baghdad",
+    "scienceIds": [
+      "mathematics"
+    ],
+    "works": [
+      "Arithmetic and inheritance calculations (recorded in biographical sources)"
+    ],
+    "primarySource": "Al-Khatib al-Baghdadi, Tarikh Baghdad; Ibn al-Jawzi, al-Muntazam",
+    "secondarySource": "Encyclopaedia of Islam (EI2); Salim al-Hassani / biographical studies on women jurists and calculators",
+    "linkedEntryIds": [
+      "maths-inheritance-fractions",
+      "cs-inheritance-shares-algorithm"
+    ],
+    "relatedPioneerIds": [
+      "al-khwarizmi",
+      "labana-of-cordoba"
+    ],
+    "tags": [
+      "women-scholars",
+      "mathematics",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "labana-of-cordoba",
+    "arabicName": "لبنى القرطبية",
+    "dates": "d. c. 984 CE (c. 374 AH)",
+    "era": "10th c.",
+    "region": "Cordoba / al-Andalus",
+    "scienceIds": [
+      "mathematics",
+      "computer-science"
+    ],
+    "works": [
+      "Secretarial and library scholarship in Cordoba (biographical record)"
+    ],
+    "primarySource": "Ibn Bashkuwal, Kitab al-Sila",
+    "secondarySource": "Maria Luisa Avila, Estudios Onomastico-Biograficos de al-Andalus; EI2",
+    "linkedEntryIds": [
+      "cs-taught-by-pen",
+      "maths-counted-everything-number"
+    ],
+    "relatedPioneerIds": [
+      "sutayta-al-mahamali",
+      "al-zahrawi"
+    ],
+    "tags": [
+      "women-scholars",
+      "libraries",
+      "cordoba",
+      "attributed"
+    ]
+  },
+  {
+    "id": "al-zahrawi",
+    "arabicName": "أبو القاسم خلف بن عباس الزهراوي",
+    "dates": "c. 936–1013 CE (c. 324–404 AH)",
+    "era": "10th–11th c.",
+    "region": "Cordoba / al-Andalus",
+    "scienceIds": [
+      "medicine",
+      "engineering"
+    ],
+    "works": [
+      "Kitab al-Tasrif li-Man 'Ajiza 'an al-Ta'lif"
+    ],
+    "primarySource": "Al-Zahrawi, Albucasis on Surgery and Instruments (ed. & trans. M. S. Spink & G. L. Lewis, Wellcome Institute)",
+    "secondarySource": "DSB, 'al-Zahrawi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "med-seek-treatment",
+      "med-siwak"
+    ],
+    "relatedPioneerIds": [
+      "ibn-sina",
+      "ibn-zuhr"
+    ],
+    "tags": [
+      "surgery",
+      "instruments",
+      "cordoba"
+    ]
+  },
+  {
+    "id": "al-majriti",
+    "arabicName": "مسلمة المجريطي",
+    "dates": "c. 950–1007 CE (c. 338–398 AH)",
+    "era": "10th–11th c.",
+    "region": "Cordoba / al-Andalus",
+    "scienceIds": [
+      "astronomy",
+      "chemistry",
+      "mathematics"
+    ],
+    "works": [
+      "Adaptation of Zij al-Khwarizmi",
+      "Notes on Ptolemy's Planisphaerium"
+    ],
+    "primarySource": "Al-Majriti, Zij al-Sindhind adaptation (surviving in Latin trans. by Adelard of Bath, ed. O. Neugebauer)",
+    "secondarySource": "DSB, 'al-Majriti'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-sun-moon-reckoning",
+      "chemistry-clay-like-pottery"
+    ],
+    "relatedPioneerIds": [
+      "al-zahrawi",
+      "al-zarqali"
+    ],
+    "tags": [
+      "zij",
+      "cordoba",
+      "attributed"
+    ]
+  },
+  {
+    "id": "ibn-wahshiyya",
+    "arabicName": "ابن وحشية",
+    "dates": "9th–10th c. CE (3rd–4th c. AH)",
+    "era": "9th–10th c.",
+    "region": "Baghdad / Iraq",
+    "scienceIds": [
+      "ecology",
+      "biology"
+    ],
+    "works": [
+      "Al-Filaha al-Nabatiya"
+    ],
+    "primarySource": "Ibn Wahshiyya, L'Agriculture nabateenne (ed. Toufic Fahd, Institut Francais de Damas)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Ibn Wahshiyya'; DSB",
+    "linkedEntryIds": [
+      "eco-planting-tree",
+      "biology-pollinated-palms"
+    ],
+    "relatedPioneerIds": [
+      "ibn-al-awwam",
+      "ibn-al-baytar"
+    ],
+    "tags": [
+      "agronomy",
+      "botany",
+      "iraq"
+    ]
+  },
+  {
+    "id": "al-karaji",
+    "arabicName": "أبو بكر محمد بن الحسن الكرجي",
+    "dates": "c. 953–1029 CE (c. 342–420 AH)",
+    "era": "10th–11th c.",
+    "region": "Baghdad / Persia",
+    "scienceIds": [
+      "mathematics",
+      "geology"
+    ],
+    "works": [
+      "Al-Fakhri fi al-Jabr wal-Muqabala",
+      "Inbat al-Miyah al-Khafiyya"
+    ],
+    "primarySource": "Al-Karaji, Al-Fakhri (ed. F. Woepcke; R. Rashed, The Development of Arabic Mathematics)",
+    "secondarySource": "DSB, 'al-Karaji'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "geo-well-groundwater",
+      "maths-counted-everything-number"
+    ],
+    "relatedPioneerIds": [
+      "al-khwarizmi",
+      "omar-khayyam"
+    ],
+    "tags": [
+      "polynomials",
+      "hydrology",
+      "baghdad"
+    ]
+  },
+  {
+    "id": "ibn-al-haytham",
+    "arabicName": "الحسن بن الهيثم",
+    "dates": "c. 965–1040 CE (c. 354–430 AH)",
+    "era": "10th–11th c.",
+    "region": "Baghdad / Cairo",
+    "scienceIds": [
+      "physics",
+      "neuroscience"
+    ],
+    "works": [
+      "Kitab al-Manazir (Book of Optics)",
+      "Al-Shukuk 'ala Batlamyus"
+    ],
+    "primarySource": "Ibn al-Haytham, The Optics of Ibn al-Haytham, Books I–III (trans. A. I. Sabra, Warburg Institute)",
+    "secondarySource": "DSB, 'Ibn al-Haytham'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "physics-shadow-lengthening",
+      "physics-vision-returns",
+      "physics-darknesses-and-light"
+    ],
+    "relatedPioneerIds": [
+      "kamal-al-din-al-farisi",
+      "al-biruni"
+    ],
+    "tags": [
+      "optics",
+      "camera-obscura",
+      "cairo"
+    ]
+  },
+  {
+    "id": "al-biruni",
+    "arabicName": "أبو الريحان محمد بن أحمد البيروني",
+    "dates": "973–c. 1048 CE (362–c. 440 AH)",
+    "era": "10th–11th c.",
+    "region": "Central Asia / Persia / India",
+    "scienceIds": [
+      "astronomy",
+      "geology",
+      "chemistry",
+      "physics"
+    ],
+    "works": [
+      "Al-Qanun al-Mas'udi",
+      "Tahdid Nihayat al-Amakin",
+      "Kitab al-Jamahir"
+    ],
+    "primarySource": "Al-Biruni, Determination of the Coordinates of Cities (trans. Jamil Ali, AUB)",
+    "secondarySource": "DSB, 'al-Biruni'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "physics-balance-mizan",
+      "geo-mountains-firm",
+      "maths-moon-stages-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "ibn-sina",
+      "ibn-al-haytham"
+    ],
+    "tags": [
+      "geodesy",
+      "specific-gravity",
+      "khwarazm"
+    ]
+  },
+  {
+    "id": "ibn-sina",
+    "arabicName": "أبو علي الحسين بن سينا",
+    "dates": "980–1037 CE (370–428 AH)",
+    "era": "10th–11th c.",
+    "region": "Central Asia / Persia",
+    "scienceIds": [
+      "medicine",
+      "psychology",
+      "geology"
+    ],
+    "works": [
+      "Al-Qanun fi al-Tibb",
+      "Kitab al-Shifa"
+    ],
+    "primarySource": "Ibn Sina, Al-Qanun fi al-Tibb (Bulaq edition / Beirut); Kitab al-Shifa (ed. I. Madkour)",
+    "secondarySource": "DSB, 'Ibn Sina'; Encyclopaedia of Islam (EI2), 'Ibn Sina'",
+    "linkedEntryIds": [
+      "med-quarantine-plague",
+      "med-stomach-thirds",
+      "geo-mountains-firm"
+    ],
+    "relatedPioneerIds": [
+      "al-biruni",
+      "ibn-al-nafis"
+    ],
+    "tags": [
+      "canon-of-medicine",
+      "geology",
+      "bukhara"
+    ]
+  },
+  {
+    "id": "al-zarqali",
+    "arabicName": "أبو إسحاق إبراهيم بن يحيى الزرقالي",
+    "dates": "1029–1087 CE (420–480 AH)",
+    "era": "11th c.",
+    "region": "Cordoba / Toledo / al-Andalus",
+    "scienceIds": [
+      "astronomy",
+      "engineering"
+    ],
+    "works": [
+      "Kitab al-'Amal bil-Safiha al-Zijiyya",
+      "Toledan Tables"
+    ],
+    "primarySource": "Al-Zarqali, Tratado de la Azafea (ed. J. M. Millas Vallicrosa, Madrid)",
+    "secondarySource": "DSB, 'al-Zarqali'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "al-majriti",
+      "al-ijliyyah"
+    ],
+    "tags": [
+      "astrolabe",
+      "toledo",
+      "al-andalus"
+    ]
+  },
+  {
+    "id": "omar-khayyam",
+    "arabicName": "غياث الدين أبو الفتح عمر الخيامي",
+    "dates": "1048–1131 CE (439–525 AH)",
+    "era": "11th–12th c.",
+    "region": "Persia (Nishapur / Isfahan)",
+    "scienceIds": [
+      "mathematics",
+      "astronomy"
+    ],
+    "works": [
+      "Risala fi al-Barahin 'ala Masa'il al-Jabr wal-Muqabala",
+      "Sharh ma Ashkala min Musadarat Kitab Uqlidis"
+    ],
+    "primarySource": "Omar Khayyam, L'Algebre d'Omar Alkhayyami (ed. & trans. F. Woepcke; R. Rashed & B. Vahabzadeh)",
+    "secondarySource": "DSB, 'al-Khayyami'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-twelve-months",
+      "maths-moon-stages-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "al-karaji",
+      "al-tusi"
+    ],
+    "tags": [
+      "cubic-equations",
+      "calendar",
+      "isfahan"
+    ]
+  },
+  {
+    "id": "al-khazini",
+    "arabicName": "أبو الفتح عبد الرحمن الخازني",
+    "dates": "fl. 1115–1130 CE (509–525 AH)",
+    "era": "12th c.",
+    "region": "Central Asia (Merv)",
+    "scienceIds": [
+      "physics",
+      "chemistry"
+    ],
+    "works": [
+      "Kitab Mizan al-Hikma",
+      "Al-Zij al-Mu'tabar al-Sanjari"
+    ],
+    "primarySource": "Al-Khazini, Kitab Mizan al-Hikma (Dairatul Maarif, Hyderabad)",
+    "secondarySource": "DSB, 'al-Khazini'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "physics-balance-mizan",
+      "physics-full-measure-justice"
+    ],
+    "relatedPioneerIds": [
+      "al-biruni",
+      "thabit-ibn-qurra"
+    ],
+    "tags": [
+      "metrology",
+      "hydrostatics",
+      "merv"
+    ]
+  },
+  {
+    "id": "ibn-zuhr",
+    "arabicName": "أبو مروان عبد الملك بن زهر",
+    "dates": "c. 1094–1162 CE (c. 487–557 AH)",
+    "era": "11th–12th c.",
+    "region": "al-Andalus (Seville)",
+    "scienceIds": [
+      "medicine",
+      "biology"
+    ],
+    "works": [
+      "Kitab al-Taysir fi al-Mudawat wal-Tadbir",
+      "Kitab al-Aghdhiya"
+    ],
+    "primarySource": "Ibn Zuhr, Kitab al-Taysir (ed. M. al-Khouri, Damascus)",
+    "secondarySource": "DSB, 'Ibn Zuhr'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "med-seek-treatment",
+      "med-stomach-thirds"
+    ],
+    "relatedPioneerIds": [
+      "al-zahrawi",
+      "ibn-rushd"
+    ],
+    "tags": [
+      "clinical-medicine",
+      "seville",
+      "al-andalus"
+    ]
+  },
+  {
+    "id": "al-idrisi",
+    "arabicName": "أبو عبد الله محمد بن محمد الإدريسي",
+    "dates": "1100–1165 CE (493–560 AH)",
+    "era": "12th c.",
+    "region": "Maghreb / Sicily (Palermo)",
+    "scienceIds": [
+      "geology",
+      "astronomy"
+    ],
+    "works": [
+      "Nuzhat al-Mushtaq fi Ikhtiraq al-Afaq"
+    ],
+    "primarySource": "Al-Idrisi, Opus Geographicum (ed. E. Cerulli et al., Istituto Universitario Orientale, Naples)",
+    "secondarySource": "DSB, 'al-Idrisi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "geo-two-seas-sweet-salty",
+      "astro-stars-navigation"
+    ],
+    "relatedPioneerIds": [
+      "al-masudi",
+      "piri-reis"
+    ],
+    "tags": [
+      "cartography",
+      "geography",
+      "palermo"
+    ]
+  },
+  {
+    "id": "ibn-rushd",
+    "arabicName": "أبو الوليد محمد بن أحمد بن رشد",
+    "dates": "1126–1198 CE (520–595 AH)",
+    "era": "12th c.",
+    "region": "Cordoba / Marrakech",
+    "scienceIds": [
+      "medicine",
+      "neuroscience"
+    ],
+    "works": [
+      "Kitab al-Kulliyyat fi al-Tibb",
+      "Talkhis Kitab al-Nafs"
+    ],
+    "primarySource": "Ibn Rushd, Kitab al-Kulliyyat fi al-Tibb (ed. J. M. Forneas Besteiro & C. Alvarez de Morales, Madrid)",
+    "secondarySource": "DSB, 'Ibn Rushd'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "physics-vision-returns",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "ibn-zuhr",
+      "ibn-sina"
+    ],
+    "tags": [
+      "medicine",
+      "optics",
+      "cordoba"
+    ]
+  },
+  {
+    "id": "nur-al-din-zangi",
+    "arabicName": "نور الدين زنكي (البيمارستان النوري)",
+    "dates": "1118–1174 CE (511–569 AH)",
+    "era": "12th c.",
+    "region": "Damascus",
+    "scienceIds": [
+      "medicine"
+    ],
+    "works": [
+      "Bimaristan al-Nuri Endowment, Damascus (1154 CE)"
+    ],
+    "primarySource": "Ibn Abi Usaybi'a, 'Uyun al-Anba' fi Tabaqat al-Atibba'",
+    "secondarySource": "Ahmed Ragab, The Medieval Islamic Hospital (Cambridge University Press); EI2, 'Bimaristan'",
+    "linkedEntryIds": [
+      "med-quarantine-plague",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "ahmad-ibn-tulun",
+      "ibn-al-nafis"
+    ],
+    "tags": [
+      "hospitals",
+      "medical-education",
+      "damascus"
+    ]
+  },
+  {
+    "id": "ibn-al-awwam",
+    "arabicName": "أبو زكريا يحيى بن العوام",
+    "dates": "fl. late 12th c. CE (6th c. AH)",
+    "era": "12th c.",
+    "region": "al-Andalus (Seville)",
+    "scienceIds": [
+      "ecology",
+      "biology"
+    ],
+    "works": [
+      "Kitab al-Filaha"
+    ],
+    "primarySource": "Ibn al-Awwam, Kitab al-Filaha / Libro de Agricultura (ed. & trans. J. A. Banqueri, Madrid)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Ibn al-Awwam'; DSB",
+    "linkedEntryIds": [
+      "eco-planting-tree",
+      "biology-pollinated-palms",
+      "biology-winds-pollinating-hijr"
+    ],
+    "relatedPioneerIds": [
+      "ibn-wahshiyya",
+      "ibn-al-baytar"
+    ],
+    "tags": [
+      "agronomy",
+      "irrigation",
+      "seville"
+    ]
+  },
+  {
+    "id": "al-jazari",
+    "arabicName": "بديع الزمان أبو العز بن إسماعيل الجزري",
+    "dates": "1136–1206 CE (530–602 AH)",
+    "era": "12th–13th c.",
+    "region": "Upper Mesopotamia (Amid / Diyarbakir)",
+    "scienceIds": [
+      "engineering",
+      "physics",
+      "computer-science"
+    ],
+    "works": [
+      "Al-Jami' bayn al-'Ilm wal-'Amal al-Nafi' fi Sina'at al-Hiyal"
+    ],
+    "primarySource": "Al-Jazari, The Book of Knowledge of Ingenious Mechanical Devices (trans. Donald R. Hill, D. Reidel)",
+    "secondarySource": "DSB, 'al-Jazari'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "eng-armour-coats",
+      "eng-ships-load"
+    ],
+    "relatedPioneerIds": [
+      "banu-musa",
+      "taqi-al-din"
+    ],
+    "tags": [
+      "robotics",
+      "water-clocks",
+      "engineering"
+    ]
+  },
+  {
+    "id": "ibn-al-baytar",
+    "arabicName": "ضياء الدين أبو محمد عبد الله بن البيطار",
+    "dates": "c. 1197–1248 CE (c. 593–646 AH)",
+    "era": "13th c.",
+    "region": "al-Andalus / Cairo / Damascus",
+    "scienceIds": [
+      "medicine",
+      "biology",
+      "chemistry"
+    ],
+    "works": [
+      "Al-Jami' li-Mufradat al-Adwiya wal-Aghdhiya"
+    ],
+    "primarySource": "Ibn al-Baytar, Al-Jami' li-Mufradat al-Adwiya (Bulaq edition; French trans. Lucien Leclerc)",
+    "secondarySource": "DSB, 'Ibn al-Baytar'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "med-siwak",
+      "biology-winds-pollinating-hijr"
+    ],
+    "relatedPioneerIds": [
+      "ibn-al-awwam",
+      "ibn-al-nafis"
+    ],
+    "tags": [
+      "pharmacology",
+      "botany",
+      "damascus"
+    ]
+  },
+  {
+    "id": "al-tusi",
+    "arabicName": "نصير الدين محمد بن محمد الطوسي",
+    "dates": "1201–1274 CE (597–672 AH)",
+    "era": "13th c.",
+    "region": "Persia (Maragheh)",
+    "scienceIds": [
+      "astronomy",
+      "mathematics",
+      "engineering"
+    ],
+    "works": [
+      "Al-Tadhkira fi 'Ilm al-Hay'a",
+      "Zij-i Ilkhani",
+      "Kitab Shakl al-Qatta'"
+    ],
+    "primarySource": "Nasir al-Din al-Tusi, Memoir on Astronomy (ed. & trans. F. J. Ragep, Springer)",
+    "secondarySource": "DSB, 'al-Tusi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "astro-orbits",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "omar-khayyam",
+      "ibn-al-shatir"
+    ],
+    "tags": [
+      "maragheh",
+      "tusi-couple",
+      "trigonometry"
+    ]
+  },
+  {
+    "id": "ibn-al-nafis",
+    "arabicName": "علاء الدين علي بن أبي الحزم النفيس",
+    "dates": "1213–1288 CE (607–687 AH)",
+    "era": "13th c.",
+    "region": "Damascus / Cairo",
+    "scienceIds": [
+      "biology",
+      "medicine"
+    ],
+    "works": [
+      "Sharh Tashrih al-Qanun",
+      "Al-Mujaz fi al-Tibb"
+    ],
+    "primarySource": "Ibn al-Nafis, Sharh Tashrih al-Qanun (ed. Salman Qataya & Paul Ghalioungui, Cairo)",
+    "secondarySource": "DSB, 'Ibn al-Nafis'; Nahyan Fancy, Science and Religion in Mamluk Egypt (Routledge)",
+    "linkedEntryIds": [
+      "biology-three-hundred-sixty-joints",
+      "med-seek-treatment"
+    ],
+    "relatedPioneerIds": [
+      "ibn-sina",
+      "nur-al-din-zangi"
+    ],
+    "tags": [
+      "pulmonary-transit",
+      "anatomy",
+      "cairo"
+    ]
+  },
+  {
+    "id": "kamal-al-din-al-farisi",
+    "arabicName": "كمال الدين الحسن بن علي الفارسي",
+    "dates": "1267–1319 CE (665–718 AH)",
+    "era": "13th–14th c.",
+    "region": "Persia (Tabriz)",
+    "scienceIds": [
+      "physics",
+      "mathematics"
+    ],
+    "works": [
+      "Tanqih al-Manazir",
+      "Tadhkirat al-Ahbab fi Bayan al-Tahabb"
+    ],
+    "primarySource": "Kamal al-Din al-Farisi, Tanqih al-Manazir (Hyderabad edition; R. Rashed, Geometry and Dioptrics in Classical Islam)",
+    "secondarySource": "DSB, 'Kamal al-Din al-Farisi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "physics-darknesses-and-light",
+      "physics-shadow-lengthening"
+    ],
+    "relatedPioneerIds": [
+      "ibn-al-haytham",
+      "al-tusi"
+    ],
+    "tags": [
+      "rainbow-optics",
+      "refraction",
+      "tabriz"
+    ]
+  },
+  {
+    "id": "ibn-al-shatir",
+    "arabicName": "علاء الدين علي بن إبراهيم بن الشاطر",
+    "dates": "1304–1375 CE (704–777 AH)",
+    "era": "14th c.",
+    "region": "Damascus",
+    "scienceIds": [
+      "astronomy",
+      "engineering"
+    ],
+    "works": [
+      "Nihayat al-Sul fi Tashih al-Usul",
+      "Al-Zij al-Jadid"
+    ],
+    "primarySource": "Ibn al-Shatir, Nihayat al-Sul (Bodleian MS Marsh 139; E. S. Kennedy & I. Ghanem, The Life and Work of Ibn al-Shatir)",
+    "secondarySource": "DSB, 'Ibn al-Shatir'; George Saliba, Islamic Science and the Making of the European Renaissance",
+    "linkedEntryIds": [
+      "astro-orbits",
+      "maths-crescent-sighting"
+    ],
+    "relatedPioneerIds": [
+      "al-tusi",
+      "taqi-al-din"
+    ],
+    "tags": [
+      "muwaqqit",
+      "sundial",
+      "damascus"
+    ]
+  },
+  {
+    "id": "al-jildaki",
+    "arabicName": "عز الدين أيدمر الجلدكي",
+    "dates": "d. c. 1342 CE (c. 743 AH)",
+    "era": "14th c.",
+    "region": "Cairo / Damascus",
+    "scienceIds": [
+      "chemistry"
+    ],
+    "works": [
+      "Nihayat al-Talab fi Sharh al-Muktasab",
+      "Al-Burhan fi Asrar 'Ilm al-Mizan"
+    ],
+    "primarySource": "Al-Jildaki, Nihayat al-Talab (Wellcome / British Library MSS; studies by E. J. Holmyard)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Djildaki'; DSB",
+    "linkedEntryIds": [
+      "chemistry-clay-like-pottery",
+      "eng-be-stones-or-iron"
+    ],
+    "relatedPioneerIds": [
+      "jabir-ibn-hayyan",
+      "al-razi"
+    ],
+    "tags": [
+      "chemistry",
+      "commentaries",
+      "cairo"
+    ]
+  },
+  {
+    "id": "ibn-khaldun",
+    "arabicName": "ولي الدين عبد الرحمن بن خلدون",
+    "dates": "1332–1406 CE (732–808 AH)",
+    "era": "14th–15th c.",
+    "region": "Maghreb / Cairo",
+    "scienceIds": [
+      "psychology",
+      "ecology"
+    ],
+    "works": [
+      "Al-Muqaddima",
+      "Kitab al-'Ibar"
+    ],
+    "primarySource": "Ibn Khaldun, The Muqaddimah: An Introduction to History (trans. Franz Rosenthal, Princeton University Press)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Ibn Khaldun'",
+    "linkedEntryIds": [
+      "eco-corruption-land-sea",
+      "psych-gratitude-increase"
+    ],
+    "relatedPioneerIds": [
+      "fatima-al-fihri",
+      "al-qalasadi"
+    ],
+    "tags": [
+      "historiography",
+      "society",
+      "tunis"
+    ]
+  },
+  {
+    "id": "al-damiri",
+    "arabicName": "كمال الدين محمد بن موسى الدميري",
+    "dates": "1341–1405 CE (742–808 AH)",
+    "era": "14th–15th c.",
+    "region": "Cairo",
+    "scienceIds": [
+      "biology",
+      "ecology"
+    ],
+    "works": [
+      "Hayat al-Hayawan al-Kubra"
+    ],
+    "primarySource": "Al-Damiri, Hayat al-Hayawan (Bulaq edition; trans. A. S. G. Jayakar, London)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'al-Damiri'",
+    "linkedEntryIds": [
+      "biology-bird-young-returned",
+      "biology-ant-colony-burned"
+    ],
+    "relatedPioneerIds": [
+      "al-jahiz",
+      "ibn-al-baytar"
+    ],
+    "tags": [
+      "zoology",
+      "natural-history",
+      "cairo"
+    ]
+  },
+  {
+    "id": "al-kashi",
+    "arabicName": "غياث الدين جمشيد بن مسعود الكاشي",
+    "dates": "c. 1380–1429 CE (c. 782–832 AH)",
+    "era": "14th–15th c.",
+    "region": "Persia / Central Asia (Samarkand)",
+    "scienceIds": [
+      "mathematics",
+      "astronomy"
+    ],
+    "works": [
+      "Miftah al-Hisab",
+      "Al-Risala al-Muhitiyya"
+    ],
+    "primarySource": "Al-Kashi, Miftah al-Hisab (ed. A. S. Demerdash & M. H. al-Hifni, Cairo); P. Luckey, Die Rechenkunst bei Gamsid b. Mas'ud al-Kasi",
+    "secondarySource": "DSB, 'al-Kashi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-counted-everything-number",
+      "maths-sun-moon-reckoning"
+    ],
+    "relatedPioneerIds": [
+      "ulugh-beg",
+      "al-khwarizmi"
+    ],
+    "tags": [
+      "decimal-fractions",
+      "pi-computation",
+      "samarkand"
+    ]
+  },
+  {
+    "id": "ulugh-beg",
+    "arabicName": "ألغ بك (میرزا محمد طرغای)",
+    "dates": "1394–1449 CE (796–853 AH)",
+    "era": "15th c.",
+    "region": "Central Asia (Samarkand)",
+    "scienceIds": [
+      "astronomy",
+      "mathematics"
+    ],
+    "works": [
+      "Zij-i Sultani (Zij-i Jadid-i Sultani)"
+    ],
+    "primarySource": "Ulugh Beg, Zij-i Sultani (ed. & trans. E. B. Knobel, Ulugh Beg's Catalogue of Stars, Carnegie Institution)",
+    "secondarySource": "DSB, 'Ulugh Beg'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "maths-twelve-months"
+    ],
+    "relatedPioneerIds": [
+      "al-kashi",
+      "al-sufi"
+    ],
+    "tags": [
+      "observatory",
+      "star-catalogue",
+      "samarkand"
+    ]
+  },
+  {
+    "id": "al-qalasadi",
+    "arabicName": "أبو الحسن علي بن محمد القلصادي",
+    "dates": "1412–1486 CE (815–891 AH)",
+    "era": "15th c.",
+    "region": "al-Andalus / Maghreb",
+    "scienceIds": [
+      "mathematics"
+    ],
+    "works": [
+      "Kashf al-Asrar 'an 'Ilm Huruf al-Ghubar"
+    ],
+    "primarySource": "Al-Qalasadi, Kashf al-Asrar (ed. Mohamed Souissi, Tunis)",
+    "secondarySource": "DSB, 'al-Qalasadi'; Encyclopaedia of Islam (EI2)",
+    "linkedEntryIds": [
+      "maths-inheritance-fractions",
+      "maths-counted-everything-number"
+    ],
+    "relatedPioneerIds": [
+      "al-khwarizmi",
+      "ibn-khaldun"
+    ],
+    "tags": [
+      "algebraic-notation",
+      "maghreb",
+      "granada"
+    ]
+  },
+  {
+    "id": "ahmad-ibn-majid",
+    "arabicName": "شهاب الدين أحمد بن ماجد",
+    "dates": "c. 1421–1500 CE (c. 824–906 AH)",
+    "era": "15th c.",
+    "region": "Arabian Peninsula / Indian Ocean",
+    "scienceIds": [
+      "astronomy",
+      "geology"
+    ],
+    "works": [
+      "Kitab al-Fawa'id fi Usul 'Ilm al-Bahr wal-Qawa'id"
+    ],
+    "primarySource": "Ahmad ibn Majid, Arab Navigation in the Indian Ocean before the Coming of the Portuguese (trans. G. R. Tibbetts, Royal Asiatic Society)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Ibn Madjid'",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "eng-ships-load"
+    ],
+    "relatedPioneerIds": [
+      "piri-reis",
+      "al-idrisi"
+    ],
+    "tags": [
+      "navigation",
+      "indian-ocean",
+      "monsoon"
+    ]
+  },
+  {
+    "id": "piri-reis",
+    "arabicName": "محيي الدين بيري (پيري رئيس)",
+    "dates": "c. 1465–1553 CE (c. 870–960 AH)",
+    "era": "15th–16th c.",
+    "region": "Ottoman Lands (Gallipoli / Cairo)",
+    "scienceIds": [
+      "geology",
+      "astronomy"
+    ],
+    "works": [
+      "Kitab-i Bahriye",
+      "1513 World Map"
+    ],
+    "primarySource": "Piri Reis, Kitab-i Bahriye (Topkapi Palace Museum MS H.642; Ministry of Culture facsimile, Ankara)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Piri Re'is'; Gregory McIntosh, The Piri Reis Map of 1513",
+    "linkedEntryIds": [
+      "eng-ships-load",
+      "geo-two-seas-sweet-salty"
+    ],
+    "relatedPioneerIds": [
+      "ahmad-ibn-majid",
+      "al-idrisi"
+    ],
+    "tags": [
+      "cartography",
+      "ottoman",
+      "navigation"
+    ]
+  },
+  {
+    "id": "taqi-al-din",
+    "arabicName": "تقي الدين محمد بن معروف",
+    "dates": "1526–1585 CE (932–993 AH)",
+    "era": "16th c.",
+    "region": "Cairo / Damascus / Ottoman Istanbul",
+    "scienceIds": [
+      "astronomy",
+      "engineering",
+      "physics"
+    ],
+    "works": [
+      "Sidrat Muntaha al-Afkar",
+      "Al-Turuq al-Saniyya fi al-Alat al-Ruhaniyya",
+      "Kitab Nur Hadaqat al-Ibsar"
+    ],
+    "primarySource": "Taqi al-Din, Al-Turuq al-Saniyya (Chester Beatty / Kandilli MSS; ed. Ahmad Yusuf al-Hasan, Aleppo)",
+    "secondarySource": "Encyclopaedia of Islam (EI2), 'Taki al-Din'; Sevim Tekeli, Studies on Taqi al-Din",
+    "linkedEntryIds": [
+      "maths-sun-moon-reckoning",
+      "physics-vision-returns"
+    ],
+    "relatedPioneerIds": [
+      "ibn-al-shatir",
+      "al-jazari"
+    ],
+    "tags": [
+      "istanbul-observatory",
+      "clocks",
+      "ottoman"
+    ]
+  },
+  {
+    "id": "baha-al-din-al-amili",
+    "arabicName": "بهاء الدين العاملي (شیخ بهایی)",
+    "dates": "1547–1621 CE (953–1030 AH)",
+    "era": "16th–17th c.",
+    "region": "Persia (Isfahan)",
+    "scienceIds": [
+      "mathematics",
+      "astronomy",
+      "engineering"
+    ],
+    "works": [
+      "Khulasat al-Hisab",
+      "Tashrih al-Aflak"
+    ],
+    "primarySource": "Baha' al-Din al-'Amili, Khulasat al-Hisab (ed. Jalal Shawqi, Aleppo)",
+    "secondarySource": "Encyclopaedia Iranica, 'Baha'-al-Din 'Ameli'; EI2",
+    "linkedEntryIds": [
+      "maths-inheritance-fractions",
+      "geo-well-groundwater"
+    ],
+    "relatedPioneerIds": [
+      "al-tusi",
+      "al-kashi"
+    ],
+    "tags": [
+      "arithmetic",
+      "isfahan",
+      "safavid"
+    ]
+  },
+  {
+    "id": "fathullah-shirazi",
+    "arabicName": "مير فتح الله شيرازي",
+    "dates": "d. 1589 CE (997 AH)",
+    "era": "16th c.",
+    "region": "Persia (Shiraz) / India (Mughal)",
+    "scienceIds": [
+      "engineering",
+      "astronomy",
+      "mathematics"
+    ],
+    "works": [
+      "Tarikh-i Ilahi astronomical tables (Mughal court)"
+    ],
+    "primarySource": "Abu al-Fazl 'Allami, A'in-i Akbari (trans. H. Blochmann, Asiatic Society of Bengal)",
+    "secondarySource": "Encyclopaedia Iranica, 'Fath-Allah Sirazi'; Irfan Habib, Technology in Medieval India",
+    "linkedEntryIds": [
+      "maths-twelve-months",
+      "eng-armour-coats"
+    ],
+    "relatedPioneerIds": [
+      "baha-al-din-al-amili",
+      "ulugh-beg"
+    ],
+    "tags": [
+      "mughal-india",
+      "calendar",
+      "shiraz"
+    ]
+  },
+  {
+    "id": "sadiq-isfahani",
+    "arabicName": "صادق اصفهاني",
+    "dates": "1609–c. 1651 CE (1018–c. 1061 AH)",
+    "era": "17th c.",
+    "region": "Persia / India (Jaunpur)",
+    "scienceIds": [
+      "geology",
+      "astronomy"
+    ],
+    "works": [
+      "Shahid-i Sadiq (geographical atlas section)"
+    ],
+    "primarySource": "Sadiq Isfahani, The Geographical Works of Sadik Isfahani (trans. J. C. from Persian MSS, Oriental Translation Fund)",
+    "secondarySource": "J. B. Harley & D. Woodward (eds.), History of Cartography, Vol. 2.1 (University of Chicago Press)",
+    "linkedEntryIds": [
+      "astro-stars-navigation",
+      "geo-mountains-firm"
+    ],
+    "relatedPioneerIds": [
+      "fathullah-shirazi",
+      "piri-reis"
+    ],
+    "tags": [
+      "atlas",
+      "india",
+      "cartography"
+    ]
+  }
+]

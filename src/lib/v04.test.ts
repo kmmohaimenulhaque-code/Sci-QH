@@ -8,7 +8,7 @@ import {
   tonightThreePicks,
 } from "./engage";
 import { WAVE1_GEMS, isWave1Gem } from "./gems";
-import { PIONEERS } from "./pioneers";
+import { PIONEERS, pioneerName, pioneerSummary } from "./pioneers";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { LocaleContent } from "./locale-content";
@@ -25,7 +25,7 @@ describe("v0.4.x P1a-P4 features", () => {
 
   it("P1b: all 6 Wave-1 Lesser-Known Signs exist in the 515 corpus", () => {
     const ids = new Set(bundledEntries.map((e) => e.id));
-    expect(WAVE1_GEMS).toHaveLength(6);
+    expect(WAVE1_GEMS.length).toBeGreaterThanOrEqual(6);
     for (const g of WAVE1_GEMS) {
       expect(ids.has(g.id)).toBe(true);
     }
@@ -63,11 +63,11 @@ describe("v0.4.x P1a-P4 features", () => {
     expect(ics).toContain("RRULE:FREQ=WEEKLY;BYDAY=FR");
   });
 
-  it("P4: Pioneers drawer has 6 attributed figures and zero banned superlatives", () => {
-    expect(PIONEERS).toHaveLength(6);
+  it("P4: Pioneers drawer has >= 36 attributed figures and zero banned superlatives", () => {
+    expect(PIONEERS.length).toBeGreaterThanOrEqual(36);
     const banned = ["invented", "first ever", "father of", "predicted", "maryam al-asturlabi"];
     for (const p of PIONEERS) {
-      const text = `${p.name} ${p.noteEn} ${p.noteFa}`.toLowerCase();
+      const text = `${pioneerName(p)} ${pioneerSummary(p)}`.toLowerCase();
       for (const b of banned) {
         expect(text).not.toContain(b);
       }

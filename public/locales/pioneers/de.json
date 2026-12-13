@@ -1,0 +1,427 @@
+{
+  "al-khwarizmi": {
+    "name": "Muhammad ibn Musa al-Chwarizmi",
+    "fields": [
+      "Mathematik",
+      "Algebra",
+      "Astronomie"
+    ],
+    "summary": "Am Bayt al-Hikma in Bagdad verfasste er al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala, worin er systematische Verfahren für lineare und quadratische Gleichungen sowie Erbschaftsberechnungen darlegte. Seine Abhandlung über die hindu-arabischen Ziffern gelangte später in lateinischer Übersetzung nach Europa und prägte das algorithmische Rechnen."
+  },
+  "al-kindi": {
+    "name": "Abu Yusuf Ya'qub ibn Ishaq al-Kindi",
+    "fields": [
+      "Kryptoanalyse",
+      "Optik",
+      "Mathematik"
+    ],
+    "summary": "In Bagdad beschrieb er in seiner Abhandlung Risala fi Istikhraj al-Mu'amma die Häufigkeitsanalyse von Buchstaben zur Entschlüsselung kodierter Nachrichten. Zudem verfasste er Schriften über geometrische Optik, musikalische Proportionen und pharmakologische Rezepturen."
+  },
+  "hunayn-ibn-ishaq": {
+    "name": "Hunayn ibn Ishaq",
+    "fields": [
+      "Bibliotheken & Übersetzung",
+      "Ophthalmologie",
+      "Medizin"
+    ],
+    "summary": "Er leitete im Bagdad des neunten Jahrhunderts Übersetzerkreise, die griechische medizinische und philosophische Texte durch philologischen Vergleich mehrerer Handschriften ins Syrische und Arabische übertrugen. Sein Kitab al-'Ashr Maqalat fi al-'Ayn ist eine systematische Abhandlung über die Anatomie des Auges und Augenkrankheiten."
+  },
+  "thabit-ibn-qurra": {
+    "name": "Thabit ibn Qurra",
+    "fields": [
+      "Mathematik",
+      "Astronomie",
+      "Mechanik"
+    ],
+    "summary": "In Bagdad verfasste er Abhandlungen über befreundete Zahlen, die Geometrie der Paraboloide sowie das Gleichgewicht an Schnellwaagen im Kitab fi al-Qarastun. Darüber hinaus überarbeitete er arabische Übersetzungen von Euklid und Archimedes und analysierte die Sonnenbewegung."
+  },
+  "banu-musa": {
+    "name": "Brüder Banu Musa",
+    "fields": [
+      "Ingenieurwesen & Instrumente",
+      "Mechanik",
+      "Geometrie"
+    ],
+    "summary": "Muhammad, Ahmad und al-Hasan ibn Musa stellten in Bagdad das Kitab al-Hiyal (Buch der sinnreichen Vorrichtungen) zusammen, das rund einhundert pneumatische und hydraulische Mechanismen mit Ventilen, Schwimmern und Siphons beschreibt. Zudem förderten sie das Sammeln von Handschriften und schrieben über Kegelschnitte und Geodäsie."
+  },
+  "jabir-ibn-hayyan": {
+    "name": "Dschabir ibn Hayyan (Corpus Jabirianum)",
+    "fields": [
+      "Chemie",
+      "Laborapparatur"
+    ],
+    "summary": "Texte, die Dschabir ibn Hayyan zugeschrieben werden und deren Autorschaft sowie Datierung die Forschung zwischen dem achten und zehnten Jahrhundert ansetzt, beschreiben Laborverfahren wie Destillation, Kristallisation, Kalzinierung und Sublimation mithilfe des Destillierkolbens. Diese Schriften klassifizierten Minerale, Säuren und Salze systematisch."
+  },
+  "fatima-al-fihri": {
+    "name": "Fatima al-Fihri",
+    "fields": [
+      "Bildung & Bibliotheken",
+      "Stiftungswesen"
+    ],
+    "summary": "Spätere maghrebinische Chroniken schreiben Fatima al-Fihri die Stiftung der al-Qarawiyyin-Moschee und ihres Studienkreises im Jahr 859 n. Chr. (245 n. H.) in Fès aus ihrem Familienerbe zu. In den darauffolgenden Jahrhunderten entwickelte sich al-Qarawiyyin zu einem bedeutenden regionalen Zentrum für Rechtswissenschaft, Astronomie und Handschriftenpflege."
+  },
+  "al-jahiz": {
+    "name": "Amr ibn Bahr al-Dschahiz",
+    "fields": [
+      "Zoologie",
+      "Ökologie",
+      "Naturbeobachtung"
+    ],
+    "summary": "Im Kitab al-Hayawan (Buch der Tiere) trug er Beobachtungen zu Tierverhalten, Nahrungsketten, Umweltanpassung und Wanderungen bei mehr als dreihundert Arten zusammen. Er hielt fest, wie Lebensräume und Klima Tierpopulationen und deren Überleben beeinflussen."
+  },
+  "al-farghani": {
+    "name": "Ahmad ibn Muhammad al-Farghani",
+    "fields": [
+      "Astronomie",
+      "Wasserbau"
+    ],
+    "summary": "Geboren in Fergana, verfasste er Jawami' 'Ilm al-Nujum (Elemente der Astronomie), worin er ptolemäische Planetenmodelle und Himmelsdistanzen in klarer Prosa zusammenfasste. Historische Quellen belegen zudem, dass er 861 n. Chr. in Kairo den Nilmesser auf der Insel Rawda zur Messung der Nilflut beaufsichtigte."
+  },
+  "ahmad-ibn-tulun": {
+    "name": "Ahmad ibn Tulun (Bimaristan al-Tuluni)",
+    "fields": [
+      "Krankenhäuser & öffentliches Gesundheitswesen"
+    ],
+    "summary": "Im Jahr 872 n. Chr. stiftete er in al-Qata'i' (Kairo) das tulunidische Bimaristan, ein frühes dokumentiertes öffentliches Lehrkrankenhaus in Ägypten. Historische Chroniken beschreiben getrennte Krankenstationen, kostenlose Behandlung unabhängig vom Stand sowie eine angeschlossene Apotheke und Bibliothek."
+  },
+  "al-battani": {
+    "name": "Abu Abdallah Muhammad ibn Dschabir al-Battani",
+    "fields": [
+      "Astronomie",
+      "Trigonometrie"
+    ],
+    "summary": "Von seinem Observatorium in Raqqa aus führte er vierzig Jahre lang Sonnen-, Mond- und Planetenbeobachtungen durch, die im Kitab al-Zij al-Sabi' zusammengestellt sind. Er präzisierte die Werte für das Sonnenjahr, die Schiefe der Ekliptik sowie trigonometrische Sinus- und Tangensbeziehungen."
+  },
+  "al-razi": {
+    "name": "Abu Bakr Muhammad ibn Zakariya al-Razi",
+    "fields": [
+      "Medizin",
+      "Chemie",
+      "Pharmakologie"
+    ],
+    "summary": "Als leitender Arzt an Krankenhäusern in Rayy und Bagdad verfasste er das Kitab al-Judari wal-Hasba, in dem er Pocken klinisch von Masern unterschied. In der Chemie klassifiziert sein Kitab Sirr al-Asrar mineralische, pflanzliche und tierische Stoffe zusammen mit praktischen Laborgeräten."
+  },
+  "al-masudi": {
+    "name": "Abu al-Hasan Ali ibn al-Husayn al-Mas'udi",
+    "fields": [
+      "Geographie",
+      "Geowissenschaften",
+      "Naturgeschichte"
+    ],
+    "summary": "Auf Reisen durch Persien, Indien, Ostafrika und den Mittelmeerraum verband er in Muruj al-Dhahab Geographie, Meeresströmungen, Monsunwinde und Geologie. Er erörterte Küstenerosion, Flussverschlammung und Klimazonen."
+  },
+  "al-sufi": {
+    "name": "Abd al-Rahman al-Sufi",
+    "fields": [
+      "Astronomie",
+      "Beobachtungskataloge"
+    ],
+    "summary": "Unter buyidischer Förderung in Schiras wirkend, verfasste er das Kitab Suwar al-Kawakib al-Thabita (Buch der Fixsterne), in dem er Sternhelligkeiten auf Grundlage eigener Beobachtungen aktualisierte und Sternbilder in Doppelansicht darstellte. Sein Katalog verzeichnet die Andromedagalaxie als ‚kleine Wolke‘ (latkha sahabiya)."
+  },
+  "al-ijliyyah": {
+    "name": "Al-Idschliya (Mariam al-Asturlabiya)",
+    "fields": [
+      "Ingenieurwesen & Instrumente",
+      "Astronomie"
+    ],
+    "summary": "Ibn al-Nadims Kitab al-Fihrist aus dem zehnten Jahrhundert nennt al-'Idschliya, Tochter des al-'Idschli al-Asturlabi, kurz als kundige Astrolabienbauerin am Hamdanidenhof von Sayf al-Dawla in Aleppo. Da spätere moderne Darstellungen diesen knappen historischen Vermerk bisweilen ausschmücken, bleiben Zuschreibungen jenseits des Instrumentenbaus zurückhaltend."
+  },
+  "sutayta-al-mahamali": {
+    "name": "Sutayta al-Mahamali",
+    "fields": [
+      "Mathematik",
+      "Erbschaftsrechnung"
+    ],
+    "summary": "Biographische Lexika wie al-Khatib al-Baghdadis Tarikh Baghdad verzeichnen Sutayta al-Mahamali in Bagdad als Gelehrte der Arithmetik (hisab) und Erbteilung (fara'id). Zeitgenössische Chronisten hoben ihre Gewandtheit in rechtlichen und quantitativen Berechnungen hervor."
+  },
+  "labana-of-cordoba": {
+    "name": "Labana (Lubna) von Córdoba",
+    "fields": [
+      "Bibliotheken & Bildung",
+      "Mathematik"
+    ],
+    "summary": "Der andalusische Historiker Ibn Baschkuwal beschreibt Labana als Palastsekretärin des Kalifen al-Hakam II. in Córdoba, bewandert in Grammatik, Dichtung und Arithmetik (hisab). Eine spätere Überlieferung schreibt ihr eine Rolle bei der Pflege und Abschrift von Handschriften für die königliche Bibliothek von Córdoba zu."
+  },
+  "al-zahrawi": {
+    "name": "Abu al-Qasim Chalaf ibn al-Abbas az-Zahrawi",
+    "fields": [
+      "Chirurgie",
+      "Medizinische Instrumente"
+    ],
+    "summary": "In Madinat al-Zahra bei Córdoba praktizierend, stellte er die dreißigbändige medizinische Enzyklopädie Kitab al-Tasrif zusammen, deren Schlussabhandlung über zweihundert chirurgische Instrumente abbildet. Auf Grundlage klinischer Praxis beschrieb er resorbierbares Nahtmaterial aus Katzendarm, Zahnschienung und Kauterisationsverfahren."
+  },
+  "al-majriti": {
+    "name": "Maslama al-Madschriti",
+    "fields": [
+      "Astronomie",
+      "Mathematik",
+      "Chemie"
+    ],
+    "summary": "In Córdoba wirkend, passte er al-Chwarizmis astronomische Tafeln an den Meridian von Córdoba an und verfasste Anmerkungen zum Astrolab sowie zur kaufmännischen Arithmetik. Chemische Abhandlungen wie Rutbat al-Hakim werden von späteren Quellen seinem Gelehrtenkreis zugeschrieben."
+  },
+  "ibn-wahshiyya": {
+    "name": "Ibn Wahschiyya",
+    "fields": [
+      "Landwirtschaft",
+      "Botanik",
+      "Bodenkunde"
+    ],
+    "summary": "In al-Filaha al-Nabatiya (Nabatäische Landwirtschaft), zusammengestellt im Irak des frühen zehnten Jahrhunderts, trug er umfangreiches Material zu Bodenklassifizierung, Bewässerung, Veredelung, Fruchtfolge und Schädlingsbekämpfung zusammen. Das Werk diente späteren islamischen Agronomen als zentrale Referenz."
+  },
+  "al-karaji": {
+    "name": "Abu Bakr Muhammad ibn al-Hasan al-Karadschi",
+    "fields": [
+      "Mathematik",
+      "Algebra",
+      "Hydrologie"
+    ],
+    "summary": "In Bagdad führten seine Abhandlungen al-Fakhri und al-Badi' die Algebra zu arithmetischen Operationen mit Polynomen und Binomialkoeffizienten weiter. Zudem verfasste er Inbat al-Miyah al-Khafiyya über Grundwassererkundung und Qanat-Wasserbautechnik."
+  },
+  "ibn-al-haytham": {
+    "name": "Al-Hasan ibn al-Haitham",
+    "fields": [
+      "Optik",
+      "Experimentelle Methodik",
+      "Visuelle Wahrnehmung"
+    ],
+    "summary": "Im Kitab al-Manazir (Buch der Optik), das er in Kairo verfasste, wies er durch Experimente in der Dunkelkammer nach, dass das Sehen durch in das Auge eintretende Lichtstrahlen und nicht durch vom Auge ausgesandte Strahlen entsteht. Er analysierte Reflexion, Brechung und atmosphärische Dämmerung."
+  },
+  "al-biruni": {
+    "name": "Abu Raihan Muhammad ibn Ahmad al-Biruni",
+    "fields": [
+      "Geodäsie",
+      "Astronomie",
+      "Mineralogie & Metrologie"
+    ],
+    "summary": "In Tahdid Nihayat al-Amakin und al-Qanun al-Mas'udi maß er von einem Berggipfel bei Nandana aus die Kimmtiefe des Horizonts, um den Erdradius trigonometrisch zu berechnen. Im Kitab al-Jamahir nutzte er eine hydrostatische Waage zur Bestimmung der spezifischen Dichte von Metallen und Edelsteinen."
+  },
+  "ibn-sina": {
+    "name": "Abu Ali al-Husain ibn Sina",
+    "fields": [
+      "Medizin",
+      "Pharmakologie",
+      "Geologie"
+    ],
+    "summary": "Im al-Qanun fi al-Tibb (Kanon der Medizin) systematisierte er klinische Diagnostik, Regeln der Arzneimittelprüfung sowie Beobachtungen zur Ansteckung einschließlich vierzigtägiger Isolationspraktiken. Im mineralogischen Teil des Kitab al-Shifa erörterte er Gesteinsschichten und Gebirgsbildung."
+  },
+  "al-zarqali": {
+    "name": "Abu Ishaq Ibrahim ibn Yahya az-Zarqali",
+    "fields": [
+      "Astronomie",
+      "Universale Astrolabien"
+    ],
+    "summary": "In Toledo und Córdoba tätig, konstruierte er die universale Astrolabscheibe (safiha al-zarqaliyya), die auf jeder geografischen Breite ohne Scheibenwechsel nutzbar war. Zudem leitete er die Zusammenstellung der Toledaner Tafeln, die in der mittelalterlichen europäischen Astronomie weite Verbreitung fanden."
+  },
+  "omar-khayyam": {
+    "name": "Ghiyath ad-Din Abu al-Fath Umar al-Chayyami",
+    "fields": [
+      "Mathematik",
+      "Kalenderwesen",
+      "Geometrie"
+    ],
+    "summary": "In Risala fi al-Barahin 'ala Masa'il al-Jabr wal-Muqabala klassifizierte und löste er kubische Gleichungen geometrisch durch den Schnitt von Kegelschnitten. Am Observatorium von Isfahan wirkte er an der Ausarbeitung der dschalalischen Sonnenkalenderreform mit."
+  },
+  "al-khazini": {
+    "name": "Abu al-Fath Abd ar-Rahman al-Chazini",
+    "fields": [
+      "Metrologie",
+      "Hydrostatik",
+      "Physik"
+    ],
+    "summary": "In Merw tätig, verfasste er das Kitab Mizan al-Hikma (Buch der Waage der Weisheit), das präzise hydrostatische Waagen zur Messung spezifischer Dichten, zur Prüfung der Reinheit von Legierungen sowie zum Vergleich von Luft- und Flüssigkeitsdichten beschreibt."
+  },
+  "ibn-zuhr": {
+    "name": "Abu Marwan Abd al-Malik ibn Zuhr",
+    "fields": [
+      "Medizin",
+      "Klinische Praxis",
+      "Chirurgie"
+    ],
+    "summary": "In al-Taysir fi al-Mudawat wal-Tadbir, verfasst in Sevilla, stellte er die Beobachtung am Krankenbett über abstrakte Spekulation, beschrieb die Krätzmilbe bei Scabies und dokumentierte die Erprobung der Tracheotomie an einer Ziege vor der klinischen Anwendung."
+  },
+  "al-idrisi": {
+    "name": "Abu Abdallah Muhammad ibn Muhammad al-Idrisi",
+    "fields": [
+      "Kartographie",
+      "Geographie"
+    ],
+    "summary": "In Córdoba ausgebildet und in Palermo tätig, stellte er Nuzhat al-Mushtaq fi Ikhtiraq al-Afaq (Tabula Rogeriana) zusammen, indem er Reiseberichte und astronomische Koordinaten zu siebzig regionalen Teilkarten Eurasiens und Nordafrikas verband."
+  },
+  "ibn-rushd": {
+    "name": "Abu al-Walid Muhammad ibn Ahmad ibn Ruschd",
+    "fields": [
+      "Medizin",
+      "Anatomie",
+      "Naturphilosophie"
+    ],
+    "summary": "Im Kitab al-Kulliyyat fi al-Tibb (Colliget) fasste er allgemeine medizinische Grundlagen ergänzend zu Ibn Zuhrs klinischer Arbeit zusammen und erörterte die Lichtempfindlichkeit der Netzhaut sowie Immunitätsmuster nach einer Pockeninfektion."
+  },
+  "nur-al-din-zangi": {
+    "name": "Nur ad-Din Zangi (Bimaristan al-Nuri)",
+    "fields": [
+      "Krankenhäuser & öffentliches Gesundheitswesen",
+      "Medizinische Ausbildung"
+    ],
+    "summary": "Im Jahr 1154 n. Chr. stiftete Nur ad-Din in Damaskus das Bimaristan al-Nuri, das über Jahrhunderte hinweg als bedeutendes Lehrkrankenhaus und medizinische Bibliothek diente. Namhafte Ärzte wie Ibn al-Nafis und Ibn Abi Usaybi'a erhielten dort ihre Ausbildung oder praktizierten in seinen Mauern."
+  },
+  "ibn-al-awwam": {
+    "name": "Abu Zakariyya Yahya ibn al-Awwam",
+    "fields": [
+      "Landwirtschaft",
+      "Botanik",
+      "Tierhaltung"
+    ],
+    "summary": "Im in Sevilla verfassten Kitab al-Filaha führte er andalusische und ältere irakische Agrarhandbücher in vierunddreißig Kapiteln zusammen, die Hunderte Pflanzenarten, Bodenverbesserungen, eine tröpfelnde Bewässerung mittels Tongefäßen sowie Veredelungstechniken behandeln."
+  },
+  "al-jazari": {
+    "name": "Badi' az-Zaman Abu al-'Izz ibn Isma'il al-Dschazari",
+    "fields": [
+      "Maschinenbau",
+      "Instrumente & Uhren",
+      "Automatisierung"
+    ],
+    "summary": "In al-Jami' bayn al-'Ilm wal-'Amal al-Nafi' fi Sina'at al-Hiyal (vollendet 1206 n. Chr.) dokumentierte er fünfzig mechanische Vorrichtungen mit maßstabsgetreuen Werkstattzeichnungen, darunter Nockenwellen, Wasserpumpen mit Kurbel-Pleuel-Mechanismus und programmierbare Wasseruhren."
+  },
+  "ibn-al-baytar": {
+    "name": "Diya' ad-Din Abu Muhammad Abdallah ibn al-Baitar",
+    "fields": [
+      "Pharmakologie",
+      "Botanik"
+    ],
+    "summary": "In Sevilla ausgebildet und später leitender Kräuterkundler in Kairo, stellte er al-Jami' li-Mufradat al-Adwiya wal-Aghdhiya zusammen und katalogisierte rund 1.400 Heilpflanzen, Minerale und tierische Substanzen samt mehrsprachigen Synonymen und Dosierungshinweisen."
+  },
+  "al-tusi": {
+    "name": "Nasir ad-Din Muhammad ibn Muhammad at-Tusi",
+    "fields": [
+      "Astronomie",
+      "Trigonometrie",
+      "Geometrie"
+    ],
+    "summary": "Als Leiter des Observatoriums von Maragha formulierte er in al-Tadhkira fi 'Ilm al-Hay'a das geometrische Tusi-Paar zur Modellierung der Planetenbewegung durch gleichförmige Kreisbewegungen und beaufsichtigte die Zusammenstellung des Zij-i Ilkhani. Sein Kitab Shakl al-Qatta' behandelte ebene und sphärische Trigonometrie unabhängig von der Astronomie."
+  },
+  "ibn-al-nafis": {
+    "name": "Ala' ad-Din Ali ibn Abi al-Hazm an-Nafis",
+    "fields": [
+      "Anatomie",
+      "Medizin",
+      "Physiologie"
+    ],
+    "summary": "In Damaskus ausgebildet und leitender Arzt in Kairo, wies er in Sharh Tashrih al-Qanun die Annahme galenischer Poren in der Herzscheidewand zurück und beschrieb den Lungenkreislauf des Blutes von der rechten Herzkammer durch die Lunge in die linke Herzkammer."
+  },
+  "kamal-al-din-al-farisi": {
+    "name": "Kamal ad-Din al-Hasan ibn Ali al-Farisi",
+    "fields": [
+      "Optik",
+      "Zahlentheorie"
+    ],
+    "summary": "In Tanqih al-Manazir (Revision der Optik) kommentierte er Ibn al-Haitham und nutzte eine wassergefüllte Glaskugel, um Haupt- und Nebenregenbogen durch innere Reflexionen und Brechungen zu modellieren. Zudem untersuchte er befreundete Zahlen und Faktorisierung."
+  },
+  "ibn-al-shatir": {
+    "name": "Ala' ad-Din Ali ibn Ibrahim ibn asch-Schatir",
+    "fields": [
+      "Astronomie",
+      "Zeitmessung & Sonnenuhren"
+    ],
+    "summary": "Als leitender Zeitmesser (muwaqqit) an der Umayyaden-Moschee in Damaskus konstruierte er eine monumentale Polarachsensonnenuhr und verfasste Nihayat al-Sul fi Tashih al-Usul. Seine Planetenmodelle ersetzten das ptolemäische Äquant durch Kombinationen aus Epizykeln und Tusi-Paaren."
+  },
+  "al-jildaki": {
+    "name": "Izz ad-Din Aydamir al-Dschildaki",
+    "fields": [
+      "Chemie",
+      "Metallurgie"
+    ],
+    "summary": "In Kairo und Damaskus tätig, stellte er enzyklopädische chemische Kommentare wie Nihayat al-Talab zusammen, die ältere arabische Chemieabhandlungen bewahrten und quantitative Verhältnisse bei Mineralreaktionen sowie der Metallreinigung beschrieben."
+  },
+  "ibn-khaldun": {
+    "name": "Wali ad-Din Abd ar-Rahman ibn Chaldun",
+    "fields": [
+      "Sozialgeschichte",
+      "Humanökologie"
+    ],
+    "summary": "In der Muqaddima (1377 n. Chr.) analysierte er, wie Klima, Geographie, handwerkliche Spezialisierung und städtische Zyklen menschliche Gesellschaften, Wirtschaftsweisen und wissenschaftliche Institutionen formen. Er begründete historische Kausalität empirisch statt rein chronikalisch."
+  },
+  "al-damiri": {
+    "name": "Kamal ad-Din Muhammad ibn Musa ad-Damiri",
+    "fields": [
+      "Zoologie",
+      "Naturgeschichte"
+    ],
+    "summary": "Als Lehrer in Kairo stellte er Hayat al-Hayawan al-Kubra (1372 n. Chr.) zusammen, ein alphabetisches Kompendium mit über neunhundert Tiereinträgen, das Lexikographie, Lebensraumbeobachtungen, tiermedizinische Heilmittel und literarische Überlieferungen verbindet."
+  },
+  "al-kashi": {
+    "name": "Ghiyath ad-Din Dschamschid ibn Mas'ud al-Kaschi",
+    "fields": [
+      "Mathematik",
+      "Dezimalbrüche",
+      "Astronomie"
+    ],
+    "summary": "In Samarkand verfasste er Miftah al-Hisab, das Dezimalbrüche für Arithmetik und Bauvermessung systematisierte, sowie al-Risala al-Muhitiyya, worin er 2π auf neun Sexagesimalstellen (sechzehn Dezimalstellen) berechnete. Zudem berechnete er sin(1°) über ein iteratives kubisches Verfahren."
+  },
+  "ulugh-beg": {
+    "name": "Mirza Muhammad Taraghay (Ulugh Beg)",
+    "fields": [
+      "Astronomie",
+      "Observatorien"
+    ],
+    "summary": "Er errichtete und leitete in den 1420er-Jahren das Observatorium von Samarkand mit seinem 40 Meter langen unterirdischen Marmorsextantenbogen und arbeitete dort mit al-Kaschi und Qadi Zada ar-Rumi zusammen. Der daraus hervorgegangene Zij-i Sultani vermaß nahezu eintausend Sternpositionen neu und präzisierte das siderische Jahr."
+  },
+  "al-qalasadi": {
+    "name": "Abu al-Hasan Ali ibn Muhammad al-Qalasadi",
+    "fields": [
+      "Mathematik",
+      "Algebraische Notation"
+    ],
+    "summary": "Geboren in Baza und lehrend in Granada und Tunis, verfasste er Kashf al-Asrar 'an 'Ilm Huruf al-Ghubar, worin er in Lehrbüchern maghrebinische algebraische Symbole und Abkürzungen für Unbekannte, Potenzen, Quadratwurzeln und Gleichheit verwendete."
+  },
+  "ahmad-ibn-majid": {
+    "name": "Schihab ad-Din Ahmad ibn Madschid",
+    "fields": [
+      "Navigation",
+      "Nautische Astronomie"
+    ],
+    "summary": "Als Seefahrer des Indischen Ozeans aus Dschulfar verfasste er das Kitab al-Fawa'id fi Usul 'Ilm al-Bahr wal-Qawa'id, das Monsun-Segelkalender, Sternhöhenmessungen (qiyas) mit dem Kamal sowie die Küstennavigation im Roten Meer und im Indischen Ozean im Detail darlegt."
+  },
+  "piri-reis": {
+    "name": "Muhyiddin Piri (Piri Reis)",
+    "fields": [
+      "Kartographie",
+      "Navigation"
+    ],
+    "summary": "Als osmanischer Seefahrer und Kartograph zeichnete er 1513 n. Chr. ein Weltkartenfragment mit atlantischen und amerikanischen Küstenlinien, die aus portugiesischen, arabischen und mediterranen Seekarten zusammengestellt waren. Sein Kitab-i Bahriye (Buch der Seefahrt, 1521/1526 n. Chr.) enthält über zweihundert detaillierte Mittelmeer-Hafenkarten."
+  },
+  "taqi-al-din": {
+    "name": "Taqi ad-Din Muhammad ibn Ma'ruf",
+    "fields": [
+      "Astronomie",
+      "Mechanische Uhren",
+      "Optik"
+    ],
+    "summary": "In Kairo und Damaskus ausgebildet, leitete er anschließend das Observatorium in Istanbul (1577–1580 n. Chr.), baute Beobachtungsinstrumente, beschrieb in al-Turuq al-Saniyya fi al-Alat al-Ruhaniyya eine Sechszylinder-Wasserpumpe sowie eine federgetriebene mechanische Uhr und verfasste eine Abhandlung über Optik."
+  },
+  "baha-al-din-al-amili": {
+    "name": "Baha' ad-Din al-'Amili (Scheich Baha'i)",
+    "fields": [
+      "Mathematik",
+      "Wasserbau",
+      "Astronomie"
+    ],
+    "summary": "Im safawidischen Isfahan wirkend, verfasste er Khulasat al-Hisab, ein über Jahrhunderte in Persien und Südasien gelehrtes Handbuch der Arithmetik und Vermessung, neben Abhandlungen über das Astrolab und die Qibla-Bestimmung. Die lokale Überlieferung verbindet ihn zudem mit Plänen zur Wasserverteilung in Isfahan."
+  },
+  "fathullah-shirazi": {
+    "name": "Mir Fathullah Schirazi",
+    "fields": [
+      "Kalenderreform",
+      "Maschinenbau",
+      "Bildung"
+    ],
+    "summary": "Von Schiras an den Mogulhof Akbars ausgewandert, wirkte er an der Sonnenkalenderreform des Tarikh-i Ilahi mit, gestaltete die Madrasa-Lehrpläne in den rationalen Wissenschaften um und entwarf mehrläufige Geschütze sowie Zahnradmühlen, die im A'in-i Akbari beschrieben sind."
+  },
+  "sadiq-isfahani": {
+    "name": "Sadiq Isfahani",
+    "fields": [
+      "Kartographie",
+      "Geographie"
+    ],
+    "summary": "Im Mogulreich tätig, stellte er Shahid-i Sadiq (1647 n. Chr.) zusammen, ein enzyklopädisches Werk mit einem dreiunddreißigblättrigen Weltatlas nach Koordinaten und Klimazonen, der islamische geografische Tabellen mit regionalen südasiatischen und eurasischen Daten verbindet."
+  }
+}

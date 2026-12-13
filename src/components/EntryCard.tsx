@@ -7,7 +7,8 @@ import { fmtAyahRef, fmtNum, fmtRefNumber, isRtl, languageMeta, t } from "../lib
 import { UiIcon } from "./icons";
 import { entryTier } from "../lib/engage";
 import { isWave1Gem } from "../lib/gems";
-import { pioneerNote, pioneersForScience } from "../lib/pioneers";
+import { pioneerName, pioneerSummary, pioneersForEntry, usePioneerLocale } from "../lib/pioneers";
+import { MAX_NOTE_LENGTH, addToKeepsake, deleteEntryNote, getEntryNote, isInKeepsake, removeFromKeepsake, setEntryNote } from "../lib/keepsake";
 import { ShareImageButton } from "./ShareImageButton";
 import { entryClassicalNote, entryExplanation, entryTitle, isTranslated, useLocaleContent } from "../lib/locale-content";
 
@@ -35,9 +36,15 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
   const [hydration, setHydration] = useState<HydrationResult | null>(null);
   const [showSources, setShowSources] = useState(false);
   const [showPioneers, setShowPioneers] = useState(false);
+  const [inKeepsake, setInKeepsake] = useState(() => isInKeepsake(entry.id));
+  const [noteText, setNoteText] = useState(() => getEntryNote(entry.id));
+  const [noteSaved, setNoteSaved] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
+    setInKeepsake(isInKeepsake(entry.id));
+    setNoteText(getEntryNote(entry.id));
+    setNoteSaved(false);
     if (entry.type === "ayah" && entry.ayah) {
       setHydration(null);
       hydrateAyah(entry.ayah, lang).then((r) => { if (!cancelled) setHydration(r); });
@@ -46,6 +53,7 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
   }, [entry, lang]);
 
   const locale = useLocaleContent(lang);
+  const pioneerLoc = usePioneerLocale(lang);
   const translated = lang === "en" || isTranslated(locale, entry);
   const title = entryTitle(locale, entry);
   const explanation = entryExplanation(locale, entry);
@@ -57,7 +65,7 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
     ? (gradedBy ? `${grade} · ${t(lang, "gradedBy", { scholar: gradedBy })}` : grade)
     : undefined;
   const translationLang = hydration?.translationLang ?? lang;
-  const pioneers = pioneersForScience(entry.topicPath[0]);
+  const pioneers = pioneersForEntry(entry);
 
   return (
     <article className="entry-card">
@@ -238,6 +246,17 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
         </a>
       </p>
       <div className="entry-card__actions">
+        <button
+          type="button"
+          className={`btn-outline-gold${inKeepsake ? " is-active" : ""}`}
+          onClick={() => {
+            if (inKeepsake) { removeFromKeepsake(entry.id); setInKeepsake(false); }
+            else { addToKeepsake(entry.id); setInKeepsake(true); }
+          }}
+          aria-pressed={inKeepsake}
+        >
+          {inKeepsake ? t(lang, "keepsakeAdded") : t(lang, "keepsakeAdd")}
+        </button>
         {onMarkRead && (
           <button
             type="button"
@@ -277,6 +296,33 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
         </button>
       </div>
 
+      <div className="keepsake-note-box no-print">
+        <label className="muted" htmlFor={`entry-note-${entry.id}`}>{t(lang, "keepsakeNoteLabel")}</label>
+        <textarea
+          id={`entry-note-${entry.id}`}
+          className="halaqah-input keepsake-textarea"
+          rows={2}
+          maxLength={MAX_NOTE_LENGTH}
+          value={noteText}
+          placeholder={t(lang, "keepsakeNotePlaceholder")}
+          onChange={(e) => {
+            const v = e.target.value.slice(0, MAX_NOTE_LENGTH);
+            setNoteText(v);
+            setEntryNote(entry.id, v);
+            setNoteSaved(true);
+          }}
+        />
+        <div className="tonight-deck__actions">
+          {noteSaved && <span className="muted">{t(lang, "keepsakeNoteSaved")}</span>}
+          {noteText.trim() && (
+            <button type="button" className="chip" onClick={() => { deleteEntryNote(entry.id); setNoteText(""); setNoteSaved(false); }}>
+              {t(lang, "keepsakeNoteDelete")}
+            </button>
+          )}
+          <a className="link-gold" href={href.keepsake}>{t(lang, "keepsakeTitle")} →</a>
+        </div>
+      </div>
+
       {pioneers.length > 0 && (
         <div className="pioneer-drawer">
           <button type="button" className="link-gold" onClick={() => setShowPioneers((v) => !v)}>
@@ -288,8 +334,11 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
               <ul className="pioneer-list">
                 {pioneers.map((p) => (
                   <li key={p.id}>
-                    <strong>{lang === "fa" ? p.faName : p.name}</strong> ({p.era}) — {pioneerNote(p, lang)}{" "}
-                    <span className="muted">[{p.source}]</span>
+                    <a className="link-gold" href={href.pioneers(p.id)}>
+                      <strong>{pioneerName(p, pioneerLoc)}</strong>
+                    </a>{" "}
+                    ({p.dates}) — {pioneerSummary(p, pioneerLoc)}{" "}
+                    <span className="muted">[{p.primarySource}]</span>
                   </li>
                 ))}
               </ul>

@@ -1,0 +1,427 @@
+{
+  "al-khwarizmi": {
+    "name": "Muhammad ibn Musa al-Khawarizmi",
+    "fields": [
+      "Matematika",
+      "Aljabar",
+      "Astronomi"
+    ],
+    "summary": "Berkarya di Bayt al-Hikma di Baghdad, ia menyusun al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala yang menyajikan metode sistematis untuk persamaan linear dan kuadrat serta perhitungan waris. Risalahnya mengenai angka Hindu-Arab kemudian masuk ke Eropa dalam terjemahan bahasa Latin dan memengaruhi aritmetika algoritmik."
+  },
+  "al-kindi": {
+    "name": "Abu Yusuf Ya'qub ibn Ishaq al-Kindi",
+    "fields": [
+      "Kriptoanalisis",
+      "Optika",
+      "Matematika"
+    ],
+    "summary": "Di Baghdad, risalahnya Risala fi Istikhraj al-Mu'amma menguraikan analisis frekuensi huruf untuk menguraikan pesan bersandi. Ia juga menulis tentang optika geometris, proporsi musik, dan peracikan farmakologis."
+  },
+  "hunayn-ibn-ishaq": {
+    "name": "Hunayn ibn Ishaq",
+    "fields": [
+      "Perpustakaan & Penerjemahan",
+      "Oftalmologi",
+      "Kedokteran"
+    ],
+    "summary": "Ia memimpin lingkaran penerjemahan di Baghdad pada abad kesembilan, mengalihbahasakan naskah-naskah kedokteran dan filsafat Yunani ke dalam bahasa Suryani dan Arab melalui kolasi filologis atas berbagai manuskrip. Karyanya Kitab al-'Ashr Maqalat fi al-'Ayn merupakan risalah sistematis tentang anatomi mata dan gangguan okular."
+  },
+  "thabit-ibn-qurra": {
+    "name": "Tsabit ibn Qurra",
+    "fields": [
+      "Matematika",
+      "Astronomi",
+      "Mekanika"
+    ],
+    "summary": "Di Baghdad, ia menulis risalah tentang bilangan bersahabat, geometri paraboloida, dan kesetimbangan pada timbangan dacin dalam Kitab fi al-Qarastun. Ia juga merevisi terjemahan Arab karya Euklides dan Archimedes serta menganalisis gerak matahari."
+  },
+  "banu-musa": {
+    "name": "Bersaudara Banu Musa",
+    "fields": [
+      "Rekayasa & Instrumen",
+      "Mekanika",
+      "Geometri"
+    ],
+    "summary": "Muhammad, Ahmad, dan al-Hasan ibn Musa menghimpun Kitab al-Hiyal (Buku Perangkat Cerdik) di Baghdad yang menguraikan sekitar seratus mekanisme pneumatik dan hidraulik menggunakan katup, pelampung, dan sifon. Mereka juga mensponsori pengumpulan manuskrip serta menulis tentang irisan kerucut dan geodesi."
+  },
+  "jabir-ibn-hayyan": {
+    "name": "Jabir ibn Hayyan (Korpus Jabiriyah)",
+    "fields": [
+      "Kimia",
+      "Peralatan Laboratorium"
+    ],
+    "summary": "Teks-teks yang dinisbatkan kepada Jabir ibn Hayyan—yang kepengarangan dan penanggalannya ditempatkan para sarjana pada rentang abad kedelapan hingga kesepuluh—menguraikan operasi laboratorium meliputi distilasi, kristalisasi, kalsinasi, dan sublimasi dengan menggunakan alembik. Risalah-risalah ini mengklasifikasikan mineral, asam, dan garam secara sistematis."
+  },
+  "fatima-al-fihri": {
+    "name": "Fatimah al-Fihri",
+    "fields": [
+      "Pendidikan & Perpustakaan",
+      "Wakaf"
+    ],
+    "summary": "Kronik-kronik Maghrib belakangan menisbatkan kepada Fatimah al-Fihri pewakafan masjid al-Qarawiyyin beserta lingkaran kajiannya di Fez pada tahun 859 M (245 H) dari harta warisan keluarganya. Selama berabad-abad berikutnya, al-Qarawiyyin berkembang menjadi pusat regional utama bagi fikih, astronomi, dan pelestarian manuskrip."
+  },
+  "al-jahiz": {
+    "name": "Amr ibn Bahr al-Jahiz",
+    "fields": [
+      "Zoologi",
+      "Ekologi",
+      "Pengamatan Alam"
+    ],
+    "summary": "Dalam Kitab al-Hayawan (Buku tentang Hewan), ia menghimpun pengamatan mengenai perilaku hewan, rantai makanan, adaptasi lingkungan, dan migrasi pada lebih dari tiga ratus spesies. Ia mencatat bagaimana habitat dan iklim membentuk populasi hewan serta kelangsungan hidupnya."
+  },
+  "al-farghani": {
+    "name": "Ahmad ibn Muhammad al-Farghani",
+    "fields": [
+      "Astronomi",
+      "Teknik Hidraulik"
+    ],
+    "summary": "Lahir di Farghana, ia menulis Jawami' 'Ilm al-Nujum (Unsur-Unsur Astronomi) yang merangkum model planet Ptolemaik dan jarak benda langit dalam prosa yang mudah dipahami. Sumber-sumber sejarah di Kairo juga mencatat pengawasannya atas Nilometer Rawda pada tahun 861 M untuk mengukur ketinggian banjir Sungai Nil."
+  },
+  "ahmad-ibn-tulun": {
+    "name": "Ahmad ibn Tulun (Bimaristan al-Tuluni)",
+    "fields": [
+      "Rumah Sakit & Kesehatan Masyarakat"
+    ],
+    "summary": "Pada tahun 872 M di al-Qata'i' (Kairo), ia mewakafkan Bimaristan Tuluni, salah satu rumah sakit pendidikan publik terdokumentasi paling awal di Mesir. Kronik sejarah menggambarkan adanya bangsal khusus, perawatan gratis tanpa memandang status sosial, serta apotek dan perpustakaan yang terhubung dengannya."
+  },
+  "al-battani": {
+    "name": "Abu Abdallah Muhammad ibn Jabir al-Battani",
+    "fields": [
+      "Astronomi",
+      "Trigonometri"
+    ],
+    "summary": "Dari observatoriumnya di Raqqa, ia melakukan pengamatan matahari, bulan, dan planet selama empat puluh tahun yang dihimpun dalam Kitab al-Zij al-Sabi'. Ia menyempurnakan nilai panjang tahun matahari, kemiringan ekliptika, serta hubungan sinus dan tangen trigonometrik."
+  },
+  "al-razi": {
+    "name": "Abu Bakr Muhammad ibn Zakariya al-Razi",
+    "fields": [
+      "Kedokteran",
+      "Kimia",
+      "Farmakologi"
+    ],
+    "summary": "Sebagai dokter pemimpin di rumah sakit di Rayy dan Baghdad, ia menulis Kitab al-Judari wal-Hasba yang membedakan cacar dari campak secara klinis. Dalam bidang kimia, karyanya Kitab Sirr al-Asrar mengklasifikasikan zat mineral, nabati, dan hewani bersama peralatan laboratorium praktis."
+  },
+  "al-masudi": {
+    "name": "Abu al-Hasan Ali ibn al-Husayn al-Mas'udi",
+    "fields": [
+      "Geografi",
+      "Ilmu Kebumian",
+      "Sejarah Alam"
+    ],
+    "summary": "Melakukan perjalanan melintasi Persia, India, Afrika Timur, dan Laut Tengah, ia memadukan geografi, arus samudra, angin muson, dan geologi dalam Muruj al-Dhahab. Ia membahas erosi pantai, pendangkalan sungai, dan zona iklim."
+  },
+  "al-sufi": {
+    "name": "Abd al-Rahman al-Sufi",
+    "fields": [
+      "Astronomi",
+      "Katalog Observasi"
+    ],
+    "summary": "Berkarya di Shiraz di bawah naungan Dinasti Buwayhi, ia menulis Kitab Suwar al-Kawakib al-Thabita (Buku Bintang-Bintang Tetap) yang memperbarui magnitudo bintang dan menyajikan ilustrasi ganda rasi bintang berdasarkan pengamatan langsung. Katalognya mencatat galaksi Andromeda sebagai 'awan kecil' (latkha sahabiya)."
+  },
+  "al-ijliyyah": {
+    "name": "Al-Ijliyyah (Mariam al-Astrulabiya)",
+    "fields": [
+      "Rekayasa & Instrumen",
+      "Astronomi"
+    ],
+    "summary": "Kitab al-Fihrist karya Ibn al-Nadim dari abad kesepuluh menyebut secara singkat al-'Ijliyyah, putri al-'Ijli al-Asturlabi, sebagai pembuat astrolab terampil di istana Dinasti Hamdaniyah pimpinan Sayf al-Dawla di Aleppo. Karena penuturan modern belakangan terkadang memperluas catatan sejarah singkat ini, atribusi di luar pembuatan instrumen tetap disikapi secara hati-hati."
+  },
+  "sutayta-al-mahamali": {
+    "name": "Sutayta al-Mahamali",
+    "fields": [
+      "Matematika",
+      "Perhitungan Waris"
+    ],
+    "summary": "Kamus-kamus biografi termasuk Tarikh Baghdad karya al-Khatib al-Baghdadi mencatat Sutayta al-Mahamali di Baghdad sebagai sarjana aritmetika (hisab) dan pembagian waris (fara'id). Para penulis kronik sezamannya mencatat kecakapannya dalam perhitungan hukum dan kuantitatif."
+  },
+  "labana-of-cordoba": {
+    "name": "Labana (Lubna) dari Cordoba",
+    "fields": [
+      "Perpustakaan & Pendidikan",
+      "Matematika"
+    ],
+    "summary": "Sejarawan Andalusia Ibn Basykuwal menggambarkan Labana sebagai sekretaris istana Khalifah al-Hakam II di Cordoba yang mahir dalam tata bahasa, puisi, dan aritmetika (hisab). Tradisi belakangan mengaitkannya dengan peran kurasi dan penyalinan manuskrip bagi perpustakaan kerajaan Cordoba."
+  },
+  "al-zahrawi": {
+    "name": "Abu al-Qasim Khalaf ibn al-Abbas al-Zahrawi",
+    "fields": [
+      "Bedah",
+      "Instrumen Medis"
+    ],
+    "summary": "Berpraktik di Madinat al-Zahra dekat Cordoba, ia menghimpun ensiklopedia kedokteran tiga puluh jilid Kitab al-Tasrif, yang risalah penutupnya mengilustrasikan lebih dari dua ratus instrumen bedah. Ia menguraikan benang jahit catgut yang dapat diserap tubuh, pengikatan kawat gigi, serta teknik kauterisasi dari praktik klinis."
+  },
+  "al-majriti": {
+    "name": "Maslamah al-Majriti",
+    "fields": [
+      "Astronomi",
+      "Matematika",
+      "Kimia"
+    ],
+    "summary": "Berkarya di Cordoba, ia menyesuaikan tabel astronomi al-Khawarizmi ke meridian Cordoba serta menulis catatan mengenai astrolab dan aritmetika niaga. Risalah kimia seperti Rutbat al-Hakim dinisbatkan kepada lingkarannya oleh sumber-sumber belakangan."
+  },
+  "ibn-wahshiyya": {
+    "name": "Ibn Wahsyiyyah",
+    "fields": [
+      "Pertanian",
+      "Botani",
+      "Ilmu Tanah"
+    ],
+    "summary": "Dalam al-Filaha al-Nabatiya (Pertanian Nabatea) yang dihimpun di Irak pada awal abad kesepuluh, ia mengumpulkan bahan yang luas tentang klasifikasi tanah, irigasi, okulasi, rotasi tanaman, dan pengendalian hama. Karya ini menjadi rujukan utama bagi para agronom Muslim berikutnya."
+  },
+  "al-karaji": {
+    "name": "Abu Bakr Muhammad ibn al-Hasan al-Karaji",
+    "fields": [
+      "Matematika",
+      "Aljabar",
+      "Hidrologi"
+    ],
+    "summary": "Di Baghdad, risalahnya al-Fakhri dan al-Badi' mengembangkan aljabar ke arah operasi aritmetika pada polinomial dan koefisien binomial. Ia juga menulis Inbat al-Miyah al-Khafiyya mengenai survei air tanah dan teknik hidraulik qanat."
+  },
+  "ibn-al-haytham": {
+    "name": "Al-Hasan ibn al-Haytham",
+    "fields": [
+      "Optika",
+      "Metode Eksperimental",
+      "Persepsi Visual"
+    ],
+    "summary": "Dalam Kitab al-Manazir (Buku Optika) yang ditulis di Kairo, ia menunjukkan melalui eksperimen ruang gelap bahwa penglihatan terjadi ketika sinar cahaya masuk ke mata, bukan karena pancaran dari mata. Ia menganalisis pemantulan, pembiasan, dan senja atmosferik."
+  },
+  "al-biruni": {
+    "name": "Abu Rayhan Muhammad ibn Ahmad al-Biruni",
+    "fields": [
+      "Geodesi",
+      "Astronomi",
+      "Mineralogi & Metrologi"
+    ],
+    "summary": "Dalam Tahdid Nihayat al-Amakin dan al-Qanun al-Mas'udi, ia mengukur sudut depresi cakrawala dari puncak gunung di Nandana untuk menghitung jari-jari Bumi secara trigonometrik. Dalam Kitab al-Jamahir, ia memakai neraca hidrostatik untuk menentukan berat jenis logam dan batu mulia."
+  },
+  "ibn-sina": {
+    "name": "Abu Ali al-Husayn ibn Sina",
+    "fields": [
+      "Kedokteran",
+      "Farmakologi",
+      "Geologi"
+    ],
+    "summary": "Dalam al-Qanun fi al-Tibb (Kanon Kedokteran), ia menyistematisasi diagnosis klinis, kaidah pengujian obat, dan pengamatan penularan termasuk praktik isolasi empat puluh hari. Pada bagian mineralogi dalam Kitab al-Shifa, ia membahas lapisan batuan dan pembentukan pegunungan."
+  },
+  "al-zarqali": {
+    "name": "Abu Ishaq Ibrahim ibn Yahya al-Zarqali",
+    "fields": [
+      "Astronomi",
+      "Astrolab Universal"
+    ],
+    "summary": "Berkarya di Toledo dan Cordoba, ia merancang lempeng astrolab universal (safiha al-zarqaliyya) yang dapat digunakan pada lintang mana pun tanpa mengganti lempeng. Ia juga memimpin penyusunan Tabel Toledo yang digunakan secara luas dalam astronomi Eropa abad pertengahan."
+  },
+  "omar-khayyam": {
+    "name": "Ghiyath al-Din Abu al-Fath Umar al-Khayyami",
+    "fields": [
+      "Matematika",
+      "Kalender",
+      "Geometri"
+    ],
+    "summary": "Dalam Risala fi al-Barahin 'ala Masa'il al-Jabr wal-Muqabala, ia mengklasifikasikan dan memecahkan persamaan kubik secara geometris melalui perpotongan irisan kerucut. Di observatorium Isfahan, ia turut merancang pembaruan kalender surya Jalali."
+  },
+  "al-khazini": {
+    "name": "Abu al-Fath Abd al-Rahman al-Khazini",
+    "fields": [
+      "Metrologi",
+      "Hidrostatika",
+      "Fisika"
+    ],
+    "summary": "Berkarya di Merv, ia menulis Kitab Mizan al-Hikma (Buku Neraca Kebijaksanaan) yang merinci neraca hidrostatik presisi untuk mengukur berat jenis, memeriksa kemurnian paduan logam, serta membandingkan kerapatan udara dan cairan."
+  },
+  "ibn-zuhr": {
+    "name": "Abu Marwan Abd al-Malik ibn Zuhr",
+    "fields": [
+      "Kedokteran",
+      "Praktik Klinis",
+      "Bedah"
+    ],
+    "summary": "Dalam al-Taysir fi al-Mudawat wal-Tadbir yang ditulis di Sevilla, ia menekankan pengamatan di samping ranjang pasien ketimbang spekulasi abstrak, menguraikan tungau kudis pada skabies, dan mendokumentasikan uji trakeotomi pada kambing sebelum penerapan klinis."
+  },
+  "al-idrisi": {
+    "name": "Abu Abdallah Muhammad ibn Muhammad al-Idrisi",
+    "fields": [
+      "Kartografi",
+      "Geografi"
+    ],
+    "summary": "Dididik di Cordoba dan berkarya di Palermo, ia menghimpun Nuzhat al-Mushtaq fi Ikhtiraq al-Afaq (Tabula Rogeriana) dengan memadukan laporan para pengelana dan koordinat astronomis menjadi tujuh puluh peta bagian wilayah Eurasia dan Afrika Utara."
+  },
+  "ibn-rushd": {
+    "name": "Abu al-Walid Muhammad ibn Ahmad ibn Rusyd",
+    "fields": [
+      "Kedokteran",
+      "Anatomi",
+      "Filsafat Alam"
+    ],
+    "summary": "Dalam Kitab al-Kulliyyat fi al-Tibb (Colliget), ia menyintesiskan prinsip-prinsip umum kedokteran berdampingan dengan karya klinis Ibn Zuhr, membahas kepekaan retina terhadap cahaya serta pola kekebalan setelah infeksi cacar."
+  },
+  "nur-al-din-zangi": {
+    "name": "Nur al-Din Zangi (Bimaristan al-Nuri)",
+    "fields": [
+      "Rumah Sakit & Kesehatan Masyarakat",
+      "Pendidikan Kedokteran"
+    ],
+    "summary": "Pada tahun 1154 M di Damaskus, Nur al-Din mewakafkan Bimaristan al-Nuri yang selama berabad-abad berfungsi sebagai rumah sakit pendidikan utama dan perpustakaan kedokteran. Dokter-dokter terkemuka termasuk Ibn al-Nafis dan Ibn Abi Usaybi'a menempuh pendidikan atau berpraktik di sana."
+  },
+  "ibn-al-awwam": {
+    "name": "Abu Zakariyya Yahya ibn al-Awwam",
+    "fields": [
+      "Pertanian",
+      "Botani",
+      "Peternakan"
+    ],
+    "summary": "Dalam Kitab al-Filaha yang ditulis di Sevilla, ia menyintesiskan manual pertanian Andalusia dan Irak yang lebih awal ke dalam tiga puluh empat bab yang mencakup ratusan spesies tanaman, pembenahan tanah, irigasi tetes menggunakan wadah tanah liat, dan okulasi."
+  },
+  "al-jazari": {
+    "name": "Badi' al-Zaman Abu al-'Izz ibn Isma'il al-Jazari",
+    "fields": [
+      "Teknik Mesin",
+      "Instrumen & Jam",
+      "Otomasi"
+    ],
+    "summary": "Dalam al-Jami' bayn al-'Ilm wal-'Amal al-Nafi' fi Sina'at al-Hiyal (rampung 1206 M), ia mendokumentasikan lima puluh perangkat mekanis lengkap dengan gambar bengkel berskala, termasuk poros nok, pompa air engkol-batang penghubung, dan jam air yang dapat diprogram."
+  },
+  "ibn-al-baytar": {
+    "name": "Diya' al-Din Abu Muhammad Abdallah ibn al-Baytar",
+    "fields": [
+      "Farmakologi",
+      "Botani"
+    ],
+    "summary": "Dididik di Sevilla dan kemudian menjabat kepala ahli herbal di Kairo, ia menghimpun al-Jami' li-Mufradat al-Adwiya wal-Aghdhiya yang mengatalogkan sekitar 1.400 tanaman obat, mineral, dan zat hewani lengkap dengan daftar sinonim multibahasa serta catatan dosis."
+  },
+  "al-tusi": {
+    "name": "Nasir al-Din Muhammad ibn Muhammad al-Tusi",
+    "fields": [
+      "Astronomi",
+      "Trigonometri",
+      "Geometri"
+    ],
+    "summary": "Sebagai direktur Observatorium Maragheh, ia merumuskan pasangan Tusi geometris dalam al-Tadhkira fi 'Ilm al-Hay'a untuk memodelkan gerak planet dengan komponen melingkar beraturan, serta mengawasi penyusunan Zij-i Ilkhani. Karyanya Kitab Shakl al-Qatta' membahas trigonometri bidang dan bola secara terpisah dari astronomi."
+  },
+  "ibn-al-nafis": {
+    "name": "Ala' al-Din Ali ibn Abi al-Hazm al-Nafis",
+    "fields": [
+      "Anatomi",
+      "Kedokteran",
+      "Fisiologi"
+    ],
+    "summary": "Dididik di Damaskus dan menjadi dokter kepala di Kairo, dalam Sharh Tashrih al-Qanun ia menolak anggapan adanya pori-pori Galenus pada sekat antarventrikel dan menguraikan peredaran darah paru dari ventrikel kanan melalui paru-paru menuju ventrikel kiri."
+  },
+  "kamal-al-din-al-farisi": {
+    "name": "Kamal al-Din al-Hasan ibn Ali al-Farisi",
+    "fields": [
+      "Optika",
+      "Teori Bilangan"
+    ],
+    "summary": "Dalam Tanqih al-Manazir (Revisi Optika), ia mengomentari Ibn al-Haytham dan memakai bola kaca berisi air untuk memodelkan lengkung pelangi primer dan sekunder melalui pemantulan serta pembiasan internal. Ia juga meneliti bilangan bersahabat dan pemfaktoran."
+  },
+  "ibn-al-shatir": {
+    "name": "Ala' al-Din Ali ibn Ibrahim ibn al-Syatir",
+    "fields": [
+      "Astronomi",
+      "Penentuan Waktu & Jam Matahari"
+    ],
+    "summary": "Menjabat sebagai penentu waktu utama (muwaqqit) di Masjid Umayyah Damaskus, ia membangun jam matahari sumbu kutub monumental dan menulis Nihayat al-Sul fi Tashih al-Usul. Model planetnya meniadakan ekuan Ptolemaik dengan menggunakan gabungan episiklus dan pasangan Tusi."
+  },
+  "al-jildaki": {
+    "name": "Izz al-Din Aydamir al-Jildaki",
+    "fields": [
+      "Kimia",
+      "Metalurgi"
+    ],
+    "summary": "Berkarya di Kairo dan Damaskus, ia menghimpun komentar kimia ensiklopedis seperti Nihayat al-Talab yang melestarikan risalah kimia Arab terdahulu serta menguraikan proporsi kuantitatif dalam reaksi mineral dan pemurnian logam."
+  },
+  "ibn-khaldun": {
+    "name": "Wali al-Din Abd al-Rahman ibn Khaldun",
+    "fields": [
+      "Sejarah Sosial",
+      "Ekologi Manusia"
+    ],
+    "summary": "Dalam Muqaddima (1377 M), ia menganalisis bagaimana iklim, geografi, spesialisasi kerajinan, dan siklus perkotaan membentuk masyarakat manusia, perekonomian, dan lembaga keilmuan. Ia merumuskan kausalitas sejarah secara empiris, bukan semata sebagai catatan kronik."
+  },
+  "al-damiri": {
+    "name": "Kamal al-Din Muhammad ibn Musa al-Damiri",
+    "fields": [
+      "Zoologi",
+      "Sejarah Alam"
+    ],
+    "summary": "Mengajar di Kairo, ia menghimpun Hayat al-Hayawan al-Kubra (1372 M), sebuah kompendium alfabetis berisi lebih dari sembilan ratus entri hewan yang memadukan leksikografi, pengamatan habitat, pengobatan veteriner, dan tradisi kesusastraan."
+  },
+  "al-kashi": {
+    "name": "Ghiyath al-Din Jamshid ibn Mas'ud al-Kashi",
+    "fields": [
+      "Matematika",
+      "Pecahan Desimal",
+      "Astronomi"
+    ],
+    "summary": "Di Samarkand, ia menulis Miftah al-Hisab yang menyistematisasi pecahan desimal untuk aritmetika dan pengukuran arsitektural, serta al-Risala al-Muhitiyya yang menghitung 2π hingga sembilan tempat seksagesimal (enam belas tempat desimal). Ia juga menghitung sin(1°) melalui metode kubik iteratif."
+  },
+  "ulugh-beg": {
+    "name": "Mirza Muhammad Taraghay (Ulugh Beg)",
+    "fields": [
+      "Astronomi",
+      "Observatorium"
+    ],
+    "summary": "Ia membangun dan memimpin Observatorium Samarkand (1420-an M) beserta busur sekstan marmer bawah tanah sepanjang 40 meter, bekerja sama dengan al-Kashi dan Qadi Zada al-Rumi. Zij-i Sultani yang dihasilkan mengukur ulang hampir seribu posisi bintang dan menyempurnakan nilai tahun sideris."
+  },
+  "al-qalasadi": {
+    "name": "Abu al-Hasan Ali ibn Muhammad al-Qalasadi",
+    "fields": [
+      "Matematika",
+      "Notasi Aljabar"
+    ],
+    "summary": "Lahir di Baza serta mengajar di Granada dan Tunis, ia menulis Kashf al-Asrar 'an 'Ilm Huruf al-Ghubar dengan menggunakan simbol dan singkatan aljabar Maghrib untuk besaran tak diketahui, pangkat, akar kuadrat, dan kesamaan dalam buku ajar."
+  },
+  "ahmad-ibn-majid": {
+    "name": "Syihab al-Din Ahmad ibn Majid",
+    "fields": [
+      "Navigasi",
+      "Astronomi Kelautan"
+    ],
+    "summary": "Seorang navigator Samudra Hindia asal Julfar, ia menulis Kitab al-Fawa'id fi Usul 'Ilm al-Bahr wal-Qawa'id yang merinci kalender pelayaran muson, pengukuran ketinggian bintang (qiyas) dengan kamal, serta pemanduan pelayaran pesisir di Laut Merah dan Samudra Hindia."
+  },
+  "piri-reis": {
+    "name": "Muhyiddin Piri (Piri Reis)",
+    "fields": [
+      "Kartografi",
+      "Navigasi"
+    ],
+    "summary": "Seorang navigator dan kartografer Utsmaniyah, ia menggambar fragmen peta dunia tahun 1513 M yang memuat garis pantai Atlantik dan Amerika dari gabungan peta Portugis, Arab, dan Mediterania. Karyanya Kitab-i Bahriye (Buku Pelayaran, 1521/1526 M) memuat lebih dari dua ratus peta pelabuhan Mediterania secara terperinci."
+  },
+  "taqi-al-din": {
+    "name": "Taqi al-Din Muhammad ibn Ma'ruf",
+    "fields": [
+      "Astronomi",
+      "Jam Mekanik",
+      "Optika"
+    ],
+    "summary": "Dididik di Kairo dan Damaskus sebelum memimpin Observatorium Istanbul (1577–1580 M), ia membangun instrumen pengamatan, menulis al-Turuq al-Saniyya fi al-Alat al-Ruhaniyya yang menguraikan pompa air enam silinder dan jam mekanik bertenaga pegas, serta menulis risalah optika."
+  },
+  "baha-al-din-al-amili": {
+    "name": "Baha' al-Din al-'Amili (Syaikh Baha'i)",
+    "fields": [
+      "Matematika",
+      "Teknik Hidraulik",
+      "Astronomi"
+    ],
+    "summary": "Aktif di Isfahan pada masa Safawiyah, ia menulis Khulasat al-Hisab, sebuah manual aritmetika dan pengukuran yang diajarkan selama berabad-abad di Persia dan Asia Selatan, di samping risalah tentang astrolab dan penentuan kiblat. Tradisi sejarah setempat juga mengaitkannya dengan rencana pembagian air di Isfahan."
+  },
+  "fathullah-shirazi": {
+    "name": "Mir Fathullah Syirazi",
+    "fields": [
+      "Reformasi Kalender",
+      "Teknik Mesin",
+      "Pendidikan"
+    ],
+    "summary": "Berhijrah dari Shiraz ke istana Mughal di bawah Akbar, ia berkontribusi pada pembaruan kalender surya Tarikh-i Ilahi, memperbarui kurikulum madrasah dalam ilmu-ilmu rasional, serta merancang meriam laras ganda dan perangkat penggilingan beroda gigi yang diuraikan dalam A'in-i Akbari."
+  },
+  "sadiq-isfahani": {
+    "name": "Sadiq Isfahani",
+    "fields": [
+      "Kartografi",
+      "Geografi"
+    ],
+    "summary": "Berkarya di India Mughal, ia menghimpun Shahid-i Sadiq (1647 M), sebuah karya ensiklopedis yang memuat atlas dunia tiga puluh tiga lembar yang disusun menurut koordinat dan iklim, memadukan tabel geografis Islam dengan data regional Asia Selatan dan Eurasia."
+  }
+}

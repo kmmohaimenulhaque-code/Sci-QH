@@ -8,6 +8,7 @@ import { UiIcon } from "./icons";
 import { entryTitle, topicName, useLocaleContent } from "../lib/locale-content";
 import { entryTier } from "../lib/engage";
 import { isWave1Gem } from "../lib/gems";
+import { pioneerFields, pioneerName, searchPioneers, usePioneerLocale } from "../lib/pioneers";
 
 interface Props {
   entries: Entry[];
@@ -20,6 +21,7 @@ interface Props {
 /** Search bar + All/Ayahs/Hadith filter pills over entry rows. */
 export function SearchView({ entries, lang, initialQuery, initialType, showExtendedTiers = false }: Props) {
   const locale = useLocaleContent(lang);
+  const pioneerLoc = usePioneerLocale(lang);
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState<"all" | "ayah" | "hadith">(initialType);
   const [includeExtended, setIncludeExtended] = useState(showExtendedTiers);
@@ -38,6 +40,10 @@ export function SearchView({ entries, lang, initialQuery, initialType, showExten
     return type === "all" ? byGem : byGem.filter((e) => e.type === type);
   }, [entries, query, type, includeExtended, onlyGems, locale]);
 
+  const pioneerMatches = useMemo(
+    () => (query.trim() ? searchPioneers(query, pioneerLoc).slice(0, 6) : []),
+    [query, pioneerLoc],
+  );
   const sep = " › "; // bidi mirroring flips it visually in RTL
 
   return (
@@ -74,6 +80,22 @@ export function SearchView({ entries, lang, initialQuery, initialType, showExten
           {t(lang, "showExtendedTiers")}
         </button>
       </div>
+
+      {pioneerMatches.length > 0 && (
+        <div className="panel search-pioneers">
+          <div className="tonight-deck__head">
+            <span className="science-box__label">{t(lang, "pioneersTitle")}</span>
+            <a className="link-gold" href={href.pioneers()}>{t(lang, "pioneersViewAll", { n: 50 })}</a>
+          </div>
+          <div className="related-chips">
+            {pioneerMatches.map((p) => (
+              <a key={p.id} className="related-chip" href={href.pioneers(p.id)}>
+                {pioneerName(p, pioneerLoc)} · {pioneerFields(p, pioneerLoc)[0] ?? p.era}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       <p className="muted result-count">
         {tCount(lang, "resultsCount", results.length)}

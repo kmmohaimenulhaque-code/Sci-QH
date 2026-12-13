@@ -26,13 +26,17 @@ function canShareFiles(): boolean {
 }
 
 function fileNameFor(title: string, reference: string): string {
-  const slug = `${title} ${reference}`
+  const asciiRef = reference
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u09E6-\u09EF]/g, (d) => String(d.charCodeAt(0) - 0x09e6));
+  const slug = `${title} ${asciiRef}`
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 60)
+    .slice(0, 56)
     .replace(/-+$/g, "");
-  return `${slug || "ayat-and-science"}-share-card.png`;
+  return `ayat-science-${slug || "card"}.png`;
 }
 
 function downloadBlob(blob: Blob, fileName: string) {

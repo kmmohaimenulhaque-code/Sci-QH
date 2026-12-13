@@ -6,11 +6,14 @@ import { LANGUAGES, fmtDateTime, fmtDecimal, t, type LangCode } from "../lib/i18
 import { UiIcon } from "./icons";
 import { PrayerNotifySettings } from "./PrayerNotifySettings";
 import type { PrayerNotifyState } from "../lib/usePrayerNotify";
+import { THEMES, type ThemeId } from "../lib/theme";
 
 interface Props {
   settings: Settings;
   onSettingsChange: (s: Settings) => void;
   pn: PrayerNotifyState;
+  theme?: ThemeId;
+  onThemeChange?: (t: ThemeId) => void;
 }
 
 /**
@@ -19,7 +22,7 @@ interface Props {
  * size), sync-status shortcut to the Vault, and a disabled Notifications
  * row (coming soon — not built).
  */
-export function SettingsView({ settings, onSettingsChange, pn }: Props) {
+export function SettingsView({ settings, onSettingsChange, pn, theme = "obsidian", onThemeChange }: Props) {
   const lang = settings.lang;
   const [meta, setMeta] = useState<SyncMeta | null>(null);
 
@@ -83,6 +86,27 @@ export function SettingsView({ settings, onSettingsChange, pn }: Props) {
           </a>
         </p>
       </div>
+
+      {onThemeChange && (
+        <div className="panel vault-card">
+          <h2>{t(lang, "themeHeading")}</h2>
+          <div className="filter-row">
+            {THEMES.map(({ id }) => (
+              <button
+                key={id}
+                type="button"
+                className={`filter-pill${theme === id ? " is-active" : ""}`}
+                onClick={() => onThemeChange(id)}
+              >
+                {t(lang, id === "obsidian" ? "themeObsidian" : id === "calm" ? "themeCalm" : "themeIvory")}
+              </button>
+            ))}
+          </div>
+          <a className="btn-outline-gold btn-block" href={href.keepsake}>
+            {t(lang, "keepsakeTitle")}
+          </a>
+        </div>
+      )}
 
       <div className="panel vault-card">
         <h2>{t(lang, "display")}</h2>

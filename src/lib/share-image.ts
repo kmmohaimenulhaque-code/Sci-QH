@@ -38,7 +38,10 @@ export const SHARE_CARD_COLORS = {
 } as const;
 
 const SERIF = `"Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif`;
-const SANS = `"Inter", "Noto Sans", "Noto Sans Arabic", -apple-system, "Segoe UI", sans-serif`;
+const SANS = `"Inter", "Vazirmatn", "Noto Sans", "Noto Sans Arabic", -apple-system, "Segoe UI", sans-serif`;
+export function isRtlText(text: string): boolean {
+  return /[\u0600-\u06FF]/.test(text);
+}
 const ARABIC = `"Amiri Quran", "Scheherazade New", "Amiri", "Noto Naskh Arabic", serif`;
 
 /** Minimal structural type so tests can pass a mock measuring context. */
@@ -438,16 +441,20 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
   ctx.fillStyle = c.ivoryPrimary;
   const titleLineHeight = plan.titleSize * 1.14;
   plan.titleLines.forEach((line, i) => {
+    ctx.direction = isRtlText(line) ? "rtl" : "ltr";
     ctx.fillText(line, CENTER_X, cursor + plan.titleSize * 0.92 + i * titleLineHeight);
   });
+  ctx.direction = "ltr";
   cursor += plan.titleLines.length * titleLineHeight + 22;
 
   ctx.font = `italic 500 ${plan.referenceSize}px ${SERIF}`;
   ctx.fillStyle = c.goldChampagne;
   const referenceLineHeight = plan.referenceSize * 1.25;
   plan.referenceLines.forEach((line, i) => {
+    ctx.direction = isRtlText(line) ? "rtl" : "ltr";
     ctx.fillText(line, CENTER_X, cursor + plan.referenceSize * 0.92 + i * referenceLineHeight);
   });
+  ctx.direction = "ltr";
   cursor += plan.referenceLines.length * referenceLineHeight + 30;
   drawDivider(ctx, cursor);
   cursor += 34;
@@ -472,8 +479,10 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
   const bodyHeight = plan.bodyLines.length * plan.bodyLineHeight;
   const bodyStart = bodyTop + Math.max(0, (bodyBottom - bodyTop - bodyHeight) * 0.38);
   plan.bodyLines.forEach((line, i) => {
+    ctx.direction = isRtlText(line) ? "rtl" : "ltr";
     ctx.fillText(line, CENTER_X, bodyStart + plan.bodySize + i * plan.bodyLineHeight);
   });
+  ctx.direction = "ltr";
 
   /* Strength / tier badges. */
   ctx.font = `600 26px ${SANS}`;
@@ -495,18 +504,26 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
     }
   });
 
-  /* Scope line + Footer. */
+  /* Scope line + Footer (safe-margin wrapped for WhatsApp 4:5 preview). */
   const scope = (entry.scopeLine ?? "Parallel for reflection — not scientific proof.").trim();
   if (scope) {
     ctx.font = `500 22px ${SANS}`;
     ctx.fillStyle = c.goldChampagne;
-    ctx.fillText(scope, CENTER_X, 1188);
+    const scopeLines = wrapText(ctx, scope, 860).slice(0, 2);
+    const scopeY = scopeLines.length > 1 ? 1168 : 1184;
+    scopeLines.forEach((line, i) => {
+      ctx.direction = isRtlText(line) ? "rtl" : "ltr";
+      ctx.fillText(line, CENTER_X, scopeY + i * 26);
+    });
+    ctx.direction = "ltr";
   }
   // Correction contact resolved by user: GitHub Issues.
-  drawDivider(ctx, FOOTER_BASELINE - 42, 150);
-  ctx.font = `500 30px ${SERIF}`;
+  drawDivider(ctx, FOOTER_BASELINE - 48, 150);
+  ctx.font = `500 26px ${SERIF}`;
   ctx.fillStyle = c.ivoryMuted;
-  ctx.fillText("Ayat & Science — sciqh.vercel.app · Corrections: github.com/kmmohaimenulhaque-code/sci-qh/issues", CENTER_X, FOOTER_BASELINE);
+  ctx.fillText("Ayat & Science — sciqh.vercel.app", CENTER_X, FOOTER_BASELINE - 14);
+  ctx.font = `500 20px ${SANS}`;
+  ctx.fillText("github.com/kmmohaimenulhaque-code/sci-qh/issues", CENTER_X, FOOTER_BASELINE + 14);
 
   return canvasToPngBlob(canvas);
 }

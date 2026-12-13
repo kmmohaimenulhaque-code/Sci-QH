@@ -115,6 +115,9 @@ export function VaultSettings({ entries, settings, onSettingsChange }: Props) {
       <div className="panel vault-card">
         <h2>{t(lang, "languageTypography")}</h2>
         <p className="muted">{t(lang, "languageInSettings")}</p>
+        <a className="btn-outline-gold btn-block" href={href.keepsake}>
+          {t(lang, "keepsakeTitle")}
+        </a>
         <a className="btn-outline-gold btn-block" href={href.settings}>
           <UiIcon name="gear" size={16} /> {t(lang, "openSettings")}
         </a>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import type { Entry } from "./lib/types";
 import { href, navigate, useHashRoute, type Route } from "./lib/router";
 import {
@@ -25,6 +25,10 @@ import { VaultSettings } from "./components/VaultSettings";
 import { SettingsView } from "./components/SettingsView";
 import { usePrayerNotify, type PrayerNotifyState } from "./lib/usePrayerNotify";
 import { SearchView } from "./components/SearchView";
+import { HalaqahView } from "./components/HalaqahView";
+import { KeepsakeView } from "./components/KeepsakeView";
+const PioneersView = lazy(() => import("./components/PioneersView").then((m) => ({ default: m.PioneersView })));
+import { applyDocumentTheme, persistTheme, storedTheme, type ThemeId } from "./lib/theme";
 import { LibraryView } from "./components/LibraryView";
 import { BrandMark, ScienceIcon, UiIcon } from "./components/icons";
 import {
@@ -56,6 +60,7 @@ export default function App() {
     lang: initialLang(),
   }));
   const [online, setOnline] = useState(navigator.onLine);
+  const [theme, setTheme] = useState<ThemeId>(() => storedTheme());
   const lang = settings.lang;
   const locale = useLocaleContent(lang);
 
@@ -97,6 +102,15 @@ export default function App() {
   }, [settings.arabicSizeRem]);
 
   // Full RTL for العربية/اردو, LTR otherwise — applied app-wide, no reload.
+  useEffect(() => {
+    applyDocumentTheme(theme);
+  }, [theme]);
+
+  const handleThemeChange = useCallback((next: ThemeId) => {
+    persistTheme(next);
+    setTheme(next);
+  }, []);
+
   useEffect(() => {
     applyDocumentLang(lang);
     document.title = `${t(lang, "appTitle")} — Sci-QH`;
@@ -247,6 +261,8 @@ export default function App() {
                 onInstallPack={installPack}
                 onToggleBookmark={toggleBookmark} onImported={onImported}
                 onSettingsChange={updateSettings}
+                theme={theme}
+                onThemeChange={handleThemeChange}
               />
             </ErrorBoundary>
           )}
@@ -323,9 +339,11 @@ interface ViewProps {
   onToggleBookmark: (id: string) => void;
   onImported: (merged: Entry[], summary: string) => Promise<void>;
   onSettingsChange: (s: Settings) => void;
+  theme: ThemeId;
+  onThemeChange: (t: ThemeId) => void;
 }
 
-function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange }: ViewProps) {
+function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange, theme, onThemeChange }: ViewProps) {
   const lang = settings.lang;
   const locale = useLocaleContent(lang);
   const relatedFor = (entry: Entry) => relatedChain(entry, entries, readIds, 3);
@@ -543,7 +561,16 @@ function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installe
       return <LibraryView lang={lang} />;
 
     case "settings":
-      return <SettingsView settings={settings} onSettingsChange={onSettingsChange} pn={pn} />;
+      return <SettingsView settings={settings} onSettingsChange={onSettingsChange} pn={pn} theme={theme} onThemeChange={onThemeChange} />;
+
+    case "pioneers":
+      return <PioneersView entries={entries} lang={lang} selectedId={route.id} />;
+
+    case "halaqah":
+      return <HalaqahView entries={entries} lang={lang} token={route.token} />;
+
+    case "keepsake":
+      return <KeepsakeView entries={entries} readIds={readIds} lang={lang} theme={theme} onThemeChange={onThemeChange} />;
 
     case "share": {
       const selection = selectShare(locale, entries, route, lang);
