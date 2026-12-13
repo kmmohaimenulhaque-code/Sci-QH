@@ -301,6 +301,11 @@ export function PrayerNotifySettings({ settings, onSettingsChange, pn }: Props) 
         <p className="muted">
           {t(lang, "streakLine", { n: pn.streak })} · {t(lang, "mercyNote")}
         </p>
+        <p className="muted">
+          {today?.hijriMonth === 9
+            ? t(lang, "ramadanDayLine", { n: today.hijriDay })
+            : t(lang, "mapHint")}
+        </p>
       </div>
     </>
   );
