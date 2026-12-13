@@ -143,13 +143,19 @@ export async function loadProgress(): Promise<ProgressState> {
   return (await kvGet<ProgressState>(PROGRESS_KEY)) ?? { ...DEFAULT_PROGRESS };
 }
 
+/** Nightly 04:00 local-time rollover: 00:00–03:59 counts toward the previous night. */
+export function rolloverDateInTz(now: Date, tz: string, rolloverHour = 4): string {
+  const shifted = new Date(now.getTime() - rolloverHour * 3_600_000);
+  return dateInTz(shifted, tz);
+}
+
 export async function recordCardCompletion(
   tz: string,
   today?: DayTimes | null,
   now = new Date(),
 ): Promise<ProgressState> {
   const state = await loadProgress();
-  const date = dateInTz(now, tz);
+  const date = rolloverDateInTz(now, tz);
   if (!state.completedDates.includes(date)) state.completedDates.push(date);
   if (today && isRamadan(today)) {
     if (state.mapHijriYear !== today.hijriYear) {

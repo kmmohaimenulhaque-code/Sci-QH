@@ -59,6 +59,7 @@ export function ShareImageButton({
   arabic,
   body,
   badges,
+  scopeLine,
   label,
   downloadLabel,
   className = "btn-outline-gold",
@@ -78,6 +79,7 @@ export function ShareImageButton({
         arabic,
         body,
         badges,
+        scopeLine,
       });
       const fileName = fileNameFor(title, reference);
 

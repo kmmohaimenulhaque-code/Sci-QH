@@ -43,30 +43,38 @@ export function SettingsView({ settings, onSettingsChange, pn }: Props) {
       <div className="panel vault-card">
         <h2>{t(lang, "language")}</h2>
         <p className="muted">{t(lang, "languageSub")}</p>
-        <div className="language-list" role="radiogroup" aria-label={t(lang, "language")}>
-          {LANGUAGES.map((metaLang) => {
-            const active = metaLang.code === lang;
-            return (
-              <button
-                key={metaLang.code}
-                role="radio"
-                aria-checked={active}
-                className={`language-row${active ? " is-active" : ""}`}
-                onClick={() => onSettingsChange({ ...settings, lang: metaLang.code as LangCode })}
-              >
-                <span className="language-row__names">
-                  <span className="language-row__native" lang={metaLang.code} dir={metaLang.dir}>
-                    {metaLang.nativeName}
-                  </span>
-                  <span className="language-row__english">{metaLang.englishName}</span>
-                </span>
-                {active && (
-                  <span className="gold-check"><UiIcon name="check" size={18} /></span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        {([
+          { tierKey: "langTierReviewed" as const, items: LANGUAGES.filter((l) => l.code === "en" || l.code === "bn") },
+          { tierKey: "langTierCommunity" as const, items: LANGUAGES.filter((l) => l.code !== "en" && l.code !== "bn") },
+        ]).map(({ tierKey, items }) => (
+          <div key={tierKey} className="language-tier-group">
+            <div className="science-box__label">{t(lang, tierKey)}</div>
+            <div className="language-list" role="radiogroup" aria-label={`${t(lang, "language")} — ${t(lang, tierKey)}`}>
+              {items.map((metaLang) => {
+                const active = metaLang.code === lang;
+                return (
+                  <button
+                    key={metaLang.code}
+                    role="radio"
+                    aria-checked={active}
+                    className={`language-row${active ? " is-active" : ""}`}
+                    onClick={() => onSettingsChange({ ...settings, lang: metaLang.code as LangCode })}
+                  >
+                    <span className="language-row__names">
+                      <span className="language-row__native" lang={metaLang.code} dir={metaLang.dir}>
+                        {metaLang.nativeName}
+                      </span>
+                      <span className="language-row__english">{metaLang.englishName}</span>
+                    </span>
+                    {active && (
+                      <span className="gold-check"><UiIcon name="check" size={18} /></span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
         <p className="muted">{t(lang, "ayahTranslationNote")}</p>
       </div>
 
@@ -86,6 +94,19 @@ export function SettingsView({ settings, onSettingsChange, pn }: Props) {
           />
         </div>
         <p className="arabic-preview" dir="rtl" lang="ar" aria-hidden="true">ع</p>
+        <hr className="hairline" />
+        <label className="vault-row">
+          <span>
+            {t(lang, "showExtendedTiers")}
+            <span className="muted block">{t(lang, "showExtendedTiersSub")}</span>
+          </span>
+          <input
+            type="checkbox"
+            className="gold-toggle"
+            checked={Boolean(settings.showExtendedTiers)}
+            onChange={(e) => onSettingsChange({ ...settings, showExtendedTiers: e.target.checked })}
+          />
+        </label>
       </div>
 
       <div className="panel vault-card">

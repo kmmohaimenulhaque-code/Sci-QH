@@ -77,12 +77,14 @@ export function Shelves({ entries, readIds, lang, onInstallPack, installedPacks 
   const shelves = shelfProgress(entries, readIds);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const visibleSciences = showAll ? taxonomy.sciences : taxonomy.sciences.slice(0, 6);
   return (
     <section className="panel shelves" aria-label={t(lang, "shelves")}>
       <div className="science-box__label">{t(lang, "shelves")}</div>
       {error && <p className="pending-note" role="alert">{error}</p>}
       <div className="shelf-grid">
-        {taxonomy.sciences.map((science) => {
+        {visibleSciences.map((science) => {
           const shelf = shelves.find((s) => s.scienceId === science.id);
           const installed = installedPacks?.includes(science.id);
           return (
@@ -97,7 +99,7 @@ export function Shelves({ entries, readIds, lang, onInstallPack, installedPacks 
               </div>
               <span className="muted shelf__meta">
                 {t(lang, "shelfProgress", { done: shelf?.read ?? 0, total: shelf?.total ?? 0 })}
-                {" · "}{fmtNum(lang, shelf?.pct ?? 0)}%
+                {" · "}<bdi dir="ltr" className="bidi-num">{fmtNum(lang, shelf?.pct ?? 0)}%</bdi>
               </span>
               {onInstallPack && !installed && (
                 <button
@@ -117,6 +119,11 @@ export function Shelves({ entries, readIds, lang, onInstallPack, installedPacks 
           );
         })}
       </div>
+      {taxonomy.sciences.length > 6 && (
+        <button type="button" className="btn-outline-gold btn-block" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? t(lang, "showFewerShelves") : t(lang, "showAllShelves", { n: taxonomy.sciences.length })}
+        </button>
+      )}
       <p className="muted">{t(lang, "offlinePackNote")}</p>
     </section>
   );

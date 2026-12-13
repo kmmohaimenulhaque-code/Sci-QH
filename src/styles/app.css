@@ -322,3 +322,24 @@ html[lang="ar"] body { line-height: 1.75; }
   border-color: var(--gold-brushed);
 }
 .ramadan-cell.is-today { outline: 2px solid var(--gold-champagne); outline-offset: 2px; }
+
+/* Scope line, RTL bidi isolation, language tiering */
+.scope-line {
+  font-size: 0.8rem;
+  color: var(--gold-champagne);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 0.65rem;
+  margin-top: 0.15rem;
+  letter-spacing: 0.01em;
+}
+.bidi-num {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+.language-tier-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}

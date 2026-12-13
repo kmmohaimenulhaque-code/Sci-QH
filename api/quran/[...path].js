@@ -325,6 +325,10 @@ export default async function handler(req, res) {
     return sendJson(res, 200, {
       configured: cfg.configured,
       environment: cfg.configured ? cfg.environment : "unconfigured",
+      surahScope: cfg.configured
+        ? (cfg.environment === "production" ? "114 surahs" : "2 surahs (prelive)")
+        : "unconfigured",
+      cachePolicy: CACHE_CONTROL,
       supportedLanguages: SUPPORTED_LANGS,
     }, { "Cache-Control": "no-store" });
   }

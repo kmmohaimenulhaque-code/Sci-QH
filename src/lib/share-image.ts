@@ -15,6 +15,8 @@ export interface ShareCardEntry {
   body: string;
   /** Strength + tier badges, e.g. ["Direct mention", "Tier 1"]. */
   badges: string[];
+  /** Visible scope/epistemic disclaimer line on the PNG. */
+  scopeLine?: string;
 }
 
 export const SHARE_CARD_WIDTH = 1080;
@@ -135,7 +137,7 @@ export function wrapText(
 const CONTENT_X = 110;
 const CONTENT_WIDTH = SHARE_CARD_WIDTH - CONTENT_X * 2; // 860
 const CENTER_X = SHARE_CARD_WIDTH / 2;
-const BADGES_BOTTOM = 1168;
+const BADGES_BOTTOM = 1132;
 const FOOTER_BASELINE = 1264;
 
 export interface ShareCardLayout {
@@ -493,8 +495,15 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
     }
   });
 
-  /* Footer. */
-  drawDivider(ctx, FOOTER_BASELINE - 52, 150);
+  /* Scope line + Footer. */
+  const scope = (entry.scopeLine ?? "Parallel for reflection — not scientific proof.").trim();
+  if (scope) {
+    ctx.font = `500 22px ${SANS}`;
+    ctx.fillStyle = c.goldChampagne;
+    ctx.fillText(scope, CENTER_X, 1188);
+  }
+  // TODO(correction-contact): render user-chosen correction contact once resolved (no email/GitHub chosen yet).
+  drawDivider(ctx, FOOTER_BASELINE - 42, 150);
   ctx.font = `500 30px ${SERIF}`;
   ctx.fillStyle = c.ivoryMuted;
   ctx.fillText("Ayat & Science — sciqh.vercel.app", CENTER_X, FOOTER_BASELINE);

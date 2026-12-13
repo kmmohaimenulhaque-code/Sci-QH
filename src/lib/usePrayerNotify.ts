@@ -10,7 +10,7 @@ import {
 import {
   armScheduler, buildAnchorSchedule, clearScheduler, isDeepCutDay,
   loadProgress, notificationPermission, pickCardOfDay, recordCardCompletion,
-  requestNotificationPermission, showAnchorNotification, streakWithMercy,
+  requestNotificationPermission, rolloverDateInTz, showAnchorNotification, streakWithMercy,
   type AnchorEvent, type PermissionState, type ProgressState,
 } from "./notify";
 
@@ -206,7 +206,7 @@ export function usePrayerNotify(
   }, [timezone, today]);
 
   const streak = useMemo(
-    () => streakWithMercy(progress.completedDates, dateInTz(new Date(), timezone)),
+    () => streakWithMercy(progress.completedDates, rolloverDateInTz(new Date(), timezone)),
     [progress, timezone],
   );
 

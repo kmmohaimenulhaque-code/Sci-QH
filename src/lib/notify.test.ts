@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  buildAnchorSchedule, lastThirdStart, pickCardOfDay, streakWithMercy,
+  buildAnchorSchedule, lastThirdStart, pickCardOfDay, rolloverDateInTz, streakWithMercy,
   type NotifyPrefs,
 } from "./notify";
 import {
@@ -184,5 +184,14 @@ describe("prayer times", () => {
       { force: true, now, fetchFn: failFetch });
     expect(result.status).toBe("error");
     if (result.status === "error") expect(result.error).toContain("offline");
+  });
+});
+
+describe("04:00 local rollover", () => {
+  it("treats 00:00-03:59 as previous night and 04:00+ as new day", () => {
+    const before4am = new Date(wallTimeToEpoch("2026-12-14", "02:30", "Asia/Dhaka"));
+    const after4am = new Date(wallTimeToEpoch("2026-12-14", "04:05", "Asia/Dhaka"));
+    expect(rolloverDateInTz(before4am, "Asia/Dhaka")).toBe("2026-12-13");
+    expect(rolloverDateInTz(after4am, "Asia/Dhaka")).toBe("2026-12-14");
   });
 });

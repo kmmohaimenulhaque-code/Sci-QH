@@ -16,6 +16,8 @@ interface Props {
   related: Entry[];
   bookmarked: boolean;
   onToggleBookmark: (id: string) => void;
+  isRead?: boolean;
+  onMarkRead?: (id: string) => void;
 }
 
 /**
@@ -27,7 +29,7 @@ interface Props {
  * honest placeholder, never fake text. Curated explanation/hadith text
  * stays English and is labelled as such outside English.
  */
-export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }: Props) {
+export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, isRead, onMarkRead }: Props) {
   const [hydration, setHydration] = useState<HydrationResult | null>(null);
   const [showSources, setShowSources] = useState(false);
 
@@ -45,7 +47,12 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
   const title = entryTitle(locale, entry);
   const explanation = entryExplanation(locale, entry);
   const classicalNote = entryClassicalNote(locale, entry);
-  const grade = entry.hadith?.references[0]?.grade;
+  const firstRef = entry.hadith?.references[0];
+  const grade = firstRef?.grade;
+  const gradedBy = firstRef?.gradedBy;
+  const gradeBadge = grade
+    ? (gradedBy ? `${grade} · ${t(lang, "gradedBy", { scholar: gradedBy })}` : grade)
+    : undefined;
   const translationLang = hydration?.translationLang ?? lang;
 
   return (
@@ -57,10 +64,9 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
             : entryReference(entry, lang)}
         </span>
         <span className="entry-card__badges">
-          {grade && (
+          {gradeBadge && (
             <span className="strength-badge strength-badge--grade">
-              <UiIcon name="star" size={12} /> {grade.toUpperCase()}
-              {entry.reviewerStatus === "verified" ? ` (${t(lang, "verified")})` : ""}
+              <UiIcon name="star" size={12} /> {gradeBadge}
             </span>
           )}
           <span className="strength-badge">{strengthLabel(lang, entry.strength)}</span>
@@ -218,7 +224,19 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
           </a>
         </p>
       )}
+      {/* TODO(correction-contact): wire user-chosen correction contact once resolved (no email/mailto/GitHub chosen yet). */}
+      <p className="scope-line">{t(lang, "scopeLine")}</p>
       <div className="entry-card__actions">
+        {onMarkRead && (
+          <button
+            type="button"
+            className={`btn-outline-gold${isRead ? " is-active" : ""}`}
+            onClick={() => onMarkRead(entry.id)}
+            aria-pressed={Boolean(isRead)}
+          >
+            <UiIcon name="check" size={16} /> {isRead ? t(lang, "markedRead") : t(lang, "markRead")}
+          </button>
+        )}
         <a className="btn-outline-gold" href={href.shareCard(entry.id)}>
           <UiIcon name="share" size={16} /> {t(lang, "share")}
         </a>
@@ -232,8 +250,9 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
           body={entry.type === "hadith"
             ? (entry.hadith?.english ?? explanation)
             : (hydration?.verses.map((v) => v.translation).filter(Boolean).join(" ") || explanation)}
+          scopeLine={t(lang, "scopeLine")}
           badges={[strengthLabel(lang, entry.strength),
-            ...(grade ? [grade] : []),
+            ...(gradeBadge ? [gradeBadge] : []),
             t(lang, entryTier(entry) === "curated" ? "curatedTier"
               : entryTier(entry) === "qaf-verified" ? "qafVerifiedTier"
               : entryTier(entry) === "qaf-sampled" ? "qafSampledTier" : "autoTier")]}

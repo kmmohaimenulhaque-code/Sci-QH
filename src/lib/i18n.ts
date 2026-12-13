@@ -400,9 +400,9 @@ const en = {
   notifUnsupported: "Notifications are not supported in this browser.",
   notifWebNote: "On the web, cards fire while the app or installed PWA is alive; there is no push server. The desktop/mobile app uses system notifications.",
   ramadanMap: "Ramadan Map",
-  streakLine: "{n}-day streak",
+  streakLine: "{n} of 30 nights lit",
   mercyNote: "One missed day each week is forgiven.",
-  mapHint: "Gold starts on Ramadan day 1, streak counts all year.",
+  mapHint: "Gold lights up as you read each night.",
   anchorPickerTitle: "Choose your anchors",
   anchorPickerSub: "When will you open your card? Self-chosen times stick.",
   notifSuhoorTitle: "Suhoor ends soon",
@@ -442,7 +442,7 @@ const en = {
   shareImage: "Share as image",
   downloadImage: "Download image",
   privacy: "Privacy",
-  privacyBody: "Everything stays on this device. No accounts, no tracking, no ads — your reading, bookmarks and streak never leave it.",
+  privacyBody: "Everything stays on this device. No accounts, no tracking, no ads — your reading, bookmarks and progress never leave it.",
   exportAllData: "Export all my data",
   ramadanBeginning: "First ten days · Mercy",
   ramadanMiddle: "Middle ten days · Forgiveness",
@@ -484,6 +484,18 @@ const en = {
   offlinePackNote: "Once installed, this pack works fully offline.",
   entriesTotal: "{n} entries in total",
   searchAllNote: "Search covers every entry on this device, including installed packs.",
+  gradedBy: "Graded by {scholar}",
+  scopeLine: "Parallel for reflection — not scientific proof.",
+  loadMore: "Load more ({n} remaining)",
+  markRead: "Mark Read",
+  markedRead: "Read",
+  nightsLit: "{n} of 30 nights lit",
+  showExtendedTiers: "Include extended corpus",
+  showExtendedTiersSub: "Show Qaf-sampled & auto-classified entries alongside hand-curated & Qaf-verified",
+  langTierReviewed: "Reviewed",
+  langTierCommunity: "Community-assisted",
+  showAllShelves: "Show all {n} sciences",
+  showFewerShelves: "Show fewer",
 };
 
 export type MsgKey = keyof typeof en;
@@ -764,6 +776,18 @@ const fr: Dict = {
   offlinePackNote: "Une fois installé, ce pack fonctionne entièrement hors ligne.",
   entriesTotal: "{n} entrées au total",
   searchAllNote: "La recherche couvre chaque entrée de cet appareil, packs installés compris.",
+  gradedBy: "Évalué par {scholar}",
+  scopeLine: "Parallèle de réflexion — pas une preuve scientifique.",
+  loadMore: "Charger plus ({n} restants)",
+  markRead: "Marquer lu",
+  markedRead: "Lu",
+  nightsLit: "{n} sur 30 nuits éclairées",
+  showExtendedTiers: "Inclure le corpus étendu",
+  showExtendedTiersSub: "Afficher les entrées Qaf-sampled et auto-classées avec les entrées sélectionnées",
+  langTierReviewed: "Relues",
+  langTierCommunity: "Assistées par la communauté",
+  showAllShelves: "Afficher les {n} sciences",
+  showFewerShelves: "Afficher moins",
 };
 
 const es: Dict = {
@@ -1041,6 +1065,18 @@ const es: Dict = {
   offlinePackNote: "Una vez instalado, este paquete funciona totalmente sin conexión.",
   entriesTotal: "{n} entradas en total",
   searchAllNote: "La búsqueda abarca cada entrada de este dispositivo, incluidos los paquetes instalados.",
+  gradedBy: "Clasificado por {scholar}",
+  scopeLine: "Paralelo para la reflexión — no prueba científica.",
+  loadMore: "Cargar más ({n} restantes)",
+  markRead: "Marcar leído",
+  markedRead: "Leído",
+  nightsLit: "{n} de 30 noches iluminadas",
+  showExtendedTiers: "Incluir corpus extendido",
+  showExtendedTiersSub: "Mostrar entradas Qaf-sampled y autoclasificadas junto con las curadas",
+  langTierReviewed: "Revisados",
+  langTierCommunity: "Asistidos por la comunidad",
+  showAllShelves: "Mostrar las {n} ciencias",
+  showFewerShelves: "Mostrar menos",
 };
 
 const pt: Dict = {
@@ -1318,6 +1354,18 @@ const pt: Dict = {
   offlinePackNote: "Depois de instalado, este pacote funciona totalmente offline.",
   entriesTotal: "{n} entradas no total",
   searchAllNote: "A busca abrange cada entrada neste dispositivo, incluindo pacotes instalados.",
+  gradedBy: "Avaliado por {scholar}",
+  scopeLine: "Paralelo para reflexão — não é prova científica.",
+  loadMore: "Carregar mais ({n} restantes)",
+  markRead: "Marcar lido",
+  markedRead: "Lido",
+  nightsLit: "{n} de 30 noites iluminadas",
+  showExtendedTiers: "Incluir acervo estendido",
+  showExtendedTiersSub: "Mostrar entradas Qaf-sampled e autoclassificadas junto com as curadas",
+  langTierReviewed: "Revisados",
+  langTierCommunity: "Assistidos pela comunidade",
+  showAllShelves: "Mostrar todas as {n} ciências",
+  showFewerShelves: "Mostrar menos",
 };
 
 const de: Dict = {
@@ -1595,6 +1643,18 @@ const de: Dict = {
   offlinePackNote: "Einmal installiert, funktioniert dieses Paket vollständig offline.",
   entriesTotal: "{n} Einträge insgesamt",
   searchAllNote: "Die Suche umfasst jeden Eintrag auf diesem Gerät, einschließlich installierter Pakete.",
+  gradedBy: "Bewertet von {scholar}",
+  scopeLine: "Parallele zur Besinnung — kein wissenschaftlicher Beweis.",
+  loadMore: "Mehr laden ({n} verbleibend)",
+  markRead: "Als gelesen markieren",
+  markedRead: "Gelesen",
+  nightsLit: "{n} von 30 Nächten erleuchtet",
+  showExtendedTiers: "Erweiterten Korpus einbeziehen",
+  showExtendedTiersSub: "Qaf-sampled und automatisch klassifizierte Einträge zusätzlich anzeigen",
+  langTierReviewed: "Geprüft",
+  langTierCommunity: "Community-unterstützt",
+  showAllShelves: "Alle {n} Wissenschaften zeigen",
+  showFewerShelves: "Weniger zeigen",
 };
 
 const ru: Dict = {
@@ -1872,6 +1932,18 @@ const ru: Dict = {
   offlinePackNote: "После установки этот пакет работает полностью офлайн.",
   entriesTotal: "Всего записей: {n}",
   searchAllNote: "Поиск охватывает каждую запись на этом устройстве, включая установленные пакеты.",
+  gradedBy: "Оценка: {scholar}",
+  scopeLine: "Параллель для размышления — не научное доказательство.",
+  loadMore: "Загрузить ещё (осталось {n})",
+  markRead: "Отметить прочитанным",
+  markedRead: "Прочитано",
+  nightsLit: "{n} из 30 ночей зажжено",
+  showExtendedTiers: "Включить расширенный корпус",
+  showExtendedTiersSub: "Показывать Qaf-sampled и авто-классифицированные записи",
+  langTierReviewed: "Проверенные",
+  langTierCommunity: "При поддержке сообщества",
+  showAllShelves: "Показать все {n} наук",
+  showFewerShelves: "Свернуть",
 };
 
 const id: Dict = {
@@ -2149,6 +2221,18 @@ const id: Dict = {
   offlinePackNote: "Setelah terpasang, paket ini bekerja sepenuhnya offline.",
   entriesTotal: "Total {n} entri",
   searchAllNote: "Pencarian mencakup setiap entri di perangkat ini, termasuk paket yang terpasang.",
+  gradedBy: "Dinilai oleh {scholar}",
+  scopeLine: "Paralel untuk perenungan — bukan bukti ilmiah.",
+  loadMore: "Muat lagi ({n} tersisa)",
+  markRead: "Tandai dibaca",
+  markedRead: "Dibaca",
+  nightsLit: "{n} dari 30 malam menyala",
+  showExtendedTiers: "Sertakan korpus lanjutan",
+  showExtendedTiersSub: "Tampilkan entri Qaf-sampled & klasifikasi otomatis bersama entri kurasi",
+  langTierReviewed: "Ditinjau",
+  langTierCommunity: "Dibantu komunitas",
+  showAllShelves: "Tampilkan semua {n} ilmu",
+  showFewerShelves: "Tampilkan lebih sedikit",
 };
 
 const zh: Dict = {
@@ -2426,6 +2510,18 @@ const zh: Dict = {
   offlinePackNote: "安装后，此数据包可完全离线使用。",
   entriesTotal: "共 {n} 条内容",
   searchAllNote: "搜索涵盖此设备上的每条内容，包括已安装的数据包。",
+  gradedBy: "判定者：{scholar}",
+  scopeLine: "供沉思参悟之对照 — 非科学证明。",
+  loadMore: "加载更多（剩余 {n} 条）",
+  markRead: "标记已读",
+  markedRead: "已读",
+  nightsLit: "已点亮 {n}/30 夜",
+  showExtendedTiers: "包含扩展语料库",
+  showExtendedTiersSub: "同时显示 Qaf 抽样与自动分类条目",
+  langTierReviewed: "已审校",
+  langTierCommunity: "社区协助",
+  showAllShelves: "显示全部 {n} 门学科",
+  showFewerShelves: "收起",
 };
 
 const ja: Dict = {
@@ -2703,6 +2799,18 @@ const ja: Dict = {
   offlinePackNote: "インストール後は、このパックは完全にオフラインで使えます。",
   entriesTotal: "合計 {n} 件",
   searchAllNote: "検索は、インストール済みパックを含むこのデバイス上のすべての項目を対象とします。",
+  gradedBy: "判定: {scholar}",
+  scopeLine: "省察のための対比 — 科学的証明ではありません。",
+  loadMore: "さらに読み込む（残り {n} 件）",
+  markRead: "既読にする",
+  markedRead: "既読",
+  nightsLit: "30夜中 {n} 夜点灯",
+  showExtendedTiers: "拡張コーパスを含める",
+  showExtendedTiersSub: "精選・Qaf確認済み項目に加えて自動分類項目も表示",
+  langTierReviewed: "校閲済み",
+  langTierCommunity: "コミュニティ協力",
+  showAllShelves: "全 {n} 分野を表示",
+  showFewerShelves: "折りたたむ",
 };
 
 const hi: Dict = {
@@ -2980,6 +3088,18 @@ const hi: Dict = {
   offlinePackNote: "इंस्टॉल होने के बाद यह पैक पूरी तरह ऑफ़लाइन चलता है।",
   entriesTotal: "कुल {n} प्रविष्टियाँ",
   searchAllNote: "खोज इस डिवाइस की हर प्रविष्टि को शामिल करती है, इंस्टॉल किए पैक समेत।",
+  gradedBy: "दर्जा: {scholar}",
+  scopeLine: "चिंतन के लिए समानांतर — वैज्ञानिक प्रमाण नहीं।",
+  loadMore: "और लोड करें ({n} शेष)",
+  markRead: "पठित चिह्नित करें",
+  markedRead: "पठित",
+  nightsLit: "३० में से {n} रातें रोशन",
+  showExtendedTiers: "विस्तृत संग्रह शामिल करें",
+  showExtendedTiersSub: "चयनित प्रविष्टियों के साथ Qaf-नमूना और स्वतः-वर्गीकृत प्रविष्टियाँ दिखाएँ",
+  langTierReviewed: "समीक्षित",
+  langTierCommunity: "समुदाय-सहायता प्राप्त",
+  showAllShelves: "सभी {n} विज्ञान दिखाएँ",
+  showFewerShelves: "कम दिखाएँ",
 };
 
 const bn: Dict = {
@@ -3257,6 +3377,18 @@ const bn: Dict = {
   offlinePackNote: "ইনস্টল হলে এই প্যাক সম্পূর্ণ অফলাইনে চলে।",
   entriesTotal: "মোট {n}টি এন্ট্রি",
   searchAllNote: "খোঁজ এই ডিভাইসের প্রতিটি এন্ট্রি জুড়ে, ইনস্টল করা প্যাকসহ।",
+  gradedBy: "মান নির্ণয়: {scholar}",
+  scopeLine: "চিন্তা ও অনুধাবনের জন্য সমান্তরাল — বৈজ্ঞানিক প্রমাণ নয়।",
+  loadMore: "আরও দেখুন ({n}টি বাকি)",
+  markRead: "পঠিত চিহ্নিত করুন",
+  markedRead: "পঠিত",
+  nightsLit: "৩০ রাতের মধ্যে {n} রাত আলোকিত",
+  showExtendedTiers: "বর্ধিত সংগ্রহ অন্তর্ভুক্ত করুন",
+  showExtendedTiersSub: "বাছাইকৃত ও Qaf-যাচাইকৃত এন্ট্রির পাশাপাশি স্বয়ংক্রিয় শ্রেণিবদ্ধ এন্ট্রি দেখান",
+  langTierReviewed: "পর্যালোচিত",
+  langTierCommunity: "কমিউনিটি-সহায়তাপ্রাপ্ত",
+  showAllShelves: "সব {n}টি বিজ্ঞান দেখুন",
+  showFewerShelves: "কম দেখুন",
 };
 
 const ar: Dict = {
@@ -3534,6 +3666,18 @@ const ar: Dict = {
   offlinePackNote: "بعد التثبيت، تعمل هذه الحزمة بالكامل دون اتصال.",
   entriesTotal: "{n} عنصر في المجموع",
   searchAllNote: "يشمل البحث كل عنصر على هذا الجهاز، بما في ذلك الحزم المثبّتة.",
+  gradedBy: "حكم عليه: {scholar}",
+  scopeLine: "مقارنة للتدبّر — وليست برهاناً علمياً.",
+  loadMore: "تحميل المزيد (متبقي {n})",
+  markRead: "تحديد كمقروء",
+  markedRead: "مقروء",
+  nightsLit: "{n} من ٣٠ ليلة مضاءة",
+  showExtendedTiers: "تضمين المجموعة الموسّعة",
+  showExtendedTiersSub: "إظهار المداخل المصنّفة آلياً وعينات قاف إلى جانب المنتقاة يدوياً",
+  langTierReviewed: "مُراجعة",
+  langTierCommunity: "بمساعدة المجتمع",
+  showAllShelves: "عرض كل العلوم ({n})",
+  showFewerShelves: "عرض أقل",
 };
 
 const ur: Dict = {
@@ -3811,6 +3955,18 @@ const ur: Dict = {
   offlinePackNote: "انسٹال ہونے کے بعد یہ پیک مکمل طور پر آف لائن چلتا ہے۔",
   entriesTotal: "کل {n} اندراجات",
   searchAllNote: "تلاش اس ڈیوائس کے ہر اندراج کو شامل کرتی ہے، انسٹال شدہ پیک سمیت۔",
+  gradedBy: "تحقیق: {scholar}",
+  scopeLine: "غور و فکر کے لیے موازنہ — سائنسی ثبوت نہیں۔",
+  loadMore: "مزید لوڈ کریں ({n} باقی)",
+  markRead: "پڑھا ہوا نشان لگائیں",
+  markedRead: "پڑھا گیا",
+  nightsLit: "۳۰ میں سے {n} راتیں روشن",
+  showExtendedTiers: "توسیعی ذخیرہ شامل کریں",
+  showExtendedTiersSub: "منتخب اندراجات کے ساتھ قاف نمونہ اور خودکار درجہ بند اندراجات دکھائیں",
+  langTierReviewed: "نظرثانی شدہ",
+  langTierCommunity: "کمیونٹی کے تعاون سے",
+  showAllShelves: "تمام {n} علوم دکھائیں",
+  showFewerShelves: "کم دکھائیں",
 };
 
 export const STRINGS: Record<LangCode, Dict> = {

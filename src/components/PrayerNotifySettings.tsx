@@ -299,7 +299,7 @@ export function PrayerNotifySettings({ settings, onSettingsChange, pn }: Props) 
           })}
         </div>
         <p className="muted">
-          {t(lang, "streakLine", { n: pn.streak })} · {t(lang, "mercyNote")}
+          {t(lang, "nightsLit", { n: pn.progress.mapDays.length })} · {t(lang, "mercyNote")}
         </p>
         <p className="muted">
           {today?.hijriMonth === 9

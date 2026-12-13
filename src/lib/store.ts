@@ -30,6 +30,7 @@ export interface Settings {
   bookmarks: string[];
   prayer: PrayerPrefs;
   notify: NotifyPrefs;
+  showExtendedTiers?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -41,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
     sound: "signature",
     onboarded: false,
   },
+  showExtendedTiers: false,
 };
 
 export interface CachedVerse {
@@ -150,6 +152,7 @@ export async function getSettings(): Promise<Settings> {
       ...DEFAULT_SETTINGS.notify, ...(saved?.notify ?? {}),
       anchors: { ...DEFAULT_SETTINGS.notify.anchors, ...(saved?.notify?.anchors ?? {}) },
     },
+    showExtendedTiers: saved?.showExtendedTiers ?? false,
   };
   // Old installs stored only "en"|"bn"; anything unknown falls back to en.
   if (!isLangCode(merged.lang)) merged.lang = "en";

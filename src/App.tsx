@@ -236,7 +236,7 @@ export default function App() {
             <ErrorBoundary lang={lang}>
               <RouteView
                 route={route} entries={entries} settings={settings} pn={pn}
-                readIds={readIds} installedPacks={installedPacks}
+                readIds={readIds} onMarkRead={(id) => { markRead(id); pn.noteCardCompleted(); }} installedPacks={installedPacks}
                 onInstallPack={installPack}
                 onToggleBookmark={toggleBookmark} onImported={onImported}
                 onSettingsChange={updateSettings}
@@ -306,6 +306,7 @@ export default function App() {
 
 interface ViewProps {
   readIds: string[];
+  onMarkRead: (id: string) => void;
   installedPacks: string[];
   onInstallPack: (scienceId: string) => Promise<void>;
   pn: PrayerNotifyState;
@@ -317,22 +318,21 @@ interface ViewProps {
   onSettingsChange: (s: Settings) => void;
 }
 
-function RouteView({ route, entries, settings, pn, readIds, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange }: ViewProps) {
+function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange }: ViewProps) {
   const lang = settings.lang;
   const locale = useLocaleContent(lang);
   const relatedFor = (entry: Entry) => relatedChain(entry, entries, readIds, 3);
 
   const cards = (list: Entry[]) => (
-    <div className="entry-list">
-      {list.slice(0, 30).map((entry) => (
-        <EntryCard
-          key={entry.id} entry={entry} lang={lang}
-          related={relatedFor(entry)}
-          bookmarked={settings.bookmarks.includes(entry.id)}
-          onToggleBookmark={onToggleBookmark}
-        />
-      ))}
-    </div>
+    <PaginatedEntryList
+      list={list}
+      lang={lang}
+      relatedFor={relatedFor}
+      bookmarks={settings.bookmarks}
+      readIds={readIds}
+      onToggleBookmark={onToggleBookmark}
+      onMarkRead={onMarkRead}
+    />
   );
 
   switch (route.name) {
@@ -440,9 +440,15 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
       if (!science || !sub || !topic) return <NotFound whatKey="whatTopic" lang={lang} />;
       const tierRank = (e: Entry) => entryTier(e) === "curated" ? 0
         : entryTier(e) === "qaf-verified" ? 1 : entryTier(e) === "qaf-sampled" ? 2 : 3;
-      const list = entries
+      const topicAll = entries
         .filter((e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id && e.topicPath[2] === topic.id)
         .sort((a, b) => tierRank(a) - tierRank(b) || a.id.localeCompare(b.id));
+      const isCoreTier = (e: Entry) => {
+        const tier = entryTier(e);
+        return tier === "curated" || tier === "qaf-verified";
+      };
+      const hasExtended = topicAll.some((e) => !isCoreTier(e));
+      const list = settings.showExtendedTiers ? topicAll : topicAll.filter(isCoreTier);
       return (
         <>
           <Breadcrumbs lang={lang} crumbs={[
@@ -459,6 +465,17 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
           <p className="share-sheet__sub">{t(lang, "concordance")}</p>
           <SealBadge entries={entries} readIds={readIds} lang={lang} scope="topic"
             pathPrefix={[science.id, sub.id, topic.id]} />
+          {hasExtended && (
+            <div className="filter-row">
+              <button
+                type="button"
+                className={`chip${settings.showExtendedTiers ? " is-active" : ""}`}
+                onClick={() => onSettingsChange({ ...settings, showExtendedTiers: !settings.showExtendedTiers })}
+              >
+                {t(lang, "showExtendedTiers")}
+              </button>
+            </div>
+          )}
           {list.length === 0 ? (
             <div className="panel empty-state">
               <p>{t(lang, "noEntriesTopic", { name: topicName(locale, topic.id, topic.name) })}</p>
@@ -488,7 +505,8 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
 
     case "search":
       return <SearchView key={`${route.q}|${route.type}`} entries={entries} lang={lang}
-        initialQuery={route.q} initialType={route.type} />;
+        initialQuery={route.q} initialType={route.type}
+        showExtendedTiers={Boolean(settings.showExtendedTiers)} />;
 
     case "import":
       return <ImportPreview existing={entries} lang={lang} onImported={onImported} />;
@@ -590,6 +608,41 @@ function NotFound({ whatKey, lang }: { whatKey: MsgKey; lang: LangCode }) {
       <a className="btn-gold" href={href.home}>
         {t(lang, "backToSciences", { n: taxonomy.sciences.length })}
       </a>
+    </div>
+  );
+}
+
+function PaginatedEntryList({
+  list, lang, relatedFor, bookmarks, readIds, onToggleBookmark, onMarkRead,
+}: {
+  list: Entry[];
+  lang: LangCode;
+  relatedFor: (e: Entry) => Entry[];
+  bookmarks: string[];
+  readIds: string[];
+  onToggleBookmark: (id: string) => void;
+  onMarkRead: (id: string) => void;
+}) {
+  const [limit, setLimit] = useState(30);
+  const visible = list.slice(0, limit);
+  const remaining = Math.max(0, list.length - visible.length);
+  return (
+    <div className="entry-list">
+      {visible.map((entry) => (
+        <EntryCard
+          key={entry.id} entry={entry} lang={lang}
+          related={relatedFor(entry)}
+          bookmarked={bookmarks.includes(entry.id)}
+          isRead={readIds.includes(entry.id)}
+          onToggleBookmark={onToggleBookmark}
+          onMarkRead={onMarkRead}
+        />
+      ))}
+      {remaining > 0 && (
+        <button type="button" className="btn-outline-gold btn-block" onClick={() => setLimit((n) => n + 30)}>
+          {t(lang, "loadMore", { n: remaining })}
+        </button>
+      )}
     </div>
   );
 }

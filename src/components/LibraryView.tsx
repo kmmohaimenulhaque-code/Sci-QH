@@ -83,7 +83,7 @@ export function CompleteLibraryCard({ lang }: { lang: LangCode }) {
         <button className="btn-outline-gold btn-block" onClick={onInstall} disabled={busy}>
           <UiIcon name="download" size={16} />{" "}
           {progress !== null
-            ? t(lang, "libraryDownloading", { pct: `${fmtNum(lang, Math.round(progress * 100))}%` })
+            ? <span className="bidi-num" dir="ltr">{t(lang, "libraryDownloading", { pct: `${fmtNum(lang, Math.round(progress * 100))}%` })}</span>
             : t(lang, "libraryDownload")}
         </button>
       )}
