@@ -1,0 +1,39 @@
+:root {
+  --bg: #0a0a0c;
+  --bg-elevated: #12121a;
+  --bg-card: #16161f;
+  --border: #2a2a36;
+  --text: #e8e6e3;
+  --text-muted: #9a97a0;
+  --accent: #d4af37;
+  --accent-dim: #a88b2a;
+  --success: #3d9a6a;
+  --danger: #c45c5c;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
