@@ -9,7 +9,19 @@ interface Props {
   onCancel: () => void;
 }
 
-type ScanError = "denied" | "no-camera" | "insecure" | "generic";
+type ScanError = "denied" | "no-camera" | "insecure" | "unsupported" | "generic";
+
+/** Distinguish truly insecure context from an in-app webview that simply
+ * does not expose getUserMedia (common on iOS: GitHub/other app browsers).
+ * The site can be HTTPS and still have no camera API in that webview. */
+export function classifyCameraSupport(
+  isSecureContext: boolean,
+  hasGetUserMedia: boolean,
+): "ok" | "insecure" | "unsupported" {
+  if (!isSecureContext) return "insecure";
+  if (!hasGetUserMedia) return "unsupported";
+  return "ok";
+}
 
 /** BarcodeDetector is not in TS DOM lib everywhere; type it narrowly. */
 interface DetectedBarcode { rawValue?: string }
@@ -49,8 +61,12 @@ export function QrScanner({ lang, onComplete, onCancel }: Props) {
     async function start() {
       setStarting(true);
       setError(null);
-      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-        setError("insecure");
+      const support = classifyCameraSupport(
+        window.isSecureContext,
+        Boolean(navigator.mediaDevices?.getUserMedia),
+      );
+      if (support !== "ok") {
+        setError(support);
         setStarting(false);
         return;
       }
@@ -170,7 +186,7 @@ export function QrScanner({ lang, onComplete, onCancel }: Props) {
       <p>{t(lang, "scanHint")}</p>
       {error ? (
         <p className="notice notice--error" role="alert">
-          {t(lang, error === "denied" ? "scanDenied" : error === "no-camera" ? "scanNoCamera" : "scanInsecure")}
+          {t(lang, error === "denied" ? "scanDenied" : error === "no-camera" ? "scanNoCamera" : error === "unsupported" ? "scanUnsupported" : "scanInsecure")}
         </p>
       ) : (
         <div className="qr-scanner__viewfinder">

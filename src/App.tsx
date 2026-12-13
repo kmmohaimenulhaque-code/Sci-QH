@@ -209,7 +209,7 @@ export default function App() {
         </aside>
 
         <section className="content-column">
-          {pn.fetchFailed && !pn.cache && (
+          {pn.fetchFailed && !pn.cache && route.name !== "settings" && (
             <div className="panel prayer-banner" role="alert">
               <span>{t(lang, "prayerConnectError")}</span>
               <a className="btn-outline-gold" href={href.settings}>{t(lang, "navSettings")}</a>

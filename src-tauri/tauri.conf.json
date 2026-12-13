@@ -10,7 +10,7 @@
         "minHeight": 600,
         "minWidth": 360,
         "resizable": true,
-        "title": "Ayat and Science",
+        "title": "Ayat & Science",
         "width": 1100
       }
     ]
@@ -71,5 +71,5 @@
   },
   "identifier": "com.mha.sciqh",
   "productName": "Ayat and Science",
-  "version": "0.1.0"
+  "version": "0.3.2"
 }

@@ -12,19 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Progressive enhancement only: system font stacks in tokens.css carry the offline app. -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Playfair+Display:wght@600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
-    <script>
-      // Pre-paint language/dir (13 app languages; ar/ur are RTL) so there is
-      // no LTR flash for returning Arabic/Urdu users. Mirrors src/lib/i18n.ts.
-      (function () {
-        var langs = ["en","fr","ar","es","pt","de","ru","zh","hi","ur","bn","id","ja"];
-        var q = new URLSearchParams(location.search).get("lang");
-        var saved = null;
-        try { saved = localStorage.getItem("sci-qh-lang"); } catch (e) {}
-        var lang = langs.indexOf(q) >= 0 ? q : langs.indexOf(saved) >= 0 ? saved : "en";
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
-      })();
-    </script>
+    <script src="/prepaint.js"></script>
     <title>Ayat &amp; Science — Sci-QH</title>
   </head>
   <body>

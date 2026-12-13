@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v0.1.0, or run manually with a version input.
+# Push a tag like v0.3.2, or run manually with a version input.
 # Signing is wired from repository secrets (see docs/SIGNING.md). Every
 # signing secret is OPTIONAL: when absent, that platform still builds and
 # ships, clearly labelled UNSIGNED in the release notes. Missing signing
@@ -198,12 +198,24 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
-      - name: Install Android NDK
+      - name: Install Android NDK and platform
         shell: bash
         run: |
-          sdkmanager "ndk;26.1.10909125" "platforms;android-34" "build-tools;34.0.0"
-          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/26.1.10909125" >> "$GITHUB_ENV"
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;26.1.10909125" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          {
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_HOME"
+            echo "NDK_HOME=$ANDROID_HOME/ndk/26.1.10909125"
+          } >> "$GITHUB_ENV"
+          ls "$ANDROID_HOME/ndk/26.1.10909125"
 
       - name: Install Rust stable with Android targets
         uses: dtolnay/rust-toolchain@stable
@@ -353,6 +365,7 @@ jobs:
           mkdir -p release-assets && cd release-assets
           gh release download "${{ steps.tag.outputs.tag }}" --pattern "*" --clobber || true
           rm -f SHA256SUMS.txt
+          if ! ls -A | grep -q .; then echo "::warning::No release assets to checksum"; exit 0; fi
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
           gh release upload "${{ steps.tag.outputs.tag }}" SHA256SUMS.txt --clobber

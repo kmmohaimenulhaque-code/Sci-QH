@@ -41,6 +41,7 @@ const ARABIC = `"Amiri Quran", "Scheherazade New", "Amiri", "Noto Naskh Arabic",
 
 /** Minimal structural type so tests can pass a mock measuring context. */
 export interface MeasureContext {
+  font?: string;
   measureText(text: string): { width: number };
 }
 
@@ -137,43 +138,69 @@ const CENTER_X = SHARE_CARD_WIDTH / 2;
 const BADGES_BOTTOM = 1168;
 const FOOTER_BASELINE = 1264;
 
-/** Cap `lines` at `maxLines`, ellipsising the last kept line to fit. */
-function truncateLines(
-  ctx: MeasureContext,
-  lines: string[],
-  maxLines: number,
-  maxWidth: number,
-): string[] {
-  if (lines.length <= maxLines) return lines;
-  const kept = lines.slice(0, maxLines);
-  let last = kept[maxLines - 1].replace(/[\s,;:·—-]+$/u, "");
-  while (last && ctx.measureText(`${last}…`).width > maxWidth) {
-    last = last.slice(0, -1).trimEnd();
-  }
-  kept[maxLines - 1] = last ? `${last}…` : "…";
-  return kept;
+export interface ShareCardLayout {
+  titleSize: number; titleLines: string[];
+  referenceSize: number; referenceLines: string[];
+  arabicSize: number; arabicLines: string[];
+  bodySize: number; bodyLines: string[];
+  bodyLineHeight: number; arabicLineHeight: number;
+  totalHeight: number; fits: boolean;
 }
 
-/** Pick the largest size from `sizes` whose wrap fits in `maxLines`. */
-function fitText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  fontFor: (size: number) => string,
-  sizes: number[],
-  maxLines: number,
-  maxWidth: number,
-): { size: number; lines: string[] } {
-  for (const size of sizes) {
-    ctx.font = fontFor(size);
-    const lines = wrapText(ctx, text, maxWidth);
-    if (lines.length <= maxLines) return { size, lines };
+/**
+ * Plan the card text WITHOUT truncating Arabic or body: font sizes shrink
+ * step by step until the full text fits above the badges. Ellipsis
+ * truncation of scripture/translation is never acceptable on a share card.
+ */
+export function planShareCardLayout(
+  ctx: MeasureContext,
+  entry: ShareCardEntry,
+  badgesHeight: number,
+): ShareCardLayout {
+  const badgesTop = BADGES_BOTTOM - badgesHeight;
+  const available = badgesTop - 40 - 248; // body must end above badges
+  const steps: { title: number; arabic: number; body: number }[] = [
+    { title: 72, arabic: 66, body: 37 },
+    { title: 66, arabic: 60, body: 34 },
+    { title: 60, arabic: 54, body: 31 },
+    { title: 56, arabic: 48, body: 28 },
+    { title: 52, arabic: 44, body: 26 },
+    { title: 48, arabic: 40, body: 24 },
+    { title: 46, arabic: 36, body: 22 },
+    { title: 44, arabic: 33, body: 20 },
+    { title: 42, arabic: 30, body: 18 },
+    { title: 40, arabic: 27, body: 16 },
+    { title: 38, arabic: 24, body: 14 },
+  ];
+  let last: ShareCardLayout | null = null;
+  for (const step of steps) {
+    ctx.font = `600 ${step.title}px ${SERIF}`;
+    const titleLines = wrapText(ctx, entry.title.trim(), CONTENT_WIDTH);
+    ctx.font = `italic 500 34px ${SERIF}`;
+    const referenceLines = wrapText(ctx, entry.reference.trim(), CONTENT_WIDTH);
+    const arabic = entry.arabic?.trim() ?? "";
+    ctx.font = `${step.arabic}px ${ARABIC}`;
+    const arabicLines = arabic ? wrapText(ctx, arabic, CONTENT_WIDTH) : [];
+    ctx.font = `400 ${step.body}px ${SERIF}`;
+    const bodyLines = wrapText(ctx, entry.body.trim(), CONTENT_WIDTH - 40);
+    const arabicLineHeight = step.arabic * 1.75;
+    const bodyLineHeight = step.body * 1.5;
+    const totalHeight =
+      titleLines.length * step.title * 1.14 + 22 +
+      referenceLines.length * 34 * 1.25 + 30 + 34 +
+      (arabicLines.length ? arabicLines.length * arabicLineHeight + 16 + 40 : 0) +
+      bodyLines.length * bodyLineHeight;
+    last = {
+      titleSize: step.title, titleLines,
+      referenceSize: 34, referenceLines,
+      arabicSize: step.arabic, arabicLines,
+      bodySize: step.body, bodyLines,
+      bodyLineHeight, arabicLineHeight,
+      totalHeight, fits: totalHeight <= available,
+    };
+    if (last.fits) return last;
   }
-  const size = sizes[sizes.length - 1];
-  ctx.font = fontFor(size);
-  return {
-    size,
-    lines: truncateLines(ctx, wrapText(ctx, text, maxWidth), maxLines, maxWidth),
-  };
+  return last as ShareCardLayout;
 }
 
 /** Eight-pointed star (two squares, one rotated 45°) — the card motif. */
@@ -327,8 +354,8 @@ function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob> {
 
 /**
  * Render the entry as a 1080×1350 matte-gold share card PNG.
- * Long titles/Arabic/body text shrink, then ellipsise, so nothing ever
- * spills past the border or over the badges/footer.
+ * Long titles/Arabic/body text shrink until the FULL text fits;
+ * scripture and translation are never truncated with an ellipsis.
  */
 export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
   if (typeof document === "undefined") {
@@ -402,91 +429,48 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
     : 0;
   const badgesTop = BADGES_BOTTOM - badgeHeight;
 
-  /* Title. */
+  /* Full-text layout: sizes shrink until everything fits, never truncated. */
+  const plan = planShareCardLayout(ctx, entry, badgeHeight);
   let cursor = 248;
-  const title = fitText(
-    ctx,
-    excerpt(entry.title, 160),
-    (size) => `600 ${size}px ${SERIF}`,
-    [72, 64, 56, 48],
-    3,
-    CONTENT_WIDTH,
-  );
-  ctx.font = `600 ${title.size}px ${SERIF}`;
+  ctx.font = `600 ${plan.titleSize}px ${SERIF}`;
   ctx.fillStyle = c.ivoryPrimary;
-  const titleLineHeight = title.size * 1.14;
-  title.lines.forEach((line, i) => {
-    ctx.fillText(line, CENTER_X, cursor + title.size * 0.92 + i * titleLineHeight);
+  const titleLineHeight = plan.titleSize * 1.14;
+  plan.titleLines.forEach((line, i) => {
+    ctx.fillText(line, CENTER_X, cursor + plan.titleSize * 0.92 + i * titleLineHeight);
   });
-  cursor += title.lines.length * titleLineHeight + 22;
+  cursor += plan.titleLines.length * titleLineHeight + 22;
 
-  /* Reference line. */
-  const reference = fitText(
-    ctx,
-    excerpt(entry.reference, 120),
-    (size) => `italic 500 ${size}px ${SERIF}`,
-    [36, 32, 28],
-    2,
-    CONTENT_WIDTH,
-  );
-  ctx.font = `italic 500 ${reference.size}px ${SERIF}`;
+  ctx.font = `italic 500 ${plan.referenceSize}px ${SERIF}`;
   ctx.fillStyle = c.goldChampagne;
-  const referenceLineHeight = reference.size * 1.25;
-  reference.lines.forEach((line, i) => {
-    ctx.fillText(
-      line,
-      CENTER_X,
-      cursor + reference.size * 0.92 + i * referenceLineHeight,
-    );
+  const referenceLineHeight = plan.referenceSize * 1.25;
+  plan.referenceLines.forEach((line, i) => {
+    ctx.fillText(line, CENTER_X, cursor + plan.referenceSize * 0.92 + i * referenceLineHeight);
   });
-  cursor += reference.lines.length * referenceLineHeight + 30;
+  cursor += plan.referenceLines.length * referenceLineHeight + 30;
   drawDivider(ctx, cursor);
   cursor += 34;
 
-  /* Arabic, large and RTL. */
-  const arabic = entry.arabic?.trim();
-  if (arabic) {
-    const fitted = fitText(
-      ctx,
-      excerpt(arabic, 420),
-      (size) => `${size}px ${ARABIC}`,
-      [66, 58, 50, 44],
-      4,
-      CONTENT_WIDTH,
-    );
-    ctx.font = `${fitted.size}px ${ARABIC}`;
+  if (plan.arabicLines.length) {
+    ctx.font = `${plan.arabicSize}px ${ARABIC}`;
     ctx.fillStyle = c.ivoryPrimary;
     ctx.direction = "rtl";
-    const lineHeight = fitted.size * 1.9; // room for diacritics
-    fitted.lines.forEach((line, i) => {
-      ctx.fillText(line, CENTER_X, cursor + fitted.size * 1.18 + i * lineHeight);
+    plan.arabicLines.forEach((line, i) => {
+      ctx.fillText(line, CENTER_X, cursor + plan.arabicSize * 1.18 + i * plan.arabicLineHeight);
     });
     ctx.direction = "ltr";
-    cursor += fitted.lines.length * lineHeight + 16;
+    cursor += plan.arabicLines.length * plan.arabicLineHeight + 16;
     drawDivider(ctx, cursor, 130);
     cursor += 40;
   }
 
-  /* Body excerpt, centred in whatever room remains above the badges. */
   const bodyTop = cursor;
   const bodyBottom = badgesTop - 40;
-  const maxBodyLines = Math.max(
-    1,
-    Math.floor((bodyBottom - bodyTop) / 56),
-  );
-  ctx.font = `400 37px ${SERIF}`;
-  const bodyLines = truncateLines(
-    ctx,
-    wrapText(ctx, excerpt(entry.body, 640), CONTENT_WIDTH - 40),
-    maxBodyLines,
-    CONTENT_WIDTH - 40,
-  );
+  ctx.font = `400 ${plan.bodySize}px ${SERIF}`;
   ctx.fillStyle = c.ivorySecondary;
-  const bodyHeight = bodyLines.length * 56;
-  const bodyStart =
-    bodyTop + Math.max(0, (bodyBottom - bodyTop - bodyHeight) * 0.38);
-  bodyLines.forEach((line, i) => {
-    ctx.fillText(line, CENTER_X, bodyStart + 37 + i * 56);
+  const bodyHeight = plan.bodyLines.length * plan.bodyLineHeight;
+  const bodyStart = bodyTop + Math.max(0, (bodyBottom - bodyTop - bodyHeight) * 0.38);
+  plan.bodyLines.forEach((line, i) => {
+    ctx.fillText(line, CENTER_X, bodyStart + plan.bodySize + i * plan.bodyLineHeight);
   });
 
   /* Strength / tier badges. */

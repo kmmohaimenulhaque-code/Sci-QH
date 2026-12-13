@@ -1,39 +1,20 @@
-# Sci-QH Full v2 — Complete Library (apply guide)
+# Sci-QH v0.3.2 fix patch
 
-Full codebase in one tree: 515 curated entries + science packs +
-**Complete Library** optional download (all 33,426 hadith cards of the
-six books + classification of all 6,236 ayahs), 13 languages RTL +
-native numerals, prayer/notification anchors, camera QR, daily card,
-shelves, seals, share-card image, error boundaries, privacy/export.
-
-Complete Library packs live in `public/packs/complete/` (per-book JSON +
-ayahs.json + manifest.json with SHA-256, raw/gzip sizes, counts).
-Download is ~11.5 MB gzipped (57.2 MB raw). Install verifies each
-pack checksum before storing in IndexedDB; browse/search/filter by
-book, grade, science-topic vs no-topic, and review tier; ayahs browse
-by surah and hydrate Arabic/translation via the Quran Foundation proxy
-(no Quran text bundled). Hadith text: fawazahmed0/hadith-api
-(Unlicense). Tier labels honest: qaf-verified = classical passage
-found, NOT human review.
-
-## Apply (terminal, in your cloned repo)
+Fixes: CSP blocking prayer/geocoding/IP/fonts + camera/geolocation
+Permissions-Policy; duplicate prayer error; share-card truncation (full
+text, fonts shrink); camera in-app-webview message (13 languages);
+Android SDK workflow hardening; version 0.3.2 everywhere.
 
 ```bash
 cd ~/"Desktop/SCI QH/Sci-QH"
-unzip -o ~/Downloads/sci-qh-full-v2.zip
+unzip -o ~/Downloads/sci-qh-fix-v0.3.2.zip
 npm install
-npm run validate:data
-npm test
-npm run build
+npm run validate:data && npm test && npm run build
 git add -A
-git commit -m "Sci-QH v0.3.0: Complete Library optional pack, full corpus offline"
+git commit -m "Sci-QH v0.3.2: CSP prayer fix, share card full text, camera webview message, Android workflow"
 git push origin main
-git tag v0.3.0
-git push origin v0.3.0
+git tag v0.3.2 && git push origin v0.3.2
 ```
 
-Single unzip suffices; no incremental zips needed. Vercel redeploys on
-push. Env vars unchanged. Tag fires the release workflow.
-
-Regenerate library packs (needs full-corpus dist-v3 sibling checkout):
-`node scripts/build-complete-library.mjs`
+Vercel redeploys on push. Hard-refresh sciqh.vercel.app after deploy
+(old service worker may serve the previous build once).
