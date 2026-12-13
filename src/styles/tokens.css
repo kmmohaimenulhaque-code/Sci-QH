@@ -101,3 +101,16 @@ html[data-theme="ivory"] {
   --status-offline-dot: #8c6914;
   --shadow-card: 0 6px 20px rgba(31, 27, 22, 0.08);
 }
+
+/* Native dropdown fix: options were white-on-white in dark themes */
+:root, html[data-theme="obsidian"], html[data-theme="calm"] { color-scheme: dark; }
+html[data-theme="ivory"] { color-scheme: light; }
+select { color-scheme: inherit; }
+select option, select optgroup {
+  background-color: var(--bg-card);
+  color: var(--ivory-primary);
+}
+select option:checked {
+  background-color: var(--bg-card-elevated);
+  color: var(--gold-champagne);
+}
