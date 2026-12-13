@@ -16,9 +16,8 @@
 //                   prelive    https://apis-prelive.quran.foundation/content/api/v4
 //   - Prelive dataset = Surahs 1-2 only; production = full 114.
 //   - New backend clients get granular scopes (content.quran.read,
-//     content.translations.read, content.tafsirs.read, content.audio.read,
-//     content.metadata.read, content.sync.read, ...); older credentials hold
-//     legacy `content`. Requesting an ungranted scope -> invalid_scope.
+//     content.translations.read, content.metadata.read, ...);
+//     older credentials hold legacy `content`. Requesting an ungranted scope -> invalid_scope.
 //     => We request granular first, fall back once to legacy `content`.
 //   - Per-request headers: x-auth-token: <token>, x-client-id: <client_id>.
 //   - Verses: GET /verses/by_range?from=23:12&to=23:14&fields=text_uthmani
@@ -52,10 +51,7 @@ import { createHash } from "node:crypto";
 const GRANULAR_SCOPES = [
   "content.quran.read",
   "content.translations.read",
-  "content.tafsirs.read",
-  "content.audio.read",
   "content.metadata.read",
-  "content.sync.read",
 ].join(" ");
 
 const ENVS = {
@@ -73,8 +69,8 @@ const CACHE_CONTROL =
   "public, s-maxage=604800, stale-while-revalidate=86400"; // 7-day sync cadence
 
 function config() {
-  const clientId = process.env.QF_CLIENT_ID || "";
-  const clientSecret = process.env.QF_CLIENT_SECRET || "";
+  const clientId = (process.env.QF_CLIENT_ID || "").trim();
+  const clientSecret = (process.env.QF_CLIENT_SECRET || "").trim();
   const envName = (process.env.QF_ENV || "prelive").toLowerCase();
   const environment = envName === "production" ? "production" : "prelive";
   return {
@@ -129,7 +125,7 @@ async function getToken(cfg) {
   // older credentials (docs: requesting an ungranted scope -> invalid_scope).
   const modes = tokenCache.scopeMode
     ? [tokenCache.scopeMode]
-    : [GRANULAR_SCOPES, "content"];
+    : [GRANULAR_SCOPES, "content.quran.read", "content"];
   let lastError = null;
   for (const scope of modes) {
     const { res, data } = await requestToken(cfg, scope);
@@ -369,6 +365,8 @@ export default async function handler(req, res) {
     return sendJson(res, 502, {
       error: "qf_upstream_error",
       message: "Could not reach the Quran Foundation Content API.",
+      upstreamStatus: err?.upstreamStatus || null,
+      upstreamError: err?.upstreamError || null,
       environment: cfg.environment,
     }, { "Cache-Control": "no-store" });
   }
