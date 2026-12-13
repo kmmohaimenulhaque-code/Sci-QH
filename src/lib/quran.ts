@@ -6,6 +6,7 @@
 // first, then the proxy when online. Unconfigured/offline states are honest
 // placeholders — never fake text.
 import type { AyahRef } from "./types";
+import { bundledEntries } from "./taxonomy";
 import {
   cacheVerses, getCachedVerses, getSyncMeta, saveSyncMeta, verseKey,
   type CachedVerse, type Lang, type SyncMeta,
@@ -150,25 +151,50 @@ export async function hydrateAyah(ref: AyahRef, lang: Lang): Promise<HydrationRe
 export async function syncNow(): Promise<SyncMeta> {
   const prev = await getSyncMeta();
   try {
-    const { status, body } = await fetchJSON("/api/quran/sync");
-    if (status === 501 || status === 503 || (isObj(body) && body.configured === false)) {
-      const meta: SyncMeta = {
-        ...prev, status: "unconfigured",
-        message: "Quran Foundation credentials are not configured on the server yet.",
-      };
-      await saveSyncMeta(meta);
-      return meta;
+    const keys = new Set<string>();
+    for (const e of bundledEntries) {
+      if (e.type !== "ayah" || !e.ayah) continue;
+      for (let a = e.ayah.ayahFrom; a <= e.ayah.ayahTo; a++) keys.add(`${e.ayah.surah}:${a}`);
     }
-    if (status < 200 || status >= 300) {
-      const meta: SyncMeta = { ...prev, status: "error", message: `Sync failed (HTTP ${status}).` };
-      await saveSyncMeta(meta);
-      return meta;
+    const allKeys = [...keys].slice(0, 300);
+    let synced = 0;
+    let etag = prev.etag;
+    for (const lang of ["en", "bn"] as Lang[]) {
+      const { status, body } = await fetchJSON(`/api/quran/sync?keys=${allKeys.join(",")}&lang=${lang}`);
+      if (status === 501 || status === 503 || (isObj(body) && body.configured === false)) {
+        const meta: SyncMeta = {
+          ...prev, status: "unconfigured",
+          message: "Quran Foundation credentials are not configured on the server yet.",
+        };
+        await saveSyncMeta(meta);
+        return meta;
+      }
+      if (status < 200 || status >= 300) {
+        const meta: SyncMeta = { ...prev, status: "error", message: `Sync failed (HTTP ${status}).` };
+        await saveSyncMeta(meta);
+        return meta;
+      }
+      if (isObj(body) && typeof body.etag === "string") etag = body.etag;
+      const verses = isObj(body) && Array.isArray(body.verses) ? body.verses : [];
+      const now = new Date().toISOString();
+      const toCache: CachedVerse[] = [];
+      for (const v of verses) {
+        if (!isObj(v) || typeof v.surah !== "number" || typeof v.ayah !== "number") continue;
+        toCache.push({
+          key: verseKey(v.surah, v.ayah, lang), surah: v.surah, ayah: v.ayah, lang,
+          arabic: typeof v.arabic === "string" ? v.arabic : "",
+          translation: typeof v.translation === "string" ? v.translation : "",
+          cachedAt: now,
+        });
+      }
+      await cacheVerses(toCache);
+      synced += toCache.length;
     }
     const meta: SyncMeta = {
       lastSyncAt: new Date().toISOString(),
-      etag: isObj(body) && typeof body.etag === "string" ? body.etag : prev.etag,
+      etag,
       status: "ok",
-      message: isObj(body) && typeof body.message === "string" ? body.message : "Content Sync up to date.",
+      message: `Content Sync complete: ${synced} verse translations cached on this device.`,
     };
     await saveSyncMeta(meta);
     return meta;
