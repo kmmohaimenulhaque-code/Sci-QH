@@ -10,7 +10,7 @@
         "minHeight": 600,
         "minWidth": 360,
         "resizable": true,
-        "title": "Ayat & Science",
+        "title": "Ayat and Science",
         "width": 1100
       }
     ]
@@ -46,7 +46,7 @@
         ]
       }
     },
-    "longDescription": "Ayat & Science (Sci-QH) arranges Quran verses and Hadith from the six books by science topics and nested subcategories, with shareable .qscience packages and chunked QR codes. Quran text is served via the Quran Foundation Content API and synced to the device; it is never bundled.",
+    "longDescription": "Ayat and Science (Sci-QH) arranges Quran verses and Hadith from the six books by science topics and nested subcategories, with shareable .qscience packages and chunked QR codes. Quran text is served via the Quran Foundation Content API and synced to the device; it is never bundled.",
     "macOS": {
       "minimumSystemVersion": "10.15"
     },
