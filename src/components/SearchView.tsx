@@ -5,6 +5,7 @@ import { entryReference, resolvePath, searchEntries, strengthLabel } from "../li
 import { t, tCount, type LangCode } from "../lib/i18n";
 import { scienceName, subcategoryName } from "../lib/i18n-taxonomy";
 import { UiIcon } from "./icons";
+import { entryTitle, topicName, useLocaleContent } from "../lib/locale-content";
 
 interface Props {
   entries: Entry[];
@@ -15,6 +16,7 @@ interface Props {
 
 /** Search bar + All/Ayahs/Hadith filter pills over entry rows. */
 export function SearchView({ entries, lang, initialQuery, initialType }: Props) {
+  const locale = useLocaleContent(lang);
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState<"all" | "ayah" | "hadith">(initialType);
 
@@ -68,13 +70,13 @@ export function SearchView({ entries, lang, initialQuery, initialType }: Props) 
             const path = [
               science ? scienceName(lang, science.id, science.name) : null,
               subcategory ? subcategoryName(lang, subcategory.id, subcategory.name) : null,
-              topic?.name ?? null,
+              topic ? topicName(locale, topic.id, topic.name) : null,
             ].filter(Boolean).join(sep);
             return (
               <a key={e.id} className="topic-row" href={href.entry(e.id)}>
                 <span className="topic-row__main">
                   <span className="ref-badge">{entryReference(e, lang)}</span>
-                  <span className="topic-row__title">{e.title}</span>
+                  <span className="topic-row__title">{entryTitle(locale, e)}</span>
                   <span className="topic-row__desc">
                     {path}
                     {" · "}{strengthLabel(lang, e.strength)}

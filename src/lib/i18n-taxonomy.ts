@@ -1,6 +1,6 @@
 // Translated taxonomy labels: the 12 sciences and 49 subcategories, in
-// taxonomy.json order. Topic names and entry content stay in English
-// (curated content, labelled as such in the UI) — never machine-faked.
+// taxonomy.json order. Topic names live in public/locales/<lang>.json
+// with the curated entry translations (see locale-content.ts).
 // English uses the names from taxonomy.json itself via the fallback.
 
 import type { LangCode } from "./i18n";

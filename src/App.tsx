@@ -15,6 +15,7 @@ import {
   type LangCode, type MsgKey,
 } from "./lib/i18n";
 import { scienceName, subcategoryName } from "./lib/i18n-taxonomy";
+import { entryTitle, topicName, useLocaleContent, type LocaleContent } from "./lib/locale-content";
 import { ScienceGrid } from "./components/ScienceGrid";
 import { Breadcrumbs } from "./components/Breadcrumbs";
 import { EntryCard } from "./components/EntryCard";
@@ -51,6 +52,7 @@ export default function App() {
   }));
   const [online, setOnline] = useState(navigator.onLine);
   const lang = settings.lang;
+  const locale = useLocaleContent(lang);
 
   useEffect(() => {
     (async () => {
@@ -272,7 +274,7 @@ export default function App() {
               {settings.bookmarks.map((id) => {
                 const e = entries.find((x) => x.id === id);
                 return e ? (
-                  <a key={id} className="saved-row" href={href.entry(id)}>{e.title}</a>
+                  <a key={id} className="saved-row" href={href.entry(id)}>{entryTitle(locale, e)}</a>
                 ) : null;
               })}
             </div>
@@ -317,6 +319,7 @@ interface ViewProps {
 
 function RouteView({ route, entries, settings, pn, readIds, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange }: ViewProps) {
   const lang = settings.lang;
+  const locale = useLocaleContent(lang);
   const relatedFor = (entry: Entry) => relatedChain(entry, entries, readIds, 3);
 
   const cards = (list: Entry[]) => (
@@ -376,7 +379,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
                   <span className="topic-row__main">
                     <span className="ref-badge">{t(lang, "ayahsHadithCounts", { a: c.ayahs, h: c.hadith })}</span>
                     <span className="topic-row__title">{subcategoryName(lang, sub.id, sub.name)}</span>
-                    <span className="topic-row__desc">{sub.topics.map((topic) => topic.name).join(" · ")}</span>
+                    <span className="topic-row__desc">{sub.topics.map((topic) => topicName(locale, topic.id, topic.name)).join(" · ")}</span>
                   </span>
                   <span className="chev-flip"><UiIcon name="chevR" size={18} /></span>
                 </a>
@@ -418,7 +421,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
                 <a key={topic.id} className="topic-row" href={href.topic(science.id, sub.id, topic.id)}>
                   <span className="topic-row__main">
                     <span className="ref-badge">{t(lang, "ayahsHadithCounts", { a: c.ayahs, h: c.hadith })}</span>
-                    <span className="topic-row__title">{topic.name}</span>
+                    <span className="topic-row__title">{topicName(locale, topic.id, topic.name)}</span>
                     {c.total === 0 && <span className="topic-row__desc">{t(lang, "noEntriesYet")}</span>}
                   </span>
                   <span className="chev-flip"><UiIcon name="chevR" size={18} /></span>
@@ -445,11 +448,11 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
           <Breadcrumbs lang={lang} crumbs={[
             { label: scienceName(lang, science.id, science.name), href: href.science(science.id) },
             { label: subcategoryName(lang, sub.id, sub.name), href: href.subcategory(science.id, sub.id) },
-            { label: topic.name },
+            { label: topicName(locale, topic.id, topic.name) },
           ]} />
           <div className="page-head">
-            <h1 className="lesson-title">{topic.name}</h1>
-            <a className="icon-btn" href={href.shareTopic(science.id, sub.id, topic.id)} aria-label={t(lang, "shareLabel", { name: topic.name })}>
+            <h1 className="lesson-title">{topicName(locale, topic.id, topic.name)}</h1>
+            <a className="icon-btn" href={href.shareTopic(science.id, sub.id, topic.id)} aria-label={t(lang, "shareLabel", { name: topicName(locale, topic.id, topic.name) })}>
               <UiIcon name="share" size={20} />
             </a>
           </div>
@@ -458,7 +461,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
             pathPrefix={[science.id, sub.id, topic.id]} />
           {list.length === 0 ? (
             <div className="panel empty-state">
-              <p>{t(lang, "noEntriesTopic", { name: topic.name })}</p>
+              <p>{t(lang, "noEntriesTopic", { name: topicName(locale, topic.id, topic.name) })}</p>
             </div>
           ) : cards(list)}
         </>
@@ -476,7 +479,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
             ...(science && subcategory
               ? [{ label: subcategoryName(lang, subcategory.id, subcategory.name), href: href.subcategory(science.id, subcategory.id) }] : []),
             ...(science && subcategory && topic
-              ? [{ label: topic.name, href: href.topic(science.id, subcategory.id, topic.id) }] : []),
+              ? [{ label: topicName(locale, topic.id, topic.name), href: href.topic(science.id, subcategory.id, topic.id) }] : []),
           ]} />
           {cards([entry])}
         </>
@@ -515,7 +518,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
       return <SettingsView settings={settings} onSettingsChange={onSettingsChange} pn={pn} />;
 
     case "share": {
-      const selection = selectShare(entries, route, lang);
+      const selection = selectShare(locale, entries, route, lang);
       if (!selection) return <NotFound whatKey="whatShareTarget" lang={lang} />;
       return (
         <ShareSheet
@@ -530,7 +533,7 @@ function RouteView({ route, entries, settings, pn, readIds, installedPacks, onIn
   }
 }
 
-function selectShare(
+function selectShare(locale: LocaleContent | null, 
   entries: Entry[],
   route: Extract<Route, { name: "share" }>,
   lang: LangCode,
@@ -539,7 +542,7 @@ function selectShare(
     case "card": {
       const entry = entries.find((e) => e.id === route.ids[0]);
       return entry
-        ? { entries: [entry], label: entry.title, deepLinkPath: href.entry(entry.id) }
+        ? { entries: [entry], label: entryTitle(locale, entry), deepLinkPath: href.entry(entry.id) }
         : null;
     }
     case "science": {
@@ -569,7 +572,7 @@ function selectShare(
         entries: entries.filter(
           (e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id && e.topicPath[2] === topic.id,
         ),
-        label: `${scienceName(lang, science.id, science.name)} — ${topic.name}`,
+        label: `${scienceName(lang, science.id, science.name)} — ${topicName(locale, topic.id, topic.name)}`,
         deepLinkPath: href.topic(science.id, sub.id, topic.id),
       };
     }

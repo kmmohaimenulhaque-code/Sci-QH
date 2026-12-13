@@ -8,8 +8,10 @@
 //   native numerals where that is the standard written form:
 //   bn-BD (Bengali digits), ar-EG (Arabic-Indic), hi-IN-u-nu-deva
 //   (Devanagari), ur-PK-u-nu-arabext (Eastern Arabic-Indic).
-// - Curated content (entry titles, explanations, hadith text, topic names)
-//   is NOT machine-translated here; the UI labels it as English instead.
+// - Curated content (topic names, entry titles, explanations, classical
+//   notes) is translated in public/locales/<lang>.json, lazy-loaded per
+//   language (see locale-content.ts). Corpus/library entries stay English
+//   with a localised honest label; hadith text stays Arabic+English.
 //   Ayah translation follows the chosen language via the Quran Foundation
 //   proxy (see api/quran/[...path].js), with an honest English fallback.
 
@@ -400,6 +402,7 @@ const en = {
   ramadanMap: "Ramadan Map",
   streakLine: "{n}-day streak",
   mercyNote: "One missed day each week is forgiven.",
+  mapHint: "Gold starts on Ramadan day 1, streak counts all year.",
   anchorPickerTitle: "Choose your anchors",
   anchorPickerSub: "When will you open your card? Self-chosen times stick.",
   notifSuhoorTitle: "Suhoor ends soon",
@@ -679,6 +682,7 @@ const fr: Dict = {
   ramadanMap: "Carte du Ramadan",
   streakLine: "Série de {n} jours",
   mercyNote: "Un jour manqué par semaine est pardonné.",
+  mapHint: "L'or commence le 1er jour du Ramadan, la série compte toute l'année.",
   anchorPickerTitle: "Choisissez vos rendez-vous",
   anchorPickerSub: "Quand ouvrirez-vous votre carte ? Les heures choisies tiennent mieux.",
   notifSuhoorTitle: "Fin du Suhoor bientôt",
@@ -955,6 +959,7 @@ const es: Dict = {
   ramadanMap: "Mapa de Ramadán",
   streakLine: "Racha de {n} días",
   mercyNote: "Un día perdido por semana se perdona.",
+  mapHint: "El oro empieza el día 1 de Ramadán, la racha cuenta todo el año.",
   anchorPickerTitle: "Elige tus momentos",
   anchorPickerSub: "¿Cuándo abrirás tu tarjeta? Los horarios elegidos se cumplen.",
   notifSuhoorTitle: "El Suhoor termina pronto",
@@ -1231,6 +1236,7 @@ const pt: Dict = {
   ramadanMap: "Mapa do Ramadã",
   streakLine: "Sequência de {n} dias",
   mercyNote: "Um dia perdido por semana é perdoado.",
+  mapHint: "O ouro começa no dia 1 do Ramadã, a sequência conta o ano todo.",
   anchorPickerTitle: "Escolha seus momentos",
   anchorPickerSub: "Quando você abrirá seu cartão? Horários escolhidos funcionam.",
   notifSuhoorTitle: "Suhoor termina em breve",
@@ -1507,6 +1513,7 @@ const de: Dict = {
   ramadanMap: "Ramadan-Karte",
   streakLine: "{n}-Tage-Serie",
   mercyNote: "Ein verpasster Tag pro Woche wird vergeben.",
+  mapHint: "Gold beginnt am 1. Ramadan-Tag, die Serie zählt das ganze Jahr.",
   anchorPickerTitle: "Wähle deine Anker",
   anchorPickerSub: "Wann öffnest du deine Karte? Selbst gewählte Zeiten bleiben.",
   notifSuhoorTitle: "Suhoor endet bald",
@@ -1783,6 +1790,7 @@ const ru: Dict = {
   ramadanMap: "Карта Рамадана",
   streakLine: "Серия: {n} дн.",
   mercyNote: "Один пропуск в неделю прощается.",
+  mapHint: "Золото начинается с 1-го дня Рамадана, серия считается весь год.",
   anchorPickerTitle: "Выберите свои якоря",
   anchorPickerSub: "Когда вы откроете карточку? Выбранное время соблюдается лучше.",
   notifSuhoorTitle: "Сухур скоро закончится",
@@ -2059,6 +2067,7 @@ const id: Dict = {
   ramadanMap: "Peta Ramadan",
   streakLine: "Rentetan {n} hari",
   mercyNote: "Satu hari terlewat tiap minggu dimaafkan.",
+  mapHint: "Emas dimulai pada hari ke-1 Ramadan, rentetan dihitung sepanjang tahun.",
   anchorPickerTitle: "Pilih jangkar Anda",
   anchorPickerSub: "Kapan Anda membuka kartu? Waktu pilihan sendiri lebih melekat.",
   notifSuhoorTitle: "Sahur segera berakhir",
@@ -2335,6 +2344,7 @@ const zh: Dict = {
   ramadanMap: "斋月地图",
   streakLine: "连续 {n} 天",
   mercyNote: "每周可宽容错过一天。",
+  mapHint: "金色从斋月第一天开始，连续记录全年有效。",
   anchorPickerTitle: "选择您的锚点",
   anchorPickerSub: "您何时打开卡片？自选时间更容易坚持。",
   notifSuhoorTitle: "封斋饭即将结束",
@@ -2611,6 +2621,7 @@ const ja: Dict = {
   ramadanMap: "ラマダンマップ",
   streakLine: "{n} 日連続",
   mercyNote: "週に1日の欠席は許容されます。",
+  mapHint: "ゴールドはラマダン1日目から、連続記録は一年中カウントされます。",
   anchorPickerTitle: "アンカーを選ぶ",
   anchorPickerSub: "いつカードを開きますか？自分で選んだ時間は続きます。",
   notifSuhoorTitle: "スフール終了間近",
@@ -2887,6 +2898,7 @@ const hi: Dict = {
   ramadanMap: "रमज़ान मानचित्र",
   streakLine: "{n} दिन की लड़ी",
   mercyNote: "हर सप्ताह एक छूटा दिन माफ़ है।",
+  mapHint: "सोना रमज़ान के पहले दिन से शुरू होता है, लड़ी पूरे साल गिनी जाती है।",
   anchorPickerTitle: "अपने एंकर चुनें",
   anchorPickerSub: "आप कार्ड कब खोलेंगे? स्वयं चुना समय टिकता है।",
   notifSuhoorTitle: "सुहूर जल्द समाप्त",
@@ -3163,6 +3175,7 @@ const bn: Dict = {
   ramadanMap: "রমজান মানচিত্র",
   streakLine: "{n} দিনের ধারা",
   mercyNote: "প্রতি সপ্তাহে একদিন মিস ক্ষমা করা হয়।",
+  mapHint: "সোনালি রং রমজানের প্রথম দিন থেকে, ধারা সারা বছর গোনা হয়।",
   anchorPickerTitle: "আপনার অ্যাংকর বেছে নিন",
   anchorPickerSub: "কখন কার্ড খুলবেন? নিজের বেছে নেওয়া সময় টিকে থাকে।",
   notifSuhoorTitle: "সেহরি শেষ হতে চলেছে",
@@ -3439,6 +3452,7 @@ const ar: Dict = {
   ramadanMap: "خريطة رمضان",
   streakLine: "سلسلة {n} يوم",
   mercyNote: "يُغتفر يوم فائت واحد كل أسبوع.",
+  mapHint: "يبدأ الذهبي من أول يوم في رمضان، والسلسلة تُحسب طوال العام.",
   anchorPickerTitle: "اختر مواعيدك",
   anchorPickerSub: "متى ستفتح بطاقتك؟ الأوقات المختارة ذاتيًا تدوم.",
   notifSuhoorTitle: "السحور ينتهي قريبًا",
@@ -3715,6 +3729,7 @@ const ur: Dict = {
   ramadanMap: "رمضان نقشہ",
   streakLine: "{n} دن کا سلسلہ",
   mercyNote: "ہر ہفتے ایک چھوٹا دن معاف ہے۔",
+  mapHint: "سنہرا رنگ رمضان کے پہلے دن سے شروع ہوتا ہے، سلسلہ سارا سال گنا جاتا ہے۔",
   anchorPickerTitle: "اپنے اینکر منتخب کریں",
   anchorPickerSub: "آپ کارڈ کب کھولیں گے؟ خود منتخب وقت قائم رہتا ہے۔",
   notifSuhoorTitle: "سحری ختم ہونے والی ہے",

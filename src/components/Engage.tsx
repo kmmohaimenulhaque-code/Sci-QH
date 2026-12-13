@@ -3,6 +3,7 @@ import type { Entry } from "../lib/types";
 import { href } from "../lib/router";
 import { fmtNum, t, type LangCode } from "../lib/i18n";
 import { scienceName } from "../lib/i18n-taxonomy";
+import { entryExplanation, entryTitle, useLocaleContent } from "../lib/locale-content";
 import { taxonomy } from "../lib/taxonomy";
 import {
   dailyPick, hijriToday, ramadanArc, sealFor, shelfProgress, tomorrowPick,
@@ -48,19 +49,20 @@ export function RamadanArcBanner({ lang }: { lang: LangCode }) {
 export function DailyHero({ entries, bookmarks, readIds, lang }: {
   entries: Entry[]; bookmarks: string[]; readIds: string[]; lang: LangCode;
 }) {
+  const locale = useLocaleContent(lang);
   const pick = dailyPick(entries, bookmarks, readIds);
   const tomorrow = tomorrowPick(entries, bookmarks, readIds);
   if (!pick) return null;
   return (
     <section className="panel daily-hero" aria-label={t(lang, "dailyCard")}>
       <div className="science-box__label">{t(lang, "dailyCard")}</div>
-      <h2 className="daily-hero__title">{pick.title}</h2>
+      <h2 className="daily-hero__title">{entryTitle(locale, pick)}</h2>
       <p className="muted">{t(lang, "dailyCardSub")}</p>
-      <p className="daily-hero__excerpt">{pick.explanation}</p>
+      <p className="daily-hero__excerpt">{entryExplanation(locale, pick)}</p>
       <a className="btn-gold" href={href.entry(pick.id)}>{t(lang, "openCard")}</a>
       {tomorrow && tomorrow.id !== pick.id && (
         <p className="muted tomorrow-teaser">
-          {t(lang, "tomorrowTeaser")}: {tomorrow.title}
+          {t(lang, "tomorrowTeaser")}: {entryTitle(locale, tomorrow)}
         </p>
       )}
     </section>

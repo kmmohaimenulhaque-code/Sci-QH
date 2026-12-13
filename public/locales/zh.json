@@ -1,0 +1,2514 @@
+{
+  "topics": {
+    "equilibrium-and-balance": "平衡与均衡",
+    "force-and-gravity": "力与引力",
+    "motion-and-velocity": "运动与速度",
+    "light-and-darkness": "光明与黑暗",
+    "reflection-and-shadows": "反射与影子",
+    "vision-and-perception": "视觉与感知",
+    "heat-and-fire": "热与火",
+    "phase-transitions": "相变",
+    "energy-and-work": "能量与功",
+    "sound-and-acoustics": "声音与声学",
+    "states-of-matter": "物质状态",
+    "subatomic-order-and-measure": "亚原子秩序与度量",
+    "properties-of-pure-water": "纯水的性质",
+    "salinity-barriers-and-mixing": "盐度屏障与混合",
+    "solvent-cycles": "溶剂循环",
+    "iron-and-metals": "铁与金属",
+    "clay-and-silicates": "黏土与硅酸盐",
+    "carbon-and-combustibles": "碳与可燃物",
+    "fermentation-and-preservation": "发酵与保存",
+    "oxidation-and-decay": "氧化与腐朽",
+    "purity-and-contamination": "洁净与污染",
+    "milk-synthesis": "乳汁的合成",
+    "honey-and-sugar-chemistry": "蜂蜜与糖的化学",
+    "lipids-and-oils": "脂类与油类",
+    "counting-and-place-value": "计数与位值",
+    "ratios-and-fractions": "比与分数",
+    "inheritance-division-algebra": "遗产分配代数",
+    "symmetry-and-proportion": "对称与比例",
+    "celestial-geometry": "天体几何",
+    "measurement-and-surveying": "测量与测绘",
+    "lunar-vs-solar-reckoning": "阴历与阳历纪年",
+    "timekeeping-and-intervals": "计时与时间间隔",
+    "periodic-cycles": "周期性循环",
+    "reasoning-and-evidence": "推理与证据",
+    "witness-corroboration": "证人印证",
+    "weighing-uncertainty": "权衡不确定性",
+    "embryology": "胚胎学",
+    "skeletal-and-muscular-structure": "骨骼与肌肉结构",
+    "senses-and-skin-receptors": "感官与皮肤感受器",
+    "heart-and-circulation": "心脏与循环",
+    "pairs-and-sexual-reproduction": "成对与有性生殖",
+    "heredity-and-lineage": "遗传与血统",
+    "conception-and-development": "受孕与发育",
+    "germination-and-seeds": "发芽与种子",
+    "pollination-and-fruit": "授粉与果实",
+    "photosynthesis-and-greenery": "光合作用与绿色植物",
+    "animal-communities": "动物社群",
+    "social-insects-bees-and-ants": "社会性昆虫（蜜蜂与蚂蚁）",
+    "bird-flight-and-migration": "鸟类飞行与迁徙",
+    "invisible-agents-of-disease": "不可见的致病因素",
+    "quarantine-and-contagion": "隔离与传染",
+    "handwashing-and-oral-hygiene": "洗手与口腔卫生",
+    "prefrontal-cortex-and-decision-making": "前额叶皮层与决策",
+    "memory-and-recall": "记忆与回忆",
+    "attention-and-reflection": "注意力与反思",
+    "auditory-pathways": "听觉通路",
+    "visual-processing": "视觉加工",
+    "pain-nociception": "疼痛感受",
+    "sleep-architecture-and-rest": "睡眠结构与休息",
+    "dreams-and-rem-states": "梦境与快速眼动状态",
+    "circadian-rhythm": "昼夜节律",
+    "habit-formation": "习惯形成",
+    "emotional-regulation-circuits": "情绪调节回路",
+    "learning-and-repetition": "学习与重复",
+    "cosmic-expansion-and-origin": "宇宙膨胀与起源",
+    "early-smoke-and-nebulae": "早期烟雾与星云",
+    "cosmic-order-and-fine-tuning": "宇宙秩序与精细调谐",
+    "solar-and-lunar-orbits": "太阳与月球轨道",
+    "eclipses-as-natural-phenomena": "作为自然现象的日食与月食",
+    "day-night-and-axial-tilt": "昼夜与地轴倾斜",
+    "stellar-lifecycles": "恒星生命周期",
+    "navigation-by-stars": "以星辰导航",
+    "scale-of-the-cosmos": "宇宙的尺度",
+    "atmospheric-shielding": "大气屏蔽",
+    "gravity-and-escape": "引力与逃逸",
+    "meteoroids-and-upper-atmosphere": "流星体与高层大气",
+    "mountain-roots-and-isostasy": "山根与地壳均衡",
+    "earthquakes-and-faults": "地震与断层",
+    "crustal-layers": "地壳层",
+    "evaporation-and-cloud-formation": "蒸发与云的形成",
+    "precipitation-and-runoff": "降水与径流",
+    "groundwater-and-springs": "地下水与泉水",
+    "deep-sea-currents-and-darkness": "深海洋流与黑暗",
+    "estuaries-and-haloclines": "河口与盐跃层",
+    "marine-waves-and-tides": "海浪与潮汐",
+    "soil-fertility-and-revival": "土壤肥力与复苏",
+    "sedimentary-strata": "沉积地层",
+    "climate-shifts-and-drought": "气候变化与干旱",
+    "contagion-control": "传染控制",
+    "sanitation-and-clean-water": "卫生与清洁水",
+    "oral-and-nail-hygiene": "口腔与指甲卫生",
+    "moderation-and-caloric-balance": "节制与热量平衡",
+    "fasting-physiology": "斋戒生理学",
+    "hydration-and-digestive-health": "补水与消化健康",
+    "evidence-based-medical-treatment": "循证医疗",
+    "honey-and-natural-remedies": "蜂蜜与天然疗法",
+    "fever-cooling-and-care": "发热降温与护理",
+    "breastfeeding-and-immunity": "母乳喂养与免疫",
+    "prenatal-care": "产前护理",
+    "infant-nutrition": "婴儿营养",
+    "grief-and-coping": "悲伤与应对",
+    "anxiety-and-tranquility": "焦虑与安宁",
+    "anger-regulation": "愤怒调节",
+    "delayed-gratification-and-self-control": "延迟满足与自制",
+    "gratitude-and-well-being": "感恩与幸福感",
+    "intention-and-cognitive-framing": "意图与认知框架",
+    "empathy-and-altruism": "同理心与利他",
+    "conflict-resolution": "冲突解决",
+    "community-cohesion-and-loneliness": "社群凝聚力与孤独",
+    "trauma-recovery": "创伤恢复",
+    "hope-vs-learned-helplessness": "希望与习得性无助",
+    "humility-and-ego-bias": "谦逊与自我偏见",
+    "biodiversity-and-balance": "生物多样性与平衡",
+    "trophic-interdependence": "营养级相互依存",
+    "pollinator-networks": "传粉者网络",
+    "water-conservation": "水资源保护",
+    "sustainable-agriculture": "可持续农业",
+    "avoiding-waste-and-overconsumption": "避免浪费与过度消费",
+    "reforestation-and-tree-planting": "植树造林",
+    "land-degradation": "土地退化",
+    "animal-welfare-and-habitats": "动物福利与栖息地",
+    "water-and-carbon-renewal": "水与碳的更新",
+    "soil-nutrient-recycling": "土壤养分循环",
+    "seasonal-regeneration": "季节性再生",
+    "preservation-and-checksums": "保存与校验和",
+    "linguistic-structure-and-compression": "语言结构与压缩",
+    "symbolic-representation": "符号表征",
+    "step-by-step-legal-algorithms-inheritance": "逐步法律算法（遗产）",
+    "rule-based-verification": "基于规则的验证",
+    "edge-case-handling": "边界情形处理",
+    "transmission-chains-isnad-as-provenance-graphs": "传述链（伊斯纳德）作为溯源图",
+    "tamper-detection": "篡改检测",
+    "source-authentication": "来源认证",
+    "privacy-and-surveillance-boundaries": "隐私与监控边界",
+    "truthfulness-and-misinformation-filtering": "诚实与错误信息过滤",
+    "algorithmic-accountability": "算法问责",
+    "foundations-and-load-bearing": "地基与承重",
+    "dams-and-reservoirs": "大坝与水库",
+    "irrigation-canals-and-aqueducts": "灌溉渠与引水渠",
+    "smelting-and-iron-forging": "冶炼与锻铁",
+    "composite-strength": "复合强度",
+    "structural-durability": "结构耐久性",
+    "hull-buoyancy-and-shipbuilding": "船体浮力与造船",
+    "navigation-and-wayfinding": "导航与寻路",
+    "load-capacity": "载荷能力",
+    "public-roads-and-rights-of-way": "公共道路与通行权",
+    "clean-water-infrastructure": "清洁水基础设施",
+    "urban-green-space": "城市绿地"
+  },
+  "entries": {
+    "physics-balance-mizan": {
+      "title": "天平与平衡",
+      "explanation": "这些经文将天平称为不可逾越、须以公正维护之物。在物理学中，平衡是相对的力或力矩相互抵消的状态，而一架调校良好的天平所测量的正是这一点。这一联系是对度量与公平的反思，并非宣称经文在教授力学。"
+    },
+    "physics-shadow-lengthening": {
+      "title": "逐渐伸长的影子",
+      "explanation": "这些经文邀人观看影子如何随着太阳移动而伸展、又逐渐收回。影子的长度是简单的几何问题，由入射光的角度和投射影子的物体的高度决定。日晷将这一日常观察变成了计时的方法。"
+    },
+    "physics-light-niche": {
+      "title": "光上加光",
+      "explanation": "这节著名的经文以壁龛、灯和玻璃作为神圣之光的意象。光学研究光如何发出、反射并透过玻璃等材料传播，这正是这一层层意象如此生动的原因。本条是对意象的反思，并非关于光本身的物理学论述。"
+    },
+    "physics-fire-from-green-tree": {
+      "title": "从绿树中取火",
+      "explanation": "这些经文指出火可以从绿树中产生，人们过去曾靠木块之间的摩擦做到这一点。燃烧将光合作用储存的化学能以热和光的形式释放出来。经文邀人反思储存的能量如何被释放，而不是在描述热力学。"
+    },
+    "physics-archery-projectile": {
+      "title": "射箭与抛射运动",
+      "explanation": "这则圣训鼓励练习射箭，这是一项建立在判断距离、角度和下坠之上的技能。箭在飞行中在重力作用下沿弯曲路径前进，因此弓箭手在学习方程式之前很久，就凭感觉学会了抛射运动。这一联系是对具身技能的反思，并非宣称它在教授物理学。"
+    },
+    "physics-vision-returns": {
+      "title": "疲惫而归的目光",
+      "explanation": "这些经文挑战读者再次仰望诸天、寻找任何缺陷，并说目光将谦卑而疲惫地返回。视觉科学表明，眼睛和大脑不断扫描、适应并疲劳，因此反复观看确实会改变我们注意到的东西。这一联系是反思性的，将信仰与科学中的仔细观察联系起来。"
+    },
+    "chemistry-iron-sent-down": {
+      "title": "被降下的铁",
+      "explanation": "这节经文谈到铁被降下，其中有强大的力量和对人们的益处。地球化学表明，地球上大部分铁随行星的构成物质而来并沉向地核，而地表的铁则被加工成工具和钢。这一措辞邀人在那段历史旁加以反思，而不是把经文硬塞进地质学教科书。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi (Anwar al-Tanzil)》，第 5 卷第 190 页，在铁作为力量和对人们的益处这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "chemistry-milk-synthesis": {
+      "title": "消化物与血液之间的乳汁",
+      "explanation": "这节经文描述牲畜体内从消化物与血液之间涌出乳汁，纯净而可口。乳腺确实从血流中汲取营养，并在专门的细胞中组装乳蛋白、脂肪和乳糖。这一意象是对一条真实生化途径的清晰暗示，以其最初受众的语言表述。"
+    },
+    "chemistry-honey-chemistry": {
+      "title": "颜色各异的蜂蜜",
+      "explanation": "这些经文描述蜜蜂从腹中产出颜色各异的饮品，其中有对人们的疗愈。蜂蜜主要由果糖和葡萄糖组成，含有酶、酸和植物化合物，这些成分因花源而异，这解释了其颜色和风味的范围。现代伤口护理也将医用级蜂蜜用于某些敷料，而普通蜂蜜不能替代治疗。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Muhammad al-Hilal 的《Tafsir al-Qur'an al-Thari al-Jami》，第 14 卷第 168 页，在蜜蜂及其产物这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "chemistry-salinity-barrier": {
+      "title": "两海之间有屏障",
+      "explanation": "这节经文描述两片海，一甜一咸，其间有屏障和一道不可逾越的分隔。淡水与咸水相遇处，密度差异可形成盐跃层，减缓混合，使不同的水层持续一段时间。河口清楚地展现了这种梯度，尽管水最终确实会混合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Muhammad al-Hilal 的《Tafsir al-Qur'an al-Thari al-Jami》，第 19 卷第 33 页，在甜水与咸水相遇这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "chemistry-water-life": {
+      "title": "一切生物皆由水而造",
+      "explanation": "这节经文的后半句说，一切生物都是由水造的。水是细胞内的溶剂，输送营养、促成反应并调节温度，已知的生命在各处都依赖它。这里将这句话读作与生物化学相呼应的清晰暗示，而不是实验室的主张。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》，第 52 卷第 2 页，在水作为生物起源这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "chemistry-vinegar-fermentation": {
+      "title": "醋，好的调味品",
+      "explanation": "这则圣训称赞醋是一种调味品，一种由发酵制成的食物。醋酸菌将乙醇转化为乙酸，赋予醋酸爽的味道和防腐作用。这是厨房中受控化学转化的一个日常小例子。"
+    },
+    "maths-inheritance-fractions": {
+      "title": "遗产分数",
+      "explanation": "这些经文为遗产中的子女、父母和配偶指定了确切的分数份额。应用它们是应用算术，需要通分，并仔细处理份额必须调整的情形。它们是《古兰经》中最明确使用数字的段落之一。"
+    },
+    "maths-twelve-months": {
+      "title": "十二个月",
+      "explanation": "这节经文指出月份的数目是十二个，其中四个月是神圣的。由十二个太阴周期组成的阴历年，比阳历年短约十一天，因此阴历月份会在季节中漂移。历法设计就是诚实调和这些周期的数学。"
+    },
+    "maths-cave-years": {
+      "title": "三百年，再加九年",
+      "explanation": "这节经文给出洞中人停留的时间为三百年，再增加九年。读者早已注意到，三百个阳历年与三百零九个阴历年非常接近，这是历法之间巧妙的换算。本条将这一广为人知的解读呈现为一种暗示，而不是意图的证明。"
+    },
+    "maths-sun-moon-reckoning": {
+      "title": "日月依精确计算运行",
+      "explanation": "这节经文说太阳和月亮依精确计算运行。它们的视运动足够规律，天文学家可以用球面几何提前数年预测日月食和月相。这是对天体有序数学的直接指向。"
+    },
+    "maths-two-witnesses": {
+      "title": "两名证人与书面记录",
+      "explanation": "这节关于债务的长经文要求书写、书记员和两名证人，以便一人忘记时另一人可以提醒。印证减少错误，其精神与统计和记录保存中的冗余相同。这一联系是对证据的反思，并非关于概率论的主张。"
+    },
+    "maths-crescent-sighting": {
+      "title": "以新月定斋",
+      "explanation": "这则圣训将莱麦丹斋戒的开始和结束与观测新月联系起来，天空多云时则补满三十天。这是一条实用的规则，适用于必须在没有仪器时也能运作的阴历。现代月相计算如今可以预测观测窗口，而社群仍然珍视观测本身。"
+    },
+    "biology-embryology-stages": {
+      "title": "子宫中的阶段",
+      "explanation": "这些经文描述人的创造分阶段进行：从安稳居所中的一滴，到附着的形态，再到一团，然后是覆以血肉的骨骼。胚胎学同样将发育描述为最初数周内一系列不同的阶段。其语言属于七世纪，本条呈现的是清晰的暗示，而不是用经文写成的现代教科书。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Khazin (Lubab al-Ta'wil)》，第 3 卷第 268 页，在子宫中创造的阶段这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-creation-in-womb": {
+      "title": "在子宫中汇聚",
+      "explanation": "这则在两部《萨希赫》圣训集中都有记载的圣训，描述创造在子宫中历经连续的四十天阶段汇聚，然后灵魂被吹入。发育生物学证实，主要器官系统在最初数周内按有序的顺序形成。其时间语言属于它的时代，因此本卡标注为清晰的暗示，而不是临床时间表。"
+    },
+    "biology-animal-communities": {
+      "title": "与你们一样的社群",
+      "explanation": "这节经文说，大地上的生物和以双翼飞翔的鸟类，无一不是与你们一样的社群。动物行为科学研究的正是这一点，从蚁群和蜂巢到有共同角色的狼群和鸟群。这是对认真看待动物社会的直接邀请。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Tabari (Jami' al-Bayan)》，第 9 卷第 232 页，在动物社群这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-ant-warning": {
+      "title": "警告蚁群的蚂蚁",
+      "explanation": "这些经文讲述一只蚂蚁警告她的蚁群进入巢穴，以免苏莱曼的军队在不知情中踩碎他们。蚂蚁确实通过化学信号传递警报，蚁群作为协调的整体作出反应。这里将这个故事读作与社会性昆虫行为相符的暗示，它以叙事而非昆虫学的形式讲述。"
+    },
+    "biology-created-in-pairs": {
+      "title": "成对创造",
+      "explanation": "这节经文说万物都是成对创造的，以便人们反思。有性生殖，伴随着成对的染色体和双亲贡献的基因，是复杂生命中的主导策略。这节经文比生物学更宽广，因此本卡将这一联系标注为清晰的暗示。"
+    },
+    "biology-three-hundred-sixty-joints": {
+      "title": "为每个关节施舍",
+      "explanation": "这则圣训说人被创造时有三百六十个关节，每个关节每天都应有一项施舍。解剖学家根据定义不同而以不同方式计算关节，因此总数各异，但身体显然含有数百个关节连接。这里反思的是对一副能活动的身体的感恩，而不是确切的解剖普查。"
+    },
+    "neuro-forelock": {
+      "title": "说谎、作恶的前额",
+      "explanation": "这些经文称那悖逆者的前额说谎、作恶。前额之后的前额叶皮层对计划、冲动控制和诚实决策至关重要，这使这一意象对现代读者格外醒目。古典注释家从道德上解读它，因此本卡诚实地标注为反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Ibn Uthaymin 的《Liqa' al-Bab al-Maftuh》，第 158 卷第 17 页，在前额段落这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-sleep-souls": {
+      "title": "睡眠中被取走的灵魂",
+      "explanation": "这节经文描述安拉在死亡时取走灵魂，也在睡眠中取走，并将那些未被判定死亡的灵魂送回。睡眠科学表明，意识每晚确实通过深睡和做梦睡眠的周期而暂停并恢复。经文将睡眠框定为每日一次小小的交托，这是一种神经科学家可以欣赏而不必过度宣称的反思。"
+    },
+    "neuro-skin-pain": {
+      "title": "换上新皮以尝刑罚",
+      "explanation": "这节经文说皮肤将被换上，以便刑罚继续被尝到。称为伤害感受器的疼痛感受器集中在皮肤中，因此烧伤会摧毁正是记录疼痛的传感器。这一意象与疼痛实际被感知的位置相符，并被呈现为清晰的暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Ibn al-Jawzi 的《Zad al-Masir fi Ilm al-Tafsir》，第 1 卷第 422 页，在被换上的皮肤这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-consistent-deeds-habit": {
+      "title": "虽小而持续的善行",
+      "explanation": "这则圣训说最受喜爱的行为是最规律、最持续的，即使很少。习惯研究也认同：由一致线索触发的小而重复的行动，比罕见的努力爆发更可靠地重塑行为。这是一种将精神修养与大脑实际改变方式联系起来的反思。"
+    },
+    "neuro-anger-control": {
+      "title": "力量是在愤怒时自制",
+      "explanation": "这则在两部《萨希赫》圣训集中都有的圣训，将力量重新定义为在愤怒时控制自己，而不是压倒他人。情绪调节研究表明，前额叶皮层可以抑制杏仁核驱动的愤怒，而且这种控制可以训练。这一教导与神经科学指向同一方向。"
+    },
+    "neuro-remember-when-forget": {
+      "title": "忘记时要记念",
+      "explanation": "这节经文在山洞故事中间指示：当你忘记时，要记念你的主。记忆科学表明，回忆依赖线索，而刻意的提醒习惯能挽救原本会溜走的意图。本卡反思的是前瞻性记忆，即记住要去记。"
+    },
+    "astro-heavens-earth-joined": {
+      "title": "诸天与大地曾连为一体",
+      "explanation": "这节经文问：不信者难道没有看见诸天与大地曾是连为一体的实体，然后被分开。宇宙学描述宇宙从极热、极密的早期状态膨胀，那时物质尚未分离成恒星和行星。这一相似被呈现为前现代语言中的清晰暗示，而不是大爆炸模型本身。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi (Anwar al-Tanzil)》，第 4 卷第 50 页，在连为一体的诸天与大地这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-expanding-heaven": {
+      "title": "不断扩张的天",
+      "explanation": "这节经文说天是以大能建造的，而且在一种常见的现代译法中，安拉正在扩张它。自哈勃以来，天文学家测量到星系随着空间本身的扩张而退行。译者对阿拉伯语的确切含义有争议，因此本卡标注为清晰的暗示，并诚实地指出这一争议。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Ibn Uthaymin 的《Liqa' al-Bab al-Maftuh》，第 151 卷第 7 页，在扩张的天这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-smoke": {
+      "title": "然后祂转向烟雾",
+      "explanation": "这节经文描述安拉转向天时，天是烟雾。恒星和行星由巨大的气体和尘埃云形成，早期宇宙在光自由传播之前经历了一个不透明的、雾一般的阶段。烟雾是对这种状态恰切的前现代意象，这里作为暗示而非技术描述提出。"
+    },
+    "astro-orbits": {
+      "title": "各自在轨道中游动",
+      "explanation": "这些经文描述太阳运行到它的安息处，月亮有测定的相位，二者互不超越，各自在轨道中游动。轨道力学通过引力解释这些规律的运动，并以极高的精度预测位置。这段经文以它那个时代的语言直接提到了轨道。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Majma' al-Buhuth 的《al-Tafsir al-Wasit》，第 8 卷第 366 页，在太阳运行其轨道这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-eclipse-sign": {
+      "title": "日月食是迹象，不是凶兆",
+      "explanation": "这则圣训说太阳和月亮不会因任何人的死亡或出生而食，它们是安拉的迹象，因此人们应当礼拜。日月食是太阳、月亮和地球可预测的排列，而不是与人类事件相连的凶兆。这一教导将自然现象与迷信分开，同时保留惊奇。"
+    },
+    "astro-stars-navigation": {
+      "title": "星辰在黑暗中指引你们",
+      "explanation": "这节经文说星辰被造，是为了人们能在陆地和海洋的黑暗中得到指引。数千年来，水手和沙漠旅人靠星座和北极星导航。即使在卫星时代，天文导航仍是一项被教授的备用技能。"
+    },
+    "geo-mountains-firm": {
+      "title": "稳固安置的山岳",
+      "explanation": "这节经文谈到稳固的山岳被安置在大地上，以免大地带着人们摇晃，并谈到穿过山岳的道路。地质学表明，山脉有深厚的地壳根，并处于地壳均衡平衡中，如同冰山浮在下方更密的岩石里。这节经文是对稳定性的反思，而不是板块构造的论述。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi (Mahasin al-Ta'wil)》，第 7 卷第 191 页，在大地上稳固的山岳这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-clouds-hail": {
+      "title": "堆积的云与冰雹",
+      "explanation": "这节经文描述云被驱赶、合并并层层堆积，雨和冰雹从其中涌出。气象学证实，冰雹在高耸的积雨云中生长，上升气流使冰粒在过冷水中循环。作为一种暗示，这一描述与暴风云的结构吻合得非常好。"
+    },
+    "geo-two-seas-barrier": {
+      "title": "两海相遇，其间有屏障",
+      "explanation": "这些经文描述两片海相遇，其间有屏障，它们不逾越。在河口和海峡，盐度和温度不同的水形成锋面，抵抗立即混合。海洋学家绘制这些边界，因为它们塑造洋流和海洋生物。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi (Mahasin al-Ta'wil)》，第 9 卷第 104 页，在两海及其屏障这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-deep-sea-darkness": {
+      "title": "广阔深海中的黑暗",
+      "explanation": "这节经文在深海中将黑暗层层叠加，浪上有浪，云在上方，以至于手几乎看不见。阳光在海洋最初一百米内就消退，内波在水面下无声移动。这一意象是对一个七世纪潜水者无法到访的领域的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi (Anwar al-Tanzil)》，第 4 卷第 109 页，在深海中的黑暗这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-rain-revives-land": {
+      "title": "雨使死地复苏",
+      "explanation": "这节经文描述风搅动云，雨被送到死地，大地在其死亡之后复苏。土壤科学表明，休眠的种子和微生物对水分反应迅速，在数天内使干燥的土地变绿。这是干旱地区的人每个季节都能验证的直接观察。"
+    },
+    "geo-well-groundwater": {
+      "title": "挖井",
+      "explanation": "这则圣训给予挖井者井周围四十肘的受保护范围，供其羊群使用。井汲取储存在含水层中的地下水，保护井口周围的区域能使那水更清洁。这一规定反映了干旱之地的实用水文地质，在数据集中被 Al-Albani 评为 Hasan（良好）。"
+    },
+    "med-honey-abdomen": {
+      "title": "让他喝蜂蜜",
+      "explanation": "在这则圣训中，一名腹部不适者的兄弟被反复告知喝蜂蜜，并被治愈。蜂蜜具有抗菌和舒缓的性质，并被用于某些现代伤口和咳嗽护理，尽管它不是万能药。本卡诚实地报告这则传述，并将治疗决定留给临床医生。"
+    },
+    "med-quarantine-plague": {
+      "title": "不要进入，不要离开",
+      "explanation": "这则在两部《萨希赫》圣训集中都有的圣训指示：不要进入瘟疫爆发的土地，如果你已经在那里，也不要离开。这正是隔离和防疫封锁的核心逻辑，至今仍用于减缓流行病。很少有前现代文本如此直白地陈述因传染而限制行动。"
+    },
+    "med-siwak": {
+      "title": "每次礼拜时用西瓦克",
+      "explanation": "这则圣训说，若不是怕造成困难，每次礼拜时用西瓦克洁牙本会被命令。米斯瓦克枝条含有天然抗菌化合物，并能机械地去除牙菌斑，牙科研究发现正确使用时它们有效。频繁的口腔卫生能预防牙龈疾病和蛀牙。"
+    },
+    "med-stomach-thirds": {
+      "title": "三分之一留给食物",
+      "explanation": "这则圣训警告不要填满胃，建议三分之一给食物、三分之一给饮品、三分之一给呼吸。营养科学将习惯性过食与肥胖和代谢疾病联系起来，而节制有助于控制体重。这三分法是克制的指引，而不是量化的饮食处方。"
+    },
+    "med-seek-treatment": {
+      "title": "利用医疗",
+      "explanation": "在这则圣训中，先知 ﷺ 回答沙漠阿拉伯人关于医疗的问题，告诉他们要利用它，因为每种疾病都有疗法，唯有衰老除外。这是对医学而非宿命论的直接鼓励。寻求合格的护理仍是今天务实的理解。"
+    },
+    "med-breastfeeding-two-years": {
+      "title": "整整两年的哺乳",
+      "explanation": "这节经文规定，对于希望完成期限的人，哺乳为整整两年，并应为母亲提供供养和衣物。卫生当局建议持续母乳喂养至两岁及以后，因为母乳携带抗体和量身定制的营养。这节经文将孩子的需要与对母亲的支持配对。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Ibn Ajiba 的《al-Bahr al-Madid》，第 1 卷第 261 页，在哺乳期这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-hearts-find-rest": {
+      "title": "心灵得安宁",
+      "explanation": "这节经文说，在记念安拉中，心灵得安宁。对沉思修习和重复祈祷的研究表明，对许多人来说，压力反应有可测量的平静。本卡将一个精神主张与一个被研究过的心理效应联系起来，而不把一方化约为另一方。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi (Mahasin al-Ta'wil)》，第 6 卷第 282 页，在心灵得安宁这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-hardship-ease": {
+      "title": "困难伴随容易",
+      "explanation": "这些经文重复说困难伴随容易，重复两次以强调。韧性研究表明，预期困难是暂时的、可以熬过去的，能防止习得性无助。重复本身就示范了心理学家所教的重构。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Muhammad Sayyid Tantawi 的《al-Tafsir al-Wasit》，第 15 卷第 439 页，在困难伴随容易这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-gratitude-increase": {
+      "title": "感恩与增加",
+      "explanation": "这节经文应许：如果人们感恩，安拉必增加他们。感恩练习是证据较充分的积极心理学干预之一，与情绪和关系的改善相关。这节经文将感恩框定为既是崇拜，也是通向更多美好的道路。"
+    },
+    "psych-intentions": {
+      "title": "行为凭意图",
+      "explanation": "《布哈里圣训实录》开篇的这则圣训说，行为凭意图判定，每个人得到他所意图的。心理学同样发现，框架和目的会改变行动被体验和持续的方式。这是对行为内在面的直接教导。"
+    },
+    "psych-speak-good-silence": {
+      "title": "说善言或保持沉默",
+      "explanation": "这则圣训将信仰与不伤害邻居、礼待客人、说善言或保持沉默联系起来。沟通研究表明，开口前停顿能防止冲突升级。有意使用的沉默是一种调节技能，而不是软弱。"
+    },
+    "psych-jacob-grief": {
+      "title": "我向安拉诉说我的悲伤",
+      "explanation": "在这节经文中，为优素福悲伤的雅各布说，他只向安拉诉说他的痛苦和忧愁。向可信赖的倾听者表达悲伤，而不是压抑它，与更健康的应对相关。这节经文赋予忧愁尊严，同时将其引向支持。"
+    },
+    "eco-waste-not": {
+      "title": "吃喝，但不要浪费",
+      "explanation": "这节经文允许吃、喝和穿着讲究，同时禁止浪费，并说安拉不喜爱浪费者。食物浪费在整个供应链中驱动排放、水的损失和土地压力。适可而止、不过度的原则是一种直接的生态伦理。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Ibn Ajiba 的《al-Bahr al-Madid》，第 2 卷第 210 页，在禁止浪费这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-corruption-land-sea": {
+      "title": "陆地与海洋上的腐败",
+      "explanation": "这节经文说，腐败已因人们双手所赚取的而出现在陆地和海洋上。毁林、污染和过度捕捞是人为造成的退化，如今在每个大陆和海洋都被测量。作为暗示来读，这节经文指出了人类对环境损害的责任。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Sa'di (Taysir al-Karim al-Rahman)》，第 1 卷第 643 页，在陆地与海洋上的腐败这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-planting-tree": {
+      "title": "种植是施舍",
+      "explanation": "这则在两部《萨希赫》圣训集中都有的圣训，将种树或播种、鸟类、人类或动物从中取食计为施舍。树木储存碳、庇护野生动物、使街道凉爽并保持土壤，因此奖赏的语言与可测量的益处相符。这是对种植和照料的直接鼓励。"
+    },
+    "eco-cat-welfare": {
+      "title": "那个女人与猫",
+      "explanation": "这则圣训讲述一个女人因拴住一只猫而受惩罚，既不喂它，也不放它去吃大地上的食物。动物福利科学与法律如今承认对饲养动物的食物、水和免于痛苦的义务。这则传述将忽视一个小生灵视为严重之事。"
+    },
+    "eco-stagnant-water": {
+      "title": "不要污染静水",
+      "explanation": "这些传述禁止在静水中小便然后在其中洗涤。静水浓缩病原体和污染物，因为它不被水流冲刷，这是卫生的一条基本原则。保护共享水源同时是预防性公共卫生和生态。"
+    },
+    "eco-rain-plants": {
+      "title": "雨、植物与牲畜",
+      "explanation": "这些经文描述雨降下、供人饮用，以及牲畜在其中吃草的植物和树木。这是水、光合作用和食草的季节循环，每年使草原更新。这段经文在几行中勾勒了一个生态系统。"
+    },
+    "cs-verify-news": {
+      "title": "核实消息",
+      "explanation": "这节经文命令信士核实不可靠之人带来的报告，以免在无知中伤害人们。分享前核查来源正是减缓网上错误信息的纪律。这节经文给出的核实规则比印刷机更古老。",
+      "classicalNote": "经 Qaf 查阅的古典注释：Muhammad Isma'il al-Muqaddam 的《Tafsir al-Qur'an al-Karim》，第 134 卷第 1 页，在核实报告这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-taught-by-pen": {
+      "title": "以笔教授",
+      "explanation": "这些经文说安拉以笔教授，教给人类他所不知道的。书写是人类第一种持久的信息储存，使知识超越记忆并在心智之间旅行。计算延续着编码和保存信息的同一工程。"
+    },
+    "cs-lie-against-me": {
+      "title": "不要对我捏造",
+      "explanation": "这则圣训严厉警告故意对先知 ﷺ 说谎。圣训学从这一警告中成长，通过传述者链条认证传述，正如溯源系统核实谁产生了数据以及它是否被篡改。归属完整性是共同的原则。"
+    },
+    "cs-shepherd-accountability": {
+      "title": "每个牧者都要负责",
+      "explanation": "这则圣训说每个人都是牧者，要对自己的羊群负责，从统治者到家庭成员。随着算法做出影响人们的决定，问责框架坚持要有真人负责人为结果答复。这一反思将古老的关照义务转移到新系统上。"
+    },
+    "cs-pursue-not-unknown": {
+      "title": "不要追随你所不知道的",
+      "explanation": "这节经文禁止追随自己没有知识的东西，并指出听觉、视觉和心都将被质问。医学、法律和软件中基于证据的决策规则遵循同样的纪律：只根据经核实的输入行动。这是一条直接的认识论规则，有着现代回响。"
+    },
+    "cs-inheritance-shares-algorithm": {
+      "title": "将份额给予应得者",
+      "explanation": "这则圣训指示将规定的遗产份额给予应得者，余下的给最近的男性亲属。它与《古兰经》的分数一起构成一个逐步的决策程序，有明确的输入、顺序和边界情形。法学家们几个世纪以来用手计算它，它是计算机之前的算法。"
+    },
+    "eng-iron-copper-barrier": {
+      "title": "铁块与熔铜",
+      "explanation": "这些经文描述祖勒盖尔奈尼用铁块筑起屏障，加热至如火，然后将熔铜浇在上面。那是真实的冶金，将铁的质量与铜涂层结合以获得强度和密封。这段经文读起来像一个施工顺序，连风箱都有。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Tha'labi (al-Kashf wa al-Bayan)》，第 17 卷第 289 页，在铁屏障这一语境中讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-noah-ark": {
+      "title": "在我们注视下造方舟",
+      "explanation": "这节经文命令努哈在神圣的注视下造方舟，不要为作恶者求情。能浮的船体必须排开与自身重量相等的水，这是每个造船者都使用的浮力原理。这则叙事被呈现为对造船的暗示，而不是海军手册。"
+    },
+    "eng-armour-coats": {
+      "title": "量度精良的铠甲",
+      "explanation": "这节经文说安拉教大卫制作铠甲以在战斗中防护，环扣量度精确。锁子甲将力量分散到互连的环上，是一种早期复合材料，平衡了强度与柔韧性。环扣的精确正是经文本身强调的工程细节。"
+    },
+    "eng-foundation": {
+      "title": "建在坚固地基上的建筑",
+      "explanation": "这节经文将建在敬畏之上的建筑，与建在崩塌悬崖边缘、随建造者一起倒塌的建筑相对比。结构工程始于地基，因为荷载必须到达坚实的地面，否则整个结构就会失败。这一道德意象的力量借自一个真实的建筑真理。"
+    },
+    "eng-rights-of-road": {
+      "title": "道路的权利",
+      "explanation": "这则圣训为坐在道路上设定条件，包括降低目光、克制伤害、回应问候和劝善。共享街道需要规则，以便每个人的通行、安全和尊严都得到保留。城市设计至今仍在协商的正是这些通行权。"
+    },
+    "eng-ships-load": {
+      "title": "海上满载的船只",
+      "explanation": "这些经文称在海上航行的满载船只为一个迹象，并指出安拉可以为人们创造类似之物以供乘坐。载货能力由排水量、稳定性和干舷决定，这是每艘船仍然需要的计算。满载船体的意象邀人反思运输工程。"
+    },
+    "physics-book-and-balance": {
+      "title": "降下的经典与天平",
+      "explanation": "这节经文将经典与天平配对，作为在人们之间公正裁断的度量。物理天平只有在两侧力矩抵消时才保持水平，这使它成为不偏不倚裁断的具体意象。这一联系是对平衡与公平的反思，而不是力学课。",
+      "classicalNote": "《Tafsir al-Baydawi (Anwar al-Tanzil)》对 55:7-9 的注释将天平读作公正，也读作知晓数量的工具。"
+    },
+    "physics-full-measure-justice": {
+      "title": "以公正足量足秤",
+      "explanation": "这节经文命令以公正足量足秤，并指出没有灵魂会被加负超出其能力。准确称重依赖于校准好的天平与已知质量达到平衡。这一联系在于诚实测量与平衡力物理学之间。"
+    },
+    "physics-heavy-on-the-scale": {
+      "title": "舌头上轻，天平上重",
+      "explanation": "这则圣训描述两句简短的记念词，说起来轻，却在天平上重。天平对质量作出反应，而不是对努力，因此小的输入仍能记录大的读数。这一意象邀人反思微小的重复行为如何随时间积累重量。"
+    },
+    "physics-heavens-without-pillars": {
+      "title": "无可见支柱升起的诸天",
+      "explanation": "这节经文谈到诸天被升起，没有人们能看见的支柱，太阳和月亮运行到既定的期限。引力同样是一种无形的影响，在没有任何固体支撑的情况下将行星和月亮保持在其路径上。这里将这节经文读作促使反思无形之力的暗示。",
+      "classicalNote": "《Tafsir al-Qurtubi (al-Jami' li-Ahkam al-Qur'an)》对 13:2 的注释讨论了无可见支柱升起的诸天。"
+    },
+    "physics-held-lest-they-cease": {
+      "title": "被托住以免消亡",
+      "explanation": "这节经文说安拉托住诸天与大地，以免它们消亡，没有其他人能托住它们。轨道力学描述天体在引力下不断下落，而它们的侧向运动使它们保持在轨道上。这一联系是对持续秩序的反思，而不是引力理论的论述。"
+    },
+    "physics-stone-falling-seventy-years": {
+      "title": "下落七十年的石头",
+      "explanation": "这则圣训将一个遥远的声音解释为七十年前抛下的石头如今才到达其底部。下落物体在引力下加速，因此下落时间随距离以精确的数学方式增长。这里仅将这则传述用作对深度、距离和下落运动的反思。"
+    },
+    "physics-mountains-like-clouds": {
+      "title": "如云般飘移的山岳",
+      "explanation": "这节经文描述在号角吹响之日，山岳被以为静止，却如云般飘移。运动取决于参照系，因此看似固定的地标可以相对于观察者移动。这一意象是对相对运动的反思，而不是关于当今地质学的主张。",
+      "classicalNote": "Tafsir Ibn Uthaymin 对《蚂蚁章》（Surah an-Naml）的注释讨论了 27:88 和如云般飘移的山岳。"
+    },
+    "physics-each-in-an-orbit": {
+      "title": "各自在轨道中游动",
+      "explanation": "这些经文描述太阳运行到它的安息处，月亮历经阶段返回，每个天体都在轨道中游动。轨道运动将向前速度与持续的向内拉力结合，产生弯曲路径。这一措辞是对规律天体运动的直接提及，阅读时不将现代细节强加于它。"
+    },
+    "physics-horse-race-course": {
+      "title": "量定的赛马场",
+      "explanation": "这则圣训记录了在具名地标之间举行的赛马，受训与未受训的马有不同的赛道。公平比较速度需要固定距离和共同的起终点。这则传述是对在已知赛道上测量速度的务实反思。"
+    },
+    "physics-darknesses-and-light": {
+      "title": "被造的黑暗与光明",
+      "explanation": "这节经文将诸天与大地的创造与黑暗和光明一并提及。在光学中，黑暗是未检测到光，而光携带眼睛和仪器能记录的能量。这一配对邀人反思对比作为看见的条件。",
+      "classicalNote": "Ibn al-Jawzi 的《Zad al-Masir》对 6:1 的注释讨论了黑暗与光明的创造。"
+    },
+    "physics-out-of-darkness-into-light": {
+      "title": "从黑暗带入光明",
+      "explanation": "这节经文描述启示凭他们主的许可将人们从黑暗带入光明。光使道路和障碍可见，这正是它在各种语言中作为指引意象的原因。这里的联系是反思性的，将可见性与理解联系起来。"
+    },
+    "physics-walking-in-darkness-light": {
+      "title": "在黑暗中行走，应许光明",
+      "explanation": "这则圣训向在黑暗中走向清真寺的人报喜完整的光明。夜间行走依赖稀少的光子、暗适应的眼睛和对路线的记忆。这一应许被读作对在能见度最低时所付努力的反思。"
+    },
+    "physics-shadows-prostrate": {
+      "title": "晨昏倾斜的影子",
+      "explanation": "这节经文谈到诸天与大地中的一切自愿或不自愿地叩拜，它们的影子在清晨和傍晚也是如此。影子的方向和长度随着太阳穿越天空而可预测地变化。这节经文直接提到影子，并邀人注意它们每日的几何。",
+      "classicalNote": "《Tafsir al-Samarqandi (Bahr al-Ulum)》对 13:15 的注释讨论了晨昏倾斜的影子。"
+    },
+    "physics-shade-from-what-was-made": {
+      "title": "来自被造之物的阴凉",
+      "explanation": "这节经文将来自被造之物的阴凉列在赐予人们的供给之中，与庇护所和衣物并列。阴凉在不透明物体阻挡直射阳光处形成，留下一个仅被散射光照亮的较凉区域。这一提及直接而务实，将光学与舒适和庇护联系起来。"
+    },
+    "physics-seven-under-shade": {
+      "title": "阴凉下的七种人",
+      "explanation": "这则圣训提到七种人，在没有阴凉唯有祂的阴凉之日得到遮蔽。阴凉是被屏蔽于直接辐射之外的区域，在炎热气候中它可能意味着安全而不仅仅是舒适。这一意象是对免于压倒性炎热和暴露的保护的反思。"
+    },
+    "physics-hearing-sight-hearts": {
+      "title": "被赐予的听觉、视觉与心",
+      "explanation": "这节经文说人们从母亲腹中出来时一无所知，然后被赐予听觉、视觉和心，以便他们感恩。视觉始于光到达视网膜并转化为大脑解读的神经信号。这节经文直接将感官称为出生后发育的恩赐。",
+      "classicalNote": "《Tafsir al-Qurtubi》对 16:78 的注释讨论了听觉、视觉和心的赐予。"
+    },
+    "physics-vision-cannot-perceive": {
+      "title": "视觉无法感知祂",
+      "explanation": "这节经文指出视觉无法感知安拉，而祂感知一切视觉。人类视觉局限于狭窄的波长带，以及向眼睛反射或发射光的物体。这节经文是对感知局限的反思，而不是光学的描述。"
+    },
+    "physics-two-eyes-and-fire": {
+      "title": "火不触及的两只眼睛",
+      "explanation": "这则圣训尊崇因畏惧安拉而流泪的眼睛和整夜守望的眼睛。泪液的产生保护并润滑角膜，而夜间警戒依赖暗适应的视杆细胞。这则传述被读作对眼睛用途的反思。"
+    },
+    "physics-fire-from-green-tree-again": {
+      "title": "从绿树点燃的火",
+      "explanation": "这节经文描述那位从绿树为人们造火的主，人们从中点火。木材储存光合作用捕获的化学能，燃烧将那能量以热和光释放。这节经文暗示燃料取自活的生长，作为反思而非化学来读。",
+      "classicalNote": "《Tafsir al-Qurtubi》对 36:80 的注释讨论了从绿树造出的火。"
+    },
+    "physics-kindled-fire-hearts": {
+      "title": "升至心上的点燃之火",
+      "explanation": "这些经文描述安拉点燃的火升至心上。通过传导、对流和辐射的热传递，正是火如此迅速伤害组织的原因。这一描述是道德警告，其意象借自人们熟知的火的强度。"
+    },
+    "physics-fire-one-of-seventy": {
+      "title": "人间的火，七十分之一",
+      "explanation": "这则圣训将人们点燃的火比作火狱之热的七十分之一。物理学中的温标量化一个系统比另一个热多少，尽管这里的比较是神学性的。这则传述被用作对热的相对强度的反思。"
+    },
+    "physics-hail-from-cloud-mountains": {
+      "title": "来自云山的冰雹",
+      "explanation": "这节经文描述云被驱赶并合并，雨涌出，冰雹从天空中的山上降下。冰雹在液滴冻结并在强上升气流中生长、然后作为冰落下时形成。这节经文直接将冰雹提为云过程的一部分。",
+      "classicalNote": "《Tafsir Ibn Kathir》对 24:43 的注释讨论了经文中描述的云、雨和冰雹。"
+    },
+    "physics-clouds-stirred-rain": {
+      "title": "风搅动云，雨落下",
+      "explanation": "这节经文描述风搅动云，云散布又破裂，雨从其中涌出。当空气冷却到露点时，水蒸气凝结成液滴，液滴生长直至落下。这一顺序是对雨形成可见阶段的直接提及。"
+    },
+    "physics-snow-and-hail-washing": {
+      "title": "以雪和冰雹之水洗涤",
+      "explanation": "这则圣训是一段祈祷，请求罪过以雪和冰雹之水被洗去。雪和冰雹是固态水，融化成液体，这是一种吸收潜热的相变。祈祷以最冷、感觉最纯净的水的形式作为洁净的意象。"
+    },
+    "physics-only-what-he-strives-for": {
+      "title": "只有他所奋斗的",
+      "explanation": "这节经文指出，人只有他所奋斗的。在物理学中，功是力使某物移动一段距离时传递的能量，因此结果需要输入。这一平行是对努力与结果的反思，而不是机械功的定义。",
+      "classicalNote": "《Tafsir al-Baghawi》对 99:7-9 的注释讨论了即使一粒原子重量的行为也被称量，这是奋斗被精确核算的伴随意象。"
+    },
+    "physics-eat-from-hands-work": {
+      "title": "吃自己双手劳动所得",
+      "explanation": "这则圣训称赞靠自己双手劳动挣得的食物，并指出大卫吃他体力劳动所得。人的劳动将食物中的代谢能转化为工具和材料中的机械能。这则传述是对生产性花费的能量的尊严的反思。"
+    },
+    "physics-strong-believer-energy": {
+      "title": "强壮的信士",
+      "explanation": "这则圣训称强壮的信士比弱的信士更好、更受喜爱，同时肯定两者都有善。力量是产生力并持续做功的能力，通过营养、休息和训练建立。这一教导被读作鼓励好好管理身体能量。"
+    },
+    "physics-lower-your-voice": {
+      "title": "降低你的声音",
+      "explanation": "这节经文建议行走适中、降低声音，称最刺耳的声音是驴的嘶叫。声音强度随距离减弱，随投入声音的能量增强，因此音量是一种有社会影响的选择。这节经文直接论及一个人说话应有多响。",
+      "classicalNote": "《Tafsir Ibn Ashur (al-Tahrir wa al-Tanwir)》对 31:19 的注释讨论了降低声音。"
+    },
+    "physics-voices-above-the-prophet": {
+      "title": "声音不要高过他的声音",
+      "explanation": "这些经文告诉信士不要将声音抬高到先知的声音之上，也不要像彼此喊叫那样喊叫。相互竞争的声波掩盖言语，背景音量升高时可懂度下降。这一指示是建立在听觉如何运作之上的直接礼仪。"
+    },
+    "physics-raise-voice-adhan": {
+      "title": "以宣礼提高你的声音",
+      "explanation": "这则圣训告诉荒野中的牧羊人以宣礼提高声音，因为一切听见它的都将为他作证。更响的呼唤传得更远，因为声音强度在不断扩大的球面上扩散。这则传述直接将发声努力与声音的到达范围联系起来。"
+    },
+    "physics-creatures-from-water": {
+      "title": "每种生物皆由水造",
+      "explanation": "这节经文说安拉由水创造了每种生物，有的以腹爬行，有的用两条腿，有的用四条腿。活的身体大多是被固体结构所容纳的液态水，是物质状态的醒目的混合。这节经文直接将水称为动物生命的起源。",
+      "classicalNote": "Ibn al-Jawzi 的《Zad al-Masir》对 24:45 的注释讨论了由水创造和生物的种类。"
+    },
+    "physics-foam-and-metal-scum": {
+      "title": "洪水上的泡沫，金属上的浮渣",
+      "explanation": "这节经文将真理与虚假比作消逝的泡沫和留在大地上对人们有益之物，并以熔炼金属作比喻。熔炼使矿石熔化，较轻的炉渣漂浮，可从较密的金属中去除。这一意象暗示液体混合物中按密度分离。"
+    },
+    "physics-clean-earth-and-water": {
+      "title": "无水时的洁净大地",
+      "explanation": "这则圣训称洁净的大地为找不到水的穆斯林的洁净剂，即使十年也是如此。干土是固体颗粒材料，与液态水非常不同，然而在无水可用时它能派上用场。这一规定是对在需要时以一种物质状态替代另一种的反思。"
+    },
+    "physics-not-an-atom-weight-escapes": {
+      "title": "一粒原子重量也逃不过祂",
+      "explanation": "这节经文指出，诸天或大地中即使一粒原子的重量也逃不过安拉，更小或更大的也一样。原子接近保持元素身份的最小单位，因此这一意象触及微小的极限。这节经文直接以最小的度量表达完全的知识。",
+      "classicalNote": "《Al-Tafsir al-Lughawi lil-Qur'an al-Karim》讨论了 34:3 中原子重量的措辞。"
+    },
+    "physics-atom-weight-recorded": {
+      "title": "清晰册簿中的一粒原子重量",
+      "explanation": "这节经文说没有行为，无论多小，能逃过记录，即使大地或天上的一粒原子重量。测量科学同样将检测极限推得越来越小，从克到单个粒子。这节经文是对最小重量被核算的直接提及。"
+    },
+    "physics-mustard-seed-weight": {
+      "title": "一粒芥子重量的信仰",
+      "explanation": "这则圣训谈到一粒芥子重量的傲慢阻挡乐园，一粒芥子重量的信仰阻挡火狱。一粒芥子只重几毫克，接近日常天平的极限。这一意象反思最小的可测量之量如何仍然重要。"
+    },
+    "chemistry-pure-water-sent-down": {
+      "title": "从天空降下的纯水",
+      "explanation": "这节经文描述风为喜讯，纯水从天空降下，使死地复苏并供饮用。雨水天然含溶解盐低，因为蒸发将矿物质留下。这节经文直接称那水为纯净，并将其与复苏生命联系起来。",
+      "classicalNote": "al-Zamakhshari 的《Tafsir al-Kashshaf》对 25:48 的注释讨论了降下的纯水。"
+    },
+    "chemistry-water-you-drink": {
+      "title": "你们喝的水",
+      "explanation": "这些经文问人们是否考虑过他们喝的水、谁将它降下、它是否可能被变苦。饮用水质量取决于以百万分之几测量的溶解盐和污染物。这些问题邀人反思一种通常被视为理所当然的日常物质。"
+    },
+    "chemistry-sea-water-pure": {
+      "title": "海水是洁净的",
+      "explanation": "这则圣训回答淡水不足的水手，宣布海水洁净，其死肉合法。海水是约百分之三点五溶解盐的盐溶液，然而它仍是可用于洗涤的水。这一规定直接论及咸水的性质。"
+    },
+    "chemistry-two-seas-barrier-rahman": {
+      "title": "两海相遇，其间有屏障",
+      "explanation": "这些经文描述两片海相遇，其间有屏障，二者都不逾越。淡水与咸水相遇处，盐度造成的密度差异可使水层部分分离。这节经文直接提到相遇和屏障，这里阅读时不夸大其机制。",
+      "classicalNote": "Muhammad Izza Darwaza 的《Al-Tafsir al-Hadith》讨论了 55:19-20 的两海与屏障。"
+    },
+    "chemistry-two-seas-fresh-and-salt": {
+      "title": "一片可口，一片咸苦",
+      "explanation": "这节经文对比两片海，一片淡而可口，另一片咸而苦，各自提供食物和饰品。盐度是溶解盐的浓度，它决定水是否可饮用。这节经文直接以味道区分水，而味道追踪溶解含量。"
+    },
+    "chemistry-salt-dissolved-in-water": {
+      "title": "如盐溶于水",
+      "explanation": "这则圣训警告，图谋麦地那的人将被溶解，如盐溶于水。盐溶解时，水分子将钠离子和氯离子拉开进入溶液。这一比喻暗示完全分散的熟悉化学过程。"
+    },
+    "chemistry-water-into-springs": {
+      "title": "降下的水，被引向泉水",
+      "explanation": "这节经文描述水从天空降下，被引向大地中的泉水，然后长出颜色各异的作物。雨渗入土壤和岩石，溶解矿物质，成为地下水，后来在泉水处涌出。这节经文直接追踪水从天空到泉水再到植物。",
+      "classicalNote": "《Tafsir al-Qurtubi》对 39:21 的注释讨论了被引向大地中泉水的水。"
+    },
+    "chemistry-water-in-measure": {
+      "title": "按量降下的水",
+      "explanation": "这节经文说水按量从天空降下并安顿在大地中，祂有能力将它带走。含水层储存渗入的雨，其水位随补给和抽取升降。这一措辞直接提到有量的供给和地下储存。"
+    },
+    "chemistry-fruitful-rain": {
+      "title": "强劲而丰饶的雨",
+      "explanation": "这则圣训记录了看见雨时所作的祈祷，请求它强劲而丰饶。雨完成水循环的大气一段，将蒸发的水返回土壤和溪流。这一祈祷是对雨作为供给而非仅仅天气的反思。"
+    },
+    "chemistry-iron-blocks-copper": {
+      "title": "铁块与熔铜",
+      "explanation": "这节经文描述铁块在两山之间被整平，吹至成为火，然后熔铜浇在上面。加热铁并浇熔铜是可辨认的金属加工，利用温度连接和密封屏障。这节经文直接提到两种金属和加热过程。",
+      "classicalNote": "《Tafsir al-Baydawi》对 34:10-11 的注释讨论了为大卫软化的铁和铠甲的制作。"
+    },
+    "chemistry-iron-softened-armour": {
+      "title": "软化的铁，量定的铠甲",
+      "explanation": "这些经文说铁为大卫被软化，他被告知制作完整的铠甲并仔细量定环扣。铁加热时变得可加工，锁子甲逐环平衡防护与重量。这段经文直接将冶金与仔细测量结合。"
+    },
+    "chemistry-even-an-iron-ring": {
+      "title": "哪怕一枚铁戒指",
+      "explanation": "这则圣训告诉一个寻求婚姻的人要给予某物，哪怕一枚铁戒指，尽管他并不拥有。铁是常见而有用的金属，远比金银便宜却耐用。这一交换反映了人们赋予简单金属物品的日常价值。"
+    },
+    "chemistry-extract-of-clay": {
+      "title": "由黏土的精华创造",
+      "explanation": "这节经文说人是由黏土的精华创造的。黏土矿物是岩石风化形成的细硅酸盐颗粒，在其层状结构中保持水和营养。这节经文直接将黏土称为人类创造的起始材料。",
+      "classicalNote": "《Tafsir al-Baydawi》对 23:12 的注释讨论了由黏土精华的创造。"
+    },
+    "chemistry-clay-like-pottery": {
+      "title": "如陶器般的黏土",
+      "explanation": "这节经文说人是由如陶器般的黏土创造的。湿黏土可塑可模，烧制时随着硅酸盐结构改变而永久硬化。这一比较直接唤起一种用手塑形、用热定型的材料。"
+    },
+    "chemistry-handful-of-earth": {
+      "title": "取自整个大地的一把",
+      "explanation": "这则圣训说阿丹是由取自整个大地的一把创造的，因此他的子孙以大地的颜色和性情而来。土壤颜色反映其矿物质含量，从富含铁的红色到浅色沙和深色有机物。这则传述是对人类多样性映照大地材料的反思。"
+    },
+    "chemistry-fuel-men-and-stones": {
+      "title": "以人与石头为燃料",
+      "explanation": "这节经文警告一团以人和石头为燃料的火，为不信者准备。燃烧需要燃料、氧气和热，富含碳的材料通过与氧气反应而燃烧。这一警告使用听者从日常火中熟知的燃料意象。",
+      "classicalNote": "《Tafsir al-Samarqandi (Bahr al-Ulum)》对 2:24 的注释讨论了以人和石头为燃料的火。"
+    },
+    "chemistry-fire-fuel-again": {
+      "title": "使你们自己免于火",
+      "explanation": "这节经文命令信士使自己和家人免于一团以人和石头为燃料的火。火只有在燃料尚存时才持续，这正是燃料供给决定其持续时间的原因。这一意象是建立在日常燃烧经验上的道德反思。"
+    },
+    "chemistry-bundle-of-firewood": {
+      "title": "背上的一捆柴",
+      "explanation": "这则圣训称赞背一捆木柴去卖胜过向人乞讨。木柴是储存的化学能，主要是纤维素碳化合物，燃烧时释放热。这一教导赋予收集和交易基本可燃燃料以尊严。"
+    },
+    "chemistry-grapes-intoxicant-provision": {
+      "title": "从葡萄，醉物与美好供给",
+      "explanation": "这节经文提到枣椰和葡萄的果实，人们从中取醉物和美好供给。酵母发酵葡萄糖产生乙醇，而同一果实鲜吃是简单的营养。这节经文直接将发酵产物与有益产物区分。",
+      "classicalNote": "《Al-Tafsir al-Wasit (Majma' al-Buhuth)》对 16:67 的注释讨论了来自枣和葡萄的醉物与美好供给。"
+    },
+    "chemistry-nabidh-not-mixed": {
+      "title": "不用两种果实混合的纳比兹",
+      "explanation": "这则圣训禁止将鲜枣与葡萄混合、或未熟枣与熟枣混合来制备纳比兹。混合糖发酵更快、更不可预测，在被注意到之前就提高酒精含量。这一规则直接管辖一种发酵做法及其风险。"
+    },
+    "chemistry-wine-not-made-vinegar": {
+      "title": "酒不制成醋",
+      "explanation": "这则圣训拒绝允许将继承的酒制成醋，反而命令将其倒掉。醋在醋酸菌将乙醇氧化为乙酸时形成，这是第二步发酵。这一规定直接论及那一转化并堵住漏洞。"
+    },
+    "chemistry-decayed-bones": {
+      "title": "谁使腐朽的骨骼复苏",
+      "explanation": "这些经文回答那问谁能使腐朽的骨骼复苏的人，指向最初创造它们的主。骨骼随着微生物和氧化随时间分解胶原和矿物质而腐朽。这一对话是对腐朽与再创造的反思，而不是化学主张。",
+      "classicalNote": "《Tafsir al-Qurtubi》对 36:78-79 的注释讨论了腐朽的骨骼及其复苏。"
+    },
+    "chemistry-rust-upon-hearts": {
+      "title": "他们心上的锈",
+      "explanation": "这节经文说人们所赚取的已如锈般覆盖他们的心。锈是铁、水和氧气反应时形成的氧化铁，逐渐侵蚀金属。这一意象反思重复的行为如何涂覆并腐蚀内在的回应力。"
+    },
+    "chemistry-meat-would-not-decay": {
+      "title": "肉本不会腐朽",
+      "explanation": "这则圣训说，若不是以色列的子孙，肉本不会腐朽。储存的肉随着细菌繁殖和脂肪氧化而变质，尤其在没有冷藏或盐腌时。这则传述暗示腐朽是食物储存的熟悉问题。"
+    },
+    "chemistry-wash-for-prayer": {
+      "title": "洗手、脸与脚",
+      "explanation": "这节经文命令起身礼拜时洗脸和手、抹头和脚，无水时用干洗。洗涤去除触摸食物和脸的皮肤表面的污垢和微生物。这节经文直接规定一种可重复的卫生常规。",
+      "classicalNote": "《Tafsir al-Razi (Mafatih al-Ghayb)》对 74:4 的注释讨论了洁净衣物，这是伴随的洁净命令。"
+    },
+    "chemistry-wash-hand-on-waking": {
+      "title": "醒来时洗手",
+      "explanation": "这则圣训告诉从睡眠中醒来的人，在洗手三次之前不要将手浸入小净水中。手在夜间不知不觉沾上微生物和污垢，共享的水传播污染。这一指示直接保护共同的水器。"
+    },
+    "chemistry-stagnant-water": {
+      "title": "不要在静水中小便",
+      "explanation": "这则圣训禁止在静水中小便然后在其中洗涤。静水稀释废物很差，因此病原体和氨在人们后来洗涤之处浓缩。这一禁令直接保护共享水免于污染。"
+    },
+    "chemistry-cattle-lesson-milk": {
+      "title": "牲畜中的教训，可饮的乳汁",
+      "explanation": "这节经文指出牲畜中有教训，人们从其腹中喝乳汁并获得许多益处。乳腺从血液携带的营养合成乳汁，为幼崽包装脂肪、蛋白质和乳糖。这节经文直接将乳汁称为取自牲畜的益处。",
+      "classicalNote": "《Tafsir al-Baydawi》对 23:21 的注释讨论了牲畜中的教训和它们给予的乳汁。"
+    },
+    "chemistry-mothers-who-nursed": {
+      "title": "哺育过你们的母亲",
+      "explanation": "这节经文将哺育过孩子的母亲列入禁止通婚者之中，使乳亲关系成为被承认的纽带。人乳携带为婴儿调适的抗体和营养，塑造早期免疫。这节经文直接将哺乳视为创造关系的行为。"
+    },
+    "chemistry-milk-has-fat": {
+      "title": "它有脂肪",
+      "explanation": "这则圣训记录先知喝乳、漱口并说它有脂肪。乳脂肪球涂覆口腔，这正是喝后漱口感觉清爽的原因。这一说法直接观察了乳汁的基本生化性质。"
+    },
+    "chemistry-rivers-of-honey": {
+      "title": "纯净蜂蜜之河",
+      "explanation": "这节经文描述乐园有水、乳、酒和纯净蜂蜜之河。蜂蜜是浓缩糖溶液，其低水分活度能抵抗变质多年。这节经文直接将蜂蜜列入最纯净的供给之中。",
+      "classicalNote": "Muhammad al-Hilal 的《Tafsir al-Qur'an al-Thari al-Jami'》讨论了 16:68-69 的蜂蜜段落。"
+    },
+    "chemistry-loved-sweet-and-honey": {
+      "title": "他喜爱甜食与蜂蜜",
+      "explanation": "这则圣训说先知喜爱甜的可食物和蜂蜜。甜味标志着能量密集的糖，蜂蜜以现成形式提供葡萄糖和果糖。这则传述是对味道与营养的简单反思。"
+    },
+    "chemistry-honey-eaten-not-stored": {
+      "title": "蜂蜜被吃掉，不储存",
+      "explanation": "这则圣训回忆在征战中获得的蜂蜜和葡萄被吃掉，而不是作为战利品储存。蜂蜜保存良好，因为其糖紧紧结合水，然而新鲜食物趁还有时就被吃掉。这则传述反映了对一种甜而能量丰富的食物的务实处理。"
+    },
+    "chemistry-olive-tree-oil": {
+      "title": "产油与佐料的树",
+      "explanation": "这节经文描述一棵从西奈山长出的树，为食用者产油和佐料。橄榄油富含从果肉压榨的单不饱和脂肪。这节经文直接将油称为树给食用者的礼物。",
+      "classicalNote": "《Tafsir al-Baydawi》对 23:20 的注释讨论了橄榄树、其油和佐料。"
+    },
+    "chemistry-fig-and-olive": {
+      "title": "以无花果与橄榄起誓",
+      "explanation": "这节经文以无花果和橄榄的誓言开篇。橄榄在果肉中以油储存能量，不像大多数以糖储存的果实。这一誓言直接尊崇一种以脂质含量定义的果实。"
+    },
+    "chemistry-season-with-olive-oil": {
+      "title": "以橄榄油调味食物",
+      "explanation": "这则圣训告诉人们以橄榄油调味食物并以之涂抹自己，因为它来自一棵受祝福的树。油携带脂溶性风味，并通过减少水分流失使皮肤柔软。这一指示直接推荐一种脂质用于厨房和身体。"
+    },
+    "maths-counted-everything-number": {
+      "title": "祂以数目数清万物",
+      "explanation": "这节经文说安拉涵盖他们身边的一切，并以数目数清万物。计数为每件物品分配唯一数字，这是算术和记录保存的基础。这节经文直接以计数表达完全的知识。",
+      "classicalNote": "《Tafsir al-Razi (Mafatih al-Ghayb)》对 72:28 的注释讨论了万物以数目被数清。"
+    },
+    "maths-ninety-nine-names": {
+      "title": "九十九个名字，一百减一",
+      "explanation": "这则圣训将安拉的名字数作九十九，一百减一，并喜爱奇数。将一个数表达为比整百少一，是用言语表达的早期位值思维。这则传述直接把玩计数与奇偶。"
+    },
+    "maths-thirty-three-times": {
+      "title": "礼拜后三十三次",
+      "explanation": "这则圣训规定礼拜后将赞颂、赞美和颂扬安拉各三十三次。三组三十三构成九十九，一个通过重复达到的计数总数。这一修习直接训练礼拜中的仔细计数。"
+    },
+    "maths-third-half-two-thirds-night": {
+      "title": "夜的三分之二、一半与三分之一",
+      "explanation": "这节经文将夜间礼拜量作近三分之二、一半或三分之一的夜，并指出安拉量度夜与昼。整体的分数使人们在确切时辰未知时公平分享时间。这节经文直接使用夜的分数部分。",
+      "classicalNote": "《Tafsir al-Baghawi》对 73:20 的注释讨论了夜的量定分数。"
+    },
+    "maths-tenth-and-half-tenth": {
+      "title": "十分之一与十分之一的一半",
+      "explanation": "这则圣训将作物天课定为雨浇时十分之一，努力灌溉时十分之一的一半。将分数减半得到二十分之一，因此税率随浇水成本调整。这一规定直接将比应用于农业产量。"
+    },
+    "maths-one-third-bequest": {
+      "title": "三分之一，而三分之一已很多",
+      "explanation": "这则圣训拒绝遗赠一个人的全部或一半财富，允许三分之一，并称三分之一已很多。分数限制慷慨，使继承人保留明确的多数份额。这一对话直接协商整个遗产的部分。"
+    },
+    "maths-kalala-sister-half": {
+      "title": "卡拉拉情形，姐妹得一半",
+      "explanation": "这节经文裁定卡拉拉：当一个男人无子而死、姐妹从他继承时，给予姐妹一半。遗产分配是应用代数，分配必须总和为整个遗产的分数份额。这节经文直接为明确的家庭情形指定份额。",
+      "classicalNote": "Nawawi al-Jawi 的《Marah Labid》对 4:176 的注释讨论了卡拉拉裁定及其份额。"
+    },
+    "maths-share-for-men-and-women": {
+      "title": "男人有份额，女人有份额",
+      "explanation": "这节经文为男人分配份额、为女人分配份额，取自父母和亲属留下的，无论少或多。固定份额系统将亲属关系转化为可计算的遗产部分。这节经文在计算数额之前直接确立权利。"
+    },
+    "maths-give-shares-to-entitled": {
+      "title": "将份额给予应得者",
+      "explanation": "这则圣训命令将规定的份额给予应得者，余下的给最近的男性亲属。解决遗产意味着先满足固定分数，然后分配余数。这一指示直接规定计算的步骤。"
+    },
+    "maths-proportioned-justly": {
+      "title": "创造、塑造与配比",
+      "explanation": "这些经文描述那位创造、塑造并配比人的主，以祂意欲的任何形式。比例是各部分和谐的比，是解剖学和设计的核心。这一措辞直接将均衡的塑造称为创造行为。",
+      "classicalNote": "《Tafsir al-Baydawi》对 87:2-3 的注释讨论了创造、配比与指引。"
+    },
+    "maths-no-inconsistency-creation": {
+      "title": "创造中无不一致",
+      "explanation": "这节经文挑战观看者在至仁主的创造中再次寻找任何缺陷或不一致。对称和规律比例是眼睛检测秩序和发现缺陷的方式。这节经文暗示一个其结构经得起反复检查的宇宙。"
+    },
+    "maths-straighten-your-rows": {
+      "title": "整直你们的行列",
+      "explanation": "这则圣训命令整直礼拜行列，警告礼拜者之间的无序。直行将肩膀和脚对齐在共同的线上，是一种简单的几何秩序。这一命令是对对齐产生团结的反思。"
+    },
+    "maths-moon-stages-reckoning": {
+      "title": "为计算年岁而设阶段的月亮",
+      "explanation": "这节经文说太阳被造为光辉、月亮为光，并定下阶段，以便人们知道年数和计算。月相追踪每个月中太阳—地球—月亮角度的变化。这节经文直接将天体几何与历法计算联系起来。",
+      "classicalNote": "Ibn Kathir 的《Al-Bidaya wa al-Nihaya》讨论了 10:5 的太阳、月亮与计算。"
+    },
+    "maths-moon-mansions-old-branch": {
+      "title": "月亮的宿",
+      "explanation": "这节经文说为月亮定下了宿，直到它如古老的弯枝般返回。新月形状是阳光照射从地球看到的球体的几何。这节经文直接描绘月亮变细的阶段。"
+    },
+    "maths-eclipse-not-for-death": {
+      "title": "日月食是迹象，不是凶兆",
+      "explanation": "这则圣训说太阳和月亮不会因任何人的死亡或生命而食，而是安拉的迹象。日月食在太阳、地球和月亮对齐时发生，是一种可预测的几何事件。这一教导将天体力学与迷信分开。"
+    },
+    "maths-full-measure-straight-balance": {
+      "title": "足量，以直天平称量",
+      "explanation": "这节经文命令足量并以直天平称量，称它在结果上更好、更公平。测量标准使贸易可重复，因为双方都能核实数量。这节经文直接将诚实与校准仪器结合。",
+      "classicalNote": "Wahba al-Zuhayli 的《Al-Tafsir al-Wasit》对 17:35 的注释讨论了足量与直天平。"
+    },
+    "maths-measure-your-food": {
+      "title": "量度你们的食物",
+      "explanation": "这则圣训说要量度食物，并将在其中得福。量度将模糊的堆转化为已知数量，用于计划、储存和分享。这一简短指示直接推荐家庭中的量化。"
+    },
+    "maths-span-of-land": {
+      "title": "被不义取走的一拃土地",
+      "explanation": "这则圣训警告，谁不义地取走一拃土地，将在脖子上背负七层大地。一拃是基于身体的单位，沿边界乘倍时小的边界移动会窃取真实面积。这一警告反思最小尺度上的测绘诚实。"
+    },
+    "maths-crescents-measures-time": {
+      "title": "新月是时间的量度",
+      "explanation": "这节经文说新月是人们和朝觐的时间量度。阴历月在约二十九天半内跟随月相，相对于阳历年漂移。这节经文直接赋予新月历法功能。",
+      "classicalNote": "《Tafsir al-Qasimi (Mahasin al-Ta'wil)》对 2:189 的注释讨论了新月作为时间的量度。"
+    },
+    "maths-month-twenty-nine": {
+      "title": "月份是二十九天",
+      "explanation": "这则圣训指出在手头情形中月份是二十九天，在二十九和三十交替的历法内。因为真实的朔望月是分数，整天月份必须交替以保持对齐。这则传述直接反映那一取整问题。"
+    },
+    "maths-prayer-sun-decline-dawn": {
+      "title": "从太阳偏西到黎明的礼拜",
+      "explanation": "这节经文确立从太阳偏西到夜幕的礼拜，以及黎明诵读。礼拜时间由太阳高度定义，将天空变成每日时钟。这节经文直接将崇拜间隔锚定在太阳位置上。",
+      "classicalNote": "《Tafsir al-Samarqandi (Bahr al-Ulum)》对 17:78 的注释讨论了从太阳偏西起的礼拜时间。"
+    },
+    "maths-ends-of-the-day": {
+      "title": "白天两端的礼拜",
+      "explanation": "这节经文命令在白天两端和夜的临近时礼拜。以可观察的光变化划分白天是最古老的计时形式。这节经文直接围绕其边界组织白天。"
+    },
+    "maths-prayer-on-time": {
+      "title": "按时完成的礼拜",
+      "explanation": "这则圣训将按时完成的礼拜称为最受喜爱的行为，在孝敬父母和奋斗之前。固定的每日约会需要从影子和光估计间隔。这一排序直接珍视太阳时间表内的守时。"
+    },
+    "maths-alternation-night-day": {
+      "title": "昼夜交替",
+      "explanation": "这节经文称诸天与大地的创造和昼夜交替为有理解力之人的迹象。昼夜形成由地球自转驱动的周期循环。这节经文直接邀人反思那重复的模式。",
+      "classicalNote": "《Tafsir al-Qasimi (Mahasin al-Ta'wil)》对 3:190 的注释讨论了昼夜交替。"
+    },
+    "maths-deeds-monday-thursday": {
+      "title": "周一与周四呈上的行为",
+      "explanation": "这则圣训说行为在周一和周四呈上，先知喜爱他的行为在斋戒时呈上。每周循环在更长的时间段内提供定期检查点。这则传述反思历法中内置的节奏与回顾。"
+    },
+    "maths-angels-night-and-day": {
+      "title": "夜与昼的天使在黎明相遇",
+      "explanation": "这则圣训描述夜的天使和昼的天使在黎明礼拜时相遇。黎明是每日循环从黑暗交接到光明的阶段边界。这一意象反思重复周期内的过渡。"
+    },
+    "maths-bring-your-proof": {
+      "title": "拿出你们的证据，若你们诚实",
+      "explanation": "这节经文以要求提出者拿出证据来回应独占乐园的主张。逻辑要求主张携带与其强度相称的证据。这节经文直接示范论证中的举证责任。",
+      "classicalNote": "Muhammad al-Hilal 的《Tafsir al-Qur'an al-Thari al-Jami'》讨论了 2:111 中对证据的要求。"
+    },
+    "maths-bring-proof-again": {
+      "title": "拿出你们的证据",
+      "explanation": "这节经文问谁开始创造并重复它、谁从天空和大地供给，然后要求主张者拿出证据。健全推理以可观察的起源和供给检验主张。重复的要求直接教授证据标准。"
+    },
+    "maths-proof-on-claimant": {
+      "title": "证据在主张者，誓言在否认者",
+      "explanation": "这则圣训将证据分配给主张者，将誓言分配给被主张者。分配责任在证据不完整时决定案件，这是不确定性下推理的核心问题。这一规则直接构建纠纷如何解决。"
+    },
+    "maths-two-just-witnesses-divorce": {
+      "title": "两名公正证人",
+      "explanation": "这节经文指示在等待期结束保留或分开妻子时召集两名公正证人。独立证人相互印证，减少一个记忆或偏见决定的机会。这节经文直接将印证建入家庭法。",
+      "classicalNote": "al-Bayhaqi 收集的《Ahkam al-Qur'an lil-Shafi'i》讨论了 65:2 的两名证人。"
+    },
+    "maths-four-witnesses-accusation": {
+      "title": "需要四名证人",
+      "explanation": "这节经文对针对贞洁妇女的指控要求四名证人，并惩罚无法提供证人的指控者。增加独立报告的数量大幅降低假阳性。这节经文直接为严重指控设定高印证门槛。"
+    },
+    "maths-false-witness-great-sin": {
+      "title": "伪证在最大罪之列",
+      "explanation": "这则圣训将作伪证列入最大的大罪之中，重复警告以强调。当证人说谎时印证系统失效，因此诚信与数量同样至关重要。这一教导直接保护证据过程。"
+    },
+    "maths-verify-the-news": {
+      "title": "核实来自不可靠来源的消息",
+      "explanation": "这节经文命令核实作恶者带来的消息，以免人们在无知中伤害他人并后悔。行动前核查来源是基本的不确定性管理。这节经文直接教授判断前核实。",
+      "classicalNote": "Ibn al-Jawzi 的《Zad al-Masir》对 49:6 的注释讨论了行动前核实消息。"
+    },
+    "maths-leave-what-doubts": {
+      "title": "离开使你怀疑的",
+      "explanation": "这则圣训建议离开使你怀疑的，转向不使你怀疑的。当概率不明确时，选择更安全的选项限制下行风险。这一劝告是对不确定性下决策的反思。"
+    },
+    "maths-doubtful-matters-between": {
+      "title": "清晰界限之间的可疑事项",
+      "explanation": "这则圣训描述清晰的合法与非法事项，其间有许多人不知道的可疑事项。边界情形是分类最难、谨慎最有回报之处。这一意象反思在不确定边缘附近防范错误。"
+    },
+    "biology-embryology-hajj-stages": {
+      "title": "分阶段创造，《朝觐章》",
+      "explanation": "这些经文列出人类创造历经尘土、一滴、附着形态和一团，已成形与未成形，然后出生和衰老。胚胎学也将发育描述为有序的阶段顺序，尽管以经文不使用的细胞和分子术语。本条是以古典注释框架阅读的清晰暗示，而不是宣称经文教授现代胚胎学。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Qur'an wa I'jazuhu al-Ilmi》——Muhammad Isma'il Ibrahim，第 1 卷第 107 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-embryology-ghafir-stages": {
+      "title": "从尘土到童年",
+      "explanation": "这节经文追踪一个人的一生：从尘土和一滴，历经附着形态，到长大成人并衰老的孩子。发育生物学同样将生命周期视为从受精到衰老的连续阶段。相似之处在于分阶段推进，而其措辞属于它自己的七世纪习语。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 24 卷第 111 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-bones-revived-yasin": {
+      "title": "谁使腐朽的骨骼复苏",
+      "explanation": "这段经文以指向最初创造它们的主来回答关于腐朽骨骼的问题。骨骼是活组织，不断被成骨细胞和破骨细胞重塑，因此骨架从来不只是惰性的石头。这一联系是对骨骼作为被造的活结构的反思，而不是骨学课。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qurtubi = al-Jami' li-Ahkam al-Qur'an》——al-Qurtubi，第 15 卷第 58 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-bones-clothed-baqarah": {
+      "title": "骨骼被举起并覆以血肉",
+      "explanation": "在这则记述中，散落的骨骼被举起，然后覆以血肉，作为复苏的迹象。解剖学在生命中展现同样的配对，因为肌肉附着于骨骼并如杠杆系统般移动它们。这里将这节经文读作对骨骼与肌肉伙伴关系的反思，而不是解剖学文本。"
+    },
+    "biology-seven-bones-prostration": {
+      "title": "以七块骨叩拜",
+      "explanation": "这则传述提到叩拜时使用的七块骨或骨性点，包括前额、双手、双膝和双脚。生物力学表明，将荷载分散到多个接触点能稳定姿势并分担压力。这则圣训是对崇拜中具名身体部位的直接提及，而不是关于骨骼科学的主张。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "biology-hearing-sight-hearts-nahl": {
+      "title": "出生时的听觉、视觉与心",
+      "explanation": "这节经文说人从母亲腹中出来时一无所知，然后被赐予听觉、视觉和心。新生儿确实以未成熟的感官开始，通过经验校准，而听觉在出生前已能回应。这节经文直接将感官称为为感恩和学习而赐的恩赐。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Khazin Lubab al-Ta'wil fi Ma'ani al-Tanzil》——al-Khazin，第 3 卷第 91 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-skins-testify-fussilat": {
+      "title": "作证的皮肤",
+      "explanation": "这些经文描绘听觉、视觉和皮肤为一个人所做的作证。皮肤密集布满触觉、压力、温度和疼痛感受器，因此不断记录与世界的接触。法庭场景是末世论的，皮肤的感官丰富性是一种暗示，而不是生理学讲座。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Durus lil-Shaykh Abd Allah al-Jalali》——Abd Allah al-Jalali，第 56 卷第 10 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-breathed-hearing-sight-sajdah": {
+      "title": "被塑造，然后听觉与视觉",
+      "explanation": "这节经文描述人被配比、被赐予灵，并被授予听觉、视觉和心。在发育中，感官器官形成较早，而其皮层加工在出生后数年间成熟。这一顺序邀人反思逐渐成熟，而不被读作发育时间表。"
+    },
+    "biology-jugular-vein-qaf": {
+      "title": "比颈静脉更近",
+      "explanation": "这节经文以颈静脉作为极度接近、以及知晓灵魂所低语的意象。颈内静脉将血液从大脑排出，在颈部靠近颈动脉运行。这一意象是神学性的，一个真实的解剖地标赋予它力量。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Liqa' al-Bab al-Maftuh》——Ibn Uthaymin，第 134 卷第 4 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-hearts-that-reason-hajj": {
+      "title": "能推理的心",
+      "explanation": "这节经文问人们是否有能推理的心和能听的耳朵，并补充说盲目可以是胸中之心的盲目。现代神经科学将推理定位在大脑，而心脏的节律仍对情绪和压力作出反应。本条保留古典的道德含义，仅将生理学视为反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qurtubi = al-Jami' li-Ahkam al-Qur'an》——al-Qurtubi，第 12 卷第 76 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-heart-lump-of-flesh": {
+      "title": "身体中的一块肉",
+      "explanation": "这则圣训说身体中有一块肉，它的健全使整个身体健全，并指出它就是心。心脏病学同样将心脏视为中央泵，其衰竭影响每个器官系统。关于合法与可疑事项的道德要点仍是首要的，解剖学是其载体。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-pairs-dhariyat": {
+      "title": "成对创造",
+      "explanation": "这节经文指出，万物都被成对创造，以便人们反思。有性生殖、DNA 中互补链的配对和成对器官都是真实模式，尽管经文没有指明任何一种机制。这是对成对作为迹象的直接提及，而不是遗传学主张。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 27 卷第 19 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-pairs-shura": {
+      "title": "人类与牲畜中的成对",
+      "explanation": "这节经文谈到从你们自身和牲畜中造的配偶，通过它们后代得以繁衍。哺乳动物的生殖依赖互补的雄性和雌性配子及生殖系统。这节经文以平实的语言直接将成对与生育联系起来。"
+    },
+    "biology-fruit-pairs-rad": {
+      "title": "每种果实的两种",
+      "explanation": "这节经文描述大地被展开，有山岳、河流和每种果实的两种，夜覆盖昼。许多植物开雄花和雌花，或需要在相容个体之间异花授粉才能结果。成对的语言是一种与植物生殖相符的暗示，而不描述其机制。"
+    },
+    "biology-call-by-fathers-ahzab": {
+      "title": "以他们父亲的名字称呼他们",
+      "explanation": "这些经文指示收养的孩子应以他们父亲的名字称呼，作为更公正的做法。了解生物学亲子关系如今对病史和遗传风险很重要，与这里的法律裁定完全无关。本条是对血统与身份的反思，而不是遗传理论的论述。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 21 卷第 152 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-peoples-tribes-hujurat": {
+      "title": "民族与部落，以便彼此认识",
+      "explanation": "这节经文说人类被造为民族和部落，以便他们彼此认识，尊荣与敬畏相连。群体遗传学表明，人类群体主要在等位基因频率上不同，同时共享其 DNA 的绝大部分。这节经文相互认识的伦理作为反思，与那一发现相得益彰。"
+    },
+    "biology-resemblance-parents": {
+      "title": "与父母的相似",
+      "explanation": "这则传述以它那个时代的语言，将孩子的相似与父母中哪一方的液体占优势联系起来。孩子确实像父母，因为他们从每位父母继承一半核 DNA，显性和隐性性状塑造结果。所描述的机制是前现代的，因此本条是关于相似的暗示，而不是遗传学。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "biology-fluid-backbone-ribs-tariq": {
+      "title": "由液体创造",
+      "explanation": "这些经文以古典措辞描述人由从脊柱与肋骨之间涌出的喷涌液体创造。胚胎学追踪性腺在肾脏附近发育然后下降，这正是注释家仔细讨论这一措辞的原因。本条诚实地呈现古典讨论，不宣称现代解剖描述。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 5 卷第 303 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-mixed-drop-insan": {
+      "title": "混合的一滴，能听能看",
+      "explanation": "这节经文描述人由混合的一滴创造，然后被造得能听能看，并被指明道路。受精确实将两个配子的遗传物质结合成一个发育出感官系统的细胞。混合一滴的意象是一种暗示，以古典框架阅读，而不是细胞生物学。"
+    },
+    "biology-angel-in-womb": {
+      "title": "子宫中被指派的天使",
+      "explanation": "这则传述描述子宫中的阶段被宣布为一滴、附着形态和一团，然后孩子的性别、供给和寿命被写定。它反映了神圣命定下有序发育的古典图景。本条将其视为对发育的神学反思，而不是临床记述。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-grain-splits-anam": {
+      "title": "谷粒与种子的劈开者",
+      "explanation": "这节经文称安拉为谷粒和枣核的劈开者，使活者从死者中出来。发芽确实始于种皮劈开、胚根伸出，由储存的储备供能。这一意象与每块播种田地中可观察的时刻相符。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Kashshaf - Wa ma'ahu al-Intisaf wa Mashahid al-Insaf wa al-Kafi al-Shaf》——al-Zamakhshari，第 2 卷第 47 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-grain-seven-ears-baqarah": {
+      "title": "一粒谷，七个穗",
+      "explanation": "施舍的比喻将其比作一粒谷长出七个穗，每个穗结一百粒谷。一粒小麦可以分蘖成数根茎，每根茎有一个多粒的穗，使种子成倍增加。数字服务于比喻，而它们描绘的倍增是真实的农业。"
+    },
+    "biology-planting-charity": {
+      "title": "喂养他人的种植",
+      "explanation": "这则圣训将一个人种植或播种、鸟、动物或人从中取食计为施舍。植物位于食物网的底部，将阳光转化为几乎所有其他生物的食物。本条是对那种依赖和对管理职责的反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-winds-pollinating-hijr": {
+      "title": "作为传粉者被派的风",
+      "explanation": "这节经文说风作为传粉媒介被派，然后水从天空降下供人饮用。风确实为草类、谷物和许多树木携带花粉，也移动带来雨的云。古典注释家讨论了该词的传粉含义，因此这是清晰的暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Adwa' al-Bayan fi Idah al-Qur'an bi-al-Qur'an》——Muhammad al-Amin al-Shinqiti，第 2 卷第 267 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-fruit-anam-99": {
+      "title": "绿意、谷物与果实",
+      "explanation": "这节经文从雨转到绿意、堆叠的谷物、枣椰、葡萄、橄榄和石榴，邀人观看果实成熟。果实发育跟随授粉和受精，之后子房壁和种子一起成熟。这节经文直接列举那可见的顺序。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Samarqandi = Bahr al-Ulum》——Abu al-Layth al-Samarqandi，第 1 卷第 471 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-pollinated-palms": {
+      "title": "出售已授粉的枣椰",
+      "explanation": "这则传述裁定枣椰在授粉后出售时果实归谁所有。枣椰是雌雄异株的，因此种植者为雌树人工授粉以确保收成，正是该裁定所预设的做法。这是对先知之城应用授粉知识的直接证据。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "biology-green-tree-fire-yasin": {
+      "title": "从绿树取火",
+      "explanation": "这节经文指出从绿树点燃的火是造了两者的主的迹象。绿色组织捕获光能并将其储存在糖和木材中，后来燃烧时释放那能量。光合作用没有被提名，因此本条是对活的绿色物质中储存阳光的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Hada'iq al-Rawh wa al-Rayhan fi Rawabi Ulum al-Qur'an》——Muhammad al-Amin al-Harari，第 24 卷第 105 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-plants-rain-taha": {
+      "title": "雨，然后各种植物",
+      "explanation": "这些经文描述水从天空降下，各种植物成对长出，作为人和牲畜的食物。雨加阳光驱动光合作用，这一过程构建几乎所有植物生物量。这节经文直接将雨、绿意和滋养联系起来。"
+    },
+    "biology-gardens-grain-qaf": {
+      "title": "受祝福的水与园圃",
+      "explanation": "这段经文谈到受祝福的水降下、园圃和由它长出的收获谷物，以及结簇果实的高大枣椰。灌溉之所以有效，是因为水是光合作用的原料，并使叶孔保持张开以吸收二氧化碳。祝福的语言是神学性的，水与生长的联系开放于反思。"
+    },
+    "biology-birds-know-prayer-nur": {
+      "title": "飞翔的鸟知道它们的祈祷",
+      "explanation": "这节经文说每个生物都知道它的祈祷和颂扬，描绘双翼展开的鸟。动物行为是有模式和物种特异性的，从黎明合唱到由昼长定时的季节迁徙。这节经文将那种秩序框定为崇拜，本条将其保留为反思。"
+    },
+    "biology-creatures-provision-hud": {
+      "title": "每个生物的供给",
+      "explanation": "这节经文指出，大地上没有生物，其供给不在安拉身上，祂知道它的居所和安息处。生态学通过食物网、栖息地和季节资源精确绘制这种依赖。本条将供给反思为生态网络，而不是关于任何单一物种的主张。"
+    },
+    "biology-bird-young-returned": {
+      "title": "归还鸟的幼崽",
+      "explanation": "这则传述讲述一只幼崽被取走的鸟痛苦地扇动翅膀，以及将它们归还母亲的命令。亲代照料和痛苦呼叫在鸟类物种中有充分记录。本条是建立在观察行为上的动物福利反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-bee-honey-nahl": {
+      "title": "蜜蜂与它的饮品",
+      "explanation": "这些经文描述蜜蜂被启示在山岳、树木和蜂巢中安家，吃果实，并产出颜色各异的饮品，其中有对人们的疗愈。蜜蜂确实交流觅食地点，将花蜜加工成蜂蜜，其蜂蜜在伤口护理语境中有公认的抗菌性质。这节经文直接提到蜜蜂的工作，而任何医疗用途属于临床医生，不属于本条。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Lata'if al-Isharat = Tafsir al-Qushayri》——Abd al-Karim al-Qushayri，第 2 卷第 306 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-ant-colony-burned": {
+      "title": "一只蚂蚁与整个蚁群",
+      "explanation": "这则传述责备一位因被一只蚂蚁蜇而烧掉蚁群的先知，问整个社群是否应为一只而受苦。蚁群是数千只整合的社会，因此摧毁巢穴伤害的远不止蜇人的个体。本条反思对社会性昆虫的比例原则。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-beehives-honey-tenth": {
+      "title": "来自蜂巢的蜂蜜",
+      "explanation": "这则传述记录从蜂巢中饲养的蜂蜜收取十分之一，表明先知时代已有管理的养蜂。蜂巢管理依赖于理解蜂群行为、季节和觅食。这是对实用养蜂的直接提及，而不是蜜蜂理论。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-birds-wings-mulk": {
+      "title": "上方的鸟，展翅与收翅",
+      "explanation": "这节经文问人们是否没有看见上方的鸟，展开和收拢翅膀，除了至仁主没有谁托住它们。飞行平衡升力、推力、重量和阻力，翅膀形状在拍打和滑翔之间变化。这节经文直接指向翅膀可观察的力学。"
+    },
+    "biology-birds-held-nahl": {
+      "title": "被托在天空中的鸟",
+      "explanation": "这节经文描绘鸟被托在天空的大气中，除了安拉没有谁托住它们。翱翔的鸟乘上升气流，几乎不拍翅就产生升力，看似悬停。托住的意象是一种与翱翔飞行相符的暗示，而不解释空气动力学。"
+    },
+    "biology-birds-morning-provision": {
+      "title": "鸟饥饿离巢，饱腹而归",
+      "explanation": "这则圣训将对安拉的信赖比作清晨饥饿离开、傍晚饱腹返回的鸟。许多鸟确实从黎明觅食，嗉囊装满返回栖息处，遵循每日能量循环。这一比较是对人人都能观看的行为的反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-mosquito-parable-baqarah": {
+      "title": "蚊子的比喻",
+      "explanation": "这节经文说安拉不羞于设蚊子或更小之物的比喻。蚊子是疟疾、登革热和其他疾病的媒介，比它们更小的包括眼睛看不见的微生物。这节经文直接赋予对极小生物的关注以尊严。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Mazhari》——al-Mazhari, Muhammad Thana' Allah，第 1 卷第 42 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "biology-cover-vessels": {
+      "title": "夜间盖好器皿",
+      "explanation": "这则圣训指示夜间盖好器皿、系紧水袋、关门并熄灯。盖好食物和水确实减少昆虫、灰尘和动物的污染，是抵御微生物的基本屏障。这一指示是其语境中的实用卫生，作为反思而非细菌理论呈现。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-leper-delegation-distance": {
+      "title": "远距离效忠",
+      "explanation": "这则传述讲述代表团中一名患麻风病的人被传话说他的效忠已被接受，而没有被带入密切接触。减少与传染病患者的密切接触是公认的保护措施，这里处理时没有公开羞辱。本条是历史反思，而不是对任何个案的医疗建议。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "biology-not-destruction-baqarah": {
+      "title": "不要将自己投入毁灭",
+      "explanation": "这节经文命令在安拉的道路上花费，并警告不要将自己投入毁灭。疫情期间避免不必要的暴露遵循隔离和检疫背后的同一审慎逻辑。这节经文是一般指引，因此公共卫生联系仅是反思。"
+    },
+    "biology-plague-land-bukhari": {
+      "title": "不要进入瘟疫之地",
+      "explanation": "这则传述指示，如果瘟疫在某地爆发，人们不应接近它；如果在他们所在之处爆发，他们不应逃离。那种双向限制可辨认为隔离原则，限制进出受影响地区的行动。这是对疫情行动控制的直接提及。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-not-stare-leprosy": {
+      "title": "不要一直盯着看",
+      "explanation": "这则传述建议不要一直看着患麻风病的人。与远距离传述一起读，它属于一种历史模式：限制密切接触，同时也限制羞辱性的注意。本条是对传染与尊严共同的反思，而不是治疗任何患者的指引。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Sindi 的《Hashiyat al-Sindi ala Sunan Ibn Majah》，在其章节语境中讨论了这则传述。"
+    },
+    "biology-wudu-washing-maidah": {
+      "title": "为礼拜洗涤",
+      "explanation": "这节经文规定礼拜前洗脸和手至肘、抹头并洗脚。定期洗手洗脸去除皮肤表面的污垢和许多微生物。这一仪式首先是崇拜，旁边有实在的卫生益处。"
+    },
+    "biology-hand-washing-waking": {
+      "title": "醒来时洗手",
+      "explanation": "这则传述说醒来时，一个人在手洗三次之前不应将手浸入洗涤器皿，不知道手在夜里去过哪里。手在睡眠和日常接触中沾上微生物，因此在触摸共享水之前洗手是明智做法。这是对卫生的直接指示。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "biology-siwak-every-prayer": {
+      "title": "每次礼拜时的牙枝",
+      "explanation": "这则传述说，若不是怕造成困难，牙枝本会被命令在每次礼拜时使用。机械清洁牙齿破坏牙菌斑，即蛀牙和牙龈疾病背后的细菌膜。西瓦克是直接的口腔卫生做法，这里作为历史和习惯珍视，而不是牙科护理的替代。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-forelock-hud": {
+      "title": "每个前额都在祂掌握中",
+      "explanation": "这节经文说没有生物的前额不被安拉握住，描绘头部前方完全的控制。前额之后的前额叶皮层对计划、判断和冲动控制至关重要。古典注释家将前额读作主宰的象征，因此大脑联系是反思，而不是解剖学。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 12 卷第 51 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-forelocks-rahman": {
+      "title": "被抓住前额与脚",
+      "explanation": "这节经文描绘有罪者在审判日被抓住前额和脚。额叶脑区损伤确实能放松抑制和远见，改变行为。这一场景是末世论的，任何前额叶联系都只是现代反思。"
+    },
+    "neuro-consulted-trustworthy": {
+      "title": "被咨询者是受托者",
+      "explanation": "这则传述说被咨询的人持有信托。决定前寻求另一个视角，是对单一决策大脑偏见的务实检查。本条将咨询反思为分布式认知，而不是神经科学主张。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-adam-forgot-taha": {
+      "title": "阿丹忘记了",
+      "explanation": "这节经文说与阿丹立了约，但他忘记了，在他身上没有发现坚定的决心。遗忘是记忆系统的正常特征，它选择性储存并随时间失去细节。这节经文在人类故事的开端直接提到人的健忘。"
+    },
+    "neuro-not-forget-ala": {
+      "title": "被教授，而不忘记",
+      "explanation": "这些经文应许诵读不会被忘记，除非安拉意欲，祂知道公开的和隐藏的。持久记忆依赖编码、睡眠中的巩固和重复提取。这一应许是神学性的，记忆科学是反思的背景。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Tha'alibi = al-Jawahir al-Hisan fi Tafsir al-Qur'an》——Abu Zayd al-Tha'alibi，第 5 卷第 578 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-forgotten-prayer-remembered": {
+      "title": "记起时礼拜",
+      "explanation": "这则传述说，谁忘记礼拜或睡过它，应在记起时礼拜，除此之外没有赎罪。它将基于线索的恢复建入日常生活，正是提醒和执行意图背后的同一原则。这一规定直接容纳普通的遗忘。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-listen-attentively-araf": {
+      "title": "专注聆听并保持沉默",
+      "explanation": "这节经文指示，当《古兰经》被诵读时，人们应专注聆听并保持沉默，以便他们获得仁慈。选择性注意通过抑制竞争的声音和言语提高理解。这一命令是在集体环境中对注意力的直接训练。"
+    },
+    "neuro-attentive-heart-qaf": {
+      "title": "作为见证者在场的心",
+      "explanation": "这节经文说提醒使有心的人、或倾耳并作为见证者在场的人受益。注意力研究区分仅仅听见与主动注意，后者改变被编码和记住的内容。这节经文在场的见证者是对投入注意力的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Qayyim = Tafsir al-Qur'an al-Karim li-Ibn al-Qayyim》——Ibn al-Qayyim，第 1 卷第 483 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-ihsan-as-if-see": {
+      "title": "仿佛看见祂般崇拜",
+      "explanation": "这则传述将崇拜中的卓越定义为仿佛看见安拉般事奉祂，知道祂看见你。那种持续、生动的注意力正是沉思修习所训练的。本条是对注意力与在场的反思，而不是大脑主张。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Sindi 的《Hashiyat al-Sindi ala Sunan Ibn Majah》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-hearing-questioned-isra": {
+      "title": "听觉、视觉与心将被质问",
+      "explanation": "这节经文警告不要追随自己没有知识的东西，因为听觉、视觉和心都将被质问。听觉系统不只是接收声音；它在判断前过滤、定位和解读声音。这节经文直接使听觉成为责任之事。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Kathir》——Ibn Kathir，第 5 卷第 69 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-hearing-sight-hearts-mulk": {
+      "title": "被赐予的听觉、视觉与心",
+      "explanation": "这节经文说安拉造化人们并为他们造了听觉、视觉和心，然而很少有人感恩。听觉通路从耳蜗经脑干到皮层，从气压波构建音高、时序和位置。这节经文提到完成的恩赐，而不是通路。"
+    },
+    "neuro-listening-recitation-roof": {
+      "title": "从屋顶聆听",
+      "explanation": "这则传述回忆聆听先知诵读，而聆听者在她的屋顶上，声音清晰传来。人类听觉足够灵敏，能在远处跟随熟悉的声音并从背景噪音中挑出它。本条反思那日常的听觉壮举。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-look-again-mulk": {
+      "title": "再看，再看",
+      "explanation": "这些经文邀人反复仰望诸天寻找任何缺陷，应许目光将谦卑而疲惫地返回。视觉是主动采样，眼跳和再注视构建场景，而不是一眼接收。再次观看的邀请是对那主动过程的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Silsilat al-Tafsir li-Mustafa al-Adawi》——Mustafa al-Adawi，第 68 卷第 4 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-eyes-tongue-lips-balad": {
+      "title": "两只眼睛、一条舌头、两片嘴唇",
+      "explanation": "这些经文问人类难道没有被赐予两只眼睛、一条舌头和两片嘴唇，并被指明两条道路。来自两只眼睛的双目视觉提供深度感知，引导在空间中的行动。这节经文在它们服务的道德选择之前直接列出器官。"
+    },
+    "neuro-eyes-share-looking": {
+      "title": "眼睛在观看中的份额",
+      "explanation": "这则传述说眼睛在观看中有其份额，在关于守护感官的更广泛教导之内。视觉注意力强烈驱动欲望和习惯，这正是管理目光是务实的自我调节策略的原因。本条是对视觉加工与行为的反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-ayyub-affliction-anbiya": {
+      "title": "苦难触及了我",
+      "explanation": "这节经文记录艾优布呼喊苦难已触及他，同时肯定安拉是至仁的。疼痛由伤害感受器发出信号并由大脑解读，在那里痛苦也取决于语境和意义。这一祈祷示范忍耐而不否认疼痛。"
+    },
+    "neuro-one-body-pain": {
+      "title": "一个身体，共享疼痛",
+      "explanation": "这则圣训将信士比作一个身体，一个肢体的疼痛给其余部分带来发热和失眠。伤害性信号确实招募全身反应，包括唤醒、防护和睡眠扰乱。这一比喻是道德的，生理学使它生动。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-thorn-prick-affliction": {
+      "title": "哪怕一根刺的扎",
+      "explanation": "这则传述说信士不会遭受一根刺的扎或更大的事而没有奖赏和罪的抹除。一根刺激活尖锐、快速的疼痛纤维，触发即时退缩，这是伤害感受最小的日常例子。这则圣训直接提到那微小的伤害。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-sleep-rest-naba": {
+      "title": "睡眠为休息，夜为衣裳",
+      "explanation": "这些经文称睡眠为休息、夜为衣裳、白天为生计之时。睡眠在整夜循环轻睡、深睡和快速眼动阶段，恢复身体和大脑。这节经文直接提到睡眠在日常节律中的恢复作用。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Abi al-Su'ud = Irshad al-Aql al-Salim ila Mazaya al-Kitab al-Karim》——Abu al-Su'ud，第 9 卷第 86 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-sleep-repose-furqan": {
+      "title": "夜为遮盖，睡眠为安息",
+      "explanation": "这节经文描述夜为遮盖、睡眠为安息、白天为升起。深慢波睡眠是许多身体恢复和记忆巩固发生之时。这节经文描述的每日模式与睡眠科学测量的结构相符。"
+    },
+    "neuro-bed-right-side": {
+      "title": "右侧卧",
+      "explanation": "这则传述指示小净后右侧卧，睡前将自己托付给安拉。一致的睡前常规和姿势是睡眠卫生的一部分，向大脑提示白天正在结束。本条是对仪式与休息的反思，而不是睡眠障碍的治疗。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-yusuf-dream": {
+      "title": "梦中的十一颗星",
+      "explanation": "这些经文讲述优素福告诉父亲一个梦：十一颗星、太阳和月亮向他叩拜，以及不要告诉兄弟的警告。生动的叙事梦主要发生在快速眼动睡眠中，那时大脑高度活跃而身体瘫痪。这个故事直接将梦视为有意义且值得守护的。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Samarqandi = Bahr al-Ulum》——Abu al-Layth al-Samarqandi，第 2 卷第 180 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-ibrahim-dream-saffat": {
+      "title": "告诉儿子的梦",
+      "explanation": "这节经文讲述易卜拉欣告诉儿子一个梦，他在梦中看见自己献祭儿子，并问他怎么想。梦的内容可以感觉命令性和真实，这正是父亲与之讨论而不是默默行动的原因。这段经文直接展现一个被仔细权衡的梦。"
+    },
+    "neuro-dreams-three-types": {
+      "title": "三种梦",
+      "explanation": "这则传述将梦分为真梦、一个人心事所想、以及来自撒旦的恐怖梦。睡眠科学同样区分重播白天忧虑的梦与情绪强烈的噩梦，无论其最终解释如何。这一分类直接按种类整理梦的体验。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-night-rest-yunus": {
+      "title": "夜供休息，昼供观看",
+      "explanation": "这节经文说夜被造供人们休息，白天供观看，是给聆听者的迹象。昼夜节律使睡眠、激素释放和警觉与明暗循环对齐。这节经文直接指出生物钟遵循的模式。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 11 卷第 110 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-perpetual-night-qasas": {
+      "title": "如果夜是永恒的",
+      "explanation": "这些经文问，如果夜被造得永恒直到复活日，谁能带来光；或如果昼永恒，谁能带来休息。固定的光明或黑暗世界会破坏健康依赖的昼夜同步。这一反问将交替反思为仁慈。"
+    },
+    "neuro-early-morning-blessing": {
+      "title": "清晨的祝福",
+      "explanation": "这则传述为社群的清晨祈求祝福，并指出远征在白天开始时派出。晨光锚定昼夜时钟，警觉通常在随日光醒来后上升。本条将早起反思为保持节律，而不是成功的保证。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-change-selves-rad": {
+      "title": "改变你们自身之内的",
+      "explanation": "这节经文说安拉不改变一个民族的状况，直到他们改变自身之内的。习惯改变以同样方式从内部运作，重复行动随时间重塑线索与奖赏回路。这节经文是社群和精神原则，这里反思到个人习惯上。"
+    },
+    "neuro-regular-deed-loved": {
+      "title": "最受喜爱的规律行为",
+      "explanation": "这则传述说最受喜爱的行为是规律做的，即使很小。神经可塑性通过重复强化通路，因此小而持续的练习在养成习惯上胜过偶尔的强度。这则圣训直接珍视规律胜过大小。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-strong-believer-effort": {
+      "title": "为对你有益的奋斗",
+      "explanation": "这则传述称强壮的信士更好、更受喜爱，敦促为有益的奋斗，并禁止无助。自我效能和持续努力是新习惯能否熬过挫折的可测量驱动因素。本条反思习惯形成中的能动性。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Sindi 的《Hashiyat al-Sindi ala Sunan Ibn Majah》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-hearts-rest-rad": {
+      "title": "心在记念中得安宁",
+      "explanation": "这节经文说心在记念安拉中得安宁。缓慢、有节律的做法如诵读和呼吸，可以通过迷走神经和前额叶对情绪回路的调节降低唤醒。这节经文在神学上指出结果，生理学是反思的平行。"
+    },
+    "neuro-restrain-anger-imran": {
+      "title": "克制愤怒的人",
+      "explanation": "这节经文称赞在安逸与艰难中花费、克制愤怒并宽恕人们的人。克制愤怒冲动使前额叶控制杏仁核驱动的反应性。这节经文直接将克制愤怒称为要修习的美德。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Kifaya fi al-Tafsir bi-al-Ma'thur wa al-Diraya》——Abd Allah Khidr Hamad，第 6 卷第 278 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-anger-sit-lie": {
+      "title": "站着愤怒，然后坐下",
+      "explanation": "这则传述指示，谁站着时愤怒应坐下，如果愤怒仍在，应躺下。改变姿势并停顿打断愤怒产生的运动准备，给调节回路参与的时间。这是直接、务实的愤怒调节技巧。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-read-pen-alaq": {
+      "title": "读，与笔",
+      "explanation": "这些最初启示的经文命令读、提到笔，并说人被教了他所不知道的。读写重塑视觉和语言网络，书写将记忆外化使知识得以积累。这些经文直接尊崇学习及其工具。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - Majma' al-Buhuth》——Various Authors，第 10 卷第 1967 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "neuro-taught-expression-rahman": {
+      "title": "教授《古兰经》，教授表达",
+      "explanation": "这些经文说至仁主教授了《古兰经》、创造了人并教他表达。语言学习依赖通过练习建立的言语产生和理解的专门大脑网络。这些经文直接将教授和言语称为恩赐。"
+    },
+    "neuro-repeat-thrice": {
+      "title": "将一句话重复三次",
+      "explanation": "这则传述说先知会问候三次，说话时将一句话重复三次。重复强化编码，给聆听者间隔的机会抓住并保留意义。这是与记忆如何巩固相符的直接教学做法。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "neuro-path-of-knowledge": {
+      "title": "寻求知识之路",
+      "explanation": "这则传述应许，谁走寻求知识之路，安拉为他使通向乐园之路容易，天使为寻求者垂下翅膀。学习字面上是大脑中的筑路，重复学习强化并髓鞘化所用回路。这一应许是神学性的，神经之路是恰切的反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Nawawi 的《Sharh Sahih Muslim》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-heaven-built-naziat": {
+      "title": "祂建造的天",
+      "explanation": "这些经文问人们更难创造还是天，祂建造了天，升高其高度并配比它。宇宙学描述一个宇宙在数十亿年中从热而密的早期状态膨胀并冷却。这些经文断言创造与秩序，膨胀联系是反思，而不是宇宙学文本。"
+    },
+    "astro-beginning-creation": {
+      "title": "安拉曾在，别无其他",
+      "explanation": "这则传述说安拉曾在，祂之前别无他物，祂的宝座在水上，祂在创造诸天与大地之前将万物写在册簿中。关于可观察宇宙之前是什么的问题仍在物理学边缘。本条是对起源的神学反思，而不是科学模型。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-seven-heavens-fussilat": {
+      "title": "两天中的七层天",
+      "explanation": "这节经文描述烟雾般的天在两天中被判定为七层天，每层有其命令，最低层以灯装饰。恒星在寒冷的气体和尘埃云内形成，云在引力下坍缩，这一过程今天在星云中成像。这节经文的结构是神学性的，云意象开放于反思。"
+    },
+    "astro-smoke-dukhan": {
+      "title": "天空带来烟雾之日",
+      "explanation": "这节经文警告有一天天空带来清晰的烟雾覆盖人们，作为痛苦的惩罚。大气中的烟雾和尘埃散射光并使天空变暗，火山和撞击事件已表明这一点。这一场景是末世论的，大气效应仅是反思。"
+    },
+    "astro-first-pen": {
+      "title": "首先被造的，笔",
+      "explanation": "这则传述说安拉首先创造的是笔，它被命令写下万物直到时辰的量度。它将宇宙秩序框定为在事件展开之前已被判定和记录。本条是对起源与命定的反思，而不是天体物理学。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-sun-moon-reckoning-rahman": {
+      "title": "日月依精确计算",
+      "explanation": "这些经文说太阳和月亮依精确计算运行，天被升高、天平被设定，以便人们不在度量上逾越。轨道力学确实精确到能提前数世纪预测日月食和季节。这些经文直接将宇宙规律与道德度量结合。"
+    },
+    "astro-everything-measure-furqan": {
+      "title": "万物以量度被判定",
+      "explanation": "这节经文说安拉创造万物并以精确判定判定它。物理常数和初始条件确实显得为一个有恒星、化学和生命的宇宙精细平衡，这是物理学家公开辩论的话题。这节经文指出神圣量度，精细调谐是对它的现代反思。"
+    },
+    "astro-sun-prostrates": {
+      "title": "太阳在日落时去往何处",
+      "explanation": "这则传述描述太阳旅行到宝座之下叩拜，并请求许可再次升起。天文学以地球自转将观察者带离太阳光来解释日落。这则传述以其神学语域阅读，而不是轨道描述。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-sun-radiance-moon-stages-yunus": {
+      "title": "太阳为光辉，月亮为有阶段的光",
+      "explanation": "这节经文称太阳为光辉、月亮为光，并定下阶段，以便人们知道年岁和计算。月亮靠反射阳光发光，其相位每个月追踪它绕地球的轨道。这节经文直接区分两种光及其历法用途。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Ashur al-Tahrir wa al-Tanwir》——Ibn Ashur，第 11 卷第 93 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-moon-light-sun-lamp-nuh": {
+      "title": "月亮为光，太阳为灯",
+      "explanation": "这节经文描述七层天，月亮为其中的光，太阳为灯。灯如太阳通过聚变产生自己的光，而月亮反射它。配对的意象以平实言语直接捕捉那一差异。"
+    },
+    "astro-crescent-fasting": {
+      "title": "看见新月时斋戒",
+      "explanation": "这则传述指示看见新月时斋戒、再次看见时停止，若被遮蔽则补满三十天。新月标志阴历月的开始，此时月亮在天空中远离太阳。这是直接用于历法的观测天文学。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "astro-sun-moon-joined-qiyamah": {
+      "title": "日月相合",
+      "explanation": "这些经文描绘在复活日目光眩晕、月亮被食、日月相合。日食确实从观察者视角将日月在天空中相合，使白天变暗。这一场景是末世论的，日食相似是反思。"
+    },
+    "astro-eclipse-not-death-nasai": {
+      "title": "日月食不为任何人的死亡",
+      "explanation": "这则传述说太阳和月亮不因任何人的死亡或出生而食，它们是安拉的两个迹象，并指示看见时礼拜。日月食是太阳、月亮和地球可预测的排列，而不是与人类事件相连的凶兆。这则传述直接拒绝凶兆解读。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Suyuti 和 al-Sindi 对《Sunan an-Nasa'i》的注释，在其章节语境中讨论了这则传述。"
+    },
+    "astro-eclipse-prayer-abudawud": {
+      "title": "礼拜直到日食消散",
+      "explanation": "这则传述描述先知时代的一次日食，人们被带领长时间礼拜直到太阳清明。日食持续时间由轨道几何决定，通常全食数分钟，部分阶段数小时。这一做法直接与在礼拜中等待自然事件相符。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-wraps-night-day-zumar": {
+      "title": "祂将夜包裹在昼上",
+      "explanation": "这节经文说安拉将夜包裹在昼上、将昼包裹在夜上，并使太阳和月亮服从，各自运行到既定期限。地球自转将晨昏线带过表面，轮流将黑暗和光明包裹全球。包裹意象是对那每日循环的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Madid fi Tafsir al-Qur'an al-Majid》——Ibn Ajiba，第 5 卷第 52 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-alternation-imran": {
+      "title": "昼夜交替",
+      "explanation": "这节经文将诸天与大地的创造和昼夜交替称为有理解力之人的迹象。地轴倾斜使那交替随季节和纬度变化，改变全年昼长。这节经文直接邀人反思这一循环。"
+    },
+    "astro-prayer-times-sun": {
+      "title": "以太阳定礼拜时间",
+      "explanation": "这则传述描述礼拜时间在一天中被展示，从黎明经太阳偏西到日落和夜晚。太阳位置、影子长度和暮光至今仍以天文学定义那些时间。这是嵌入日常崇拜的直接实用天文学。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-sun-folded-takwir": {
+      "title": "当太阳被卷起",
+      "explanation": "这些经文描绘在末日太阳被卷起、星辰坠落或失去光芒。恒星确实结束生命，膨胀、抛射外层或坍缩，太阳有一天将离开主序。这一意象是末世论的，恒星死亡是反思的平行。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit lil-Wahidi》——al-Wahidi，第 4 卷第 428 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-stars-extinguished-mursalat": {
+      "title": "当星辰熄灭",
+      "explanation": "这节经文以星辰熄灭、山岳被吹走、使者被定时间之日起誓。每颗恒星耗尽燃料，夜空本身将在宇宙时间中变暗。誓言场景是神学性的，恒星生命周期给它反思的回响。"
+    },
+    "astro-positions-stars-waqiah": {
+      "title": "以星辰的位置起誓",
+      "explanation": "这节经文以星辰的位置或落下起誓，称如果人们知道，那是重大的誓言。星辰占据可测量的位置，其视落追踪地球自转和季节。这节经文直接赋予星辰位置值得关注的尊严。"
+    },
+    "astro-landmarks-stars-nahl": {
+      "title": "地标，人们以星辰受指引",
+      "explanation": "这节经文说安拉将地标投入大地，人们以星辰受指引。旅人和水手数千年来以星辰位置导航，从夜空读取纬度和方向。这节经文直接提到星辰导航。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 14 卷第 115 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-looked-stars-saffat": {
+      "title": "他望向星辰",
+      "explanation": "这节经文讲述易卜拉欣望向星辰，然后宣称自己病了并转离他族人的偶像。读天是他世界中熟悉的做法，故事使用并重新引导它。本条反思观星而不认可占星术。"
+    },
+    "astro-astrology-branch-magic": {
+      "title": "占星术不是导航",
+      "explanation": "这则传述警告，获取占星术知识是获取魔法的一个分支，越多越增加。天文学区分测量星辰位置用于导航和历法，与宣称它们主宰人类命运。这则传述直接划定那一界限。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Azimabadi 的《Awn al-Ma'bud》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-heavens-greater-ghafir": {
+      "title": "诸天的创造更伟大",
+      "explanation": "这节经文说诸天与大地的创造比人类的创造更伟大，尽管大多数人不知道。可观察宇宙跨越数百亿光年和数千亿星系。这节经文以平实言语直接指出尺度对比。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 5 卷第 61 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-day-thousand-years-hajj": {
+      "title": "如一千年的一天",
+      "explanation": "这节经文说在安拉那里的一天如人类计算的一千年。宇宙时间尺度使人类尺度相形见绌，来自遥远星系的光需要数十亿年到达地球。这节经文关乎神圣超越，这里反思到宇宙尺度上。"
+    },
+    "astro-measures-fifty-thousand": {
+      "title": "诸天与大地之前的量度",
+      "explanation": "这则传述说安拉在创造诸天与大地之前五万年判定了量度。它将秩序的起源推到远超人类历史，正如宇宙学以 13.8 十亿年的宇宙所做的。数字属于神学，本条将其保留为反思。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-protected-roof-anbiya": {
+      "title": "天空，受保护的屋顶",
+      "explanation": "这节经文说天空被造为受保护的屋顶，然而人们转离它的迹象。地球大气和磁场确实屏蔽表面免于大多数紫外线、宇宙射线和小流星体。屋顶意象是对那保护层的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Ashur al-Tahrir wa al-Tanwir》——Ibn Ashur，第 17 卷第 57 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-guarded-sky-hijr": {
+      "title": "被守护免于每个恶魔",
+      "explanation": "这些经文描述星座被安置在天空中，为观察者美化，并被守护免于每个被诅咒的恶魔，除了偷听并被清晰火焰追赶的。高层大气在大多数进入的碎片到达地面之前将其烧毁。守护场景是神学性的，大气屏蔽是反思。"
+    },
+    "astro-barrier-devils-fire": {
+      "title": "屏障与抛出的火",
+      "explanation": "这则传述描述在恶魔与天堂消息之间放置屏障，火被抛向他们，促使他们调查。流星划过高层大气是那区域可见的火。这则传述是神学叙事，这里反思到被守护的天空上。",
+      "classicalNote": "对这部圣训集的古典注释包括 Ibn Hajar al-Asqalani 的《Fath al-Bari》，在其章节语境中讨论了这则传述。"
+    },
+    "astro-cannot-pass-rahman": {
+      "title": "除凭权威你们无法通过",
+      "explanation": "这节经文挑战精灵和人类通过诸天与大地的区域，说除凭权威他们无法通过。逃逸地球引力确实需要巨大能量，逃逸速度约每秒十一公里。这一挑战是神学性的，火箭术给它反思的锋芒。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 27 卷第 229 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-heavens-without-pillars-rad": {
+      "title": "无你们所见支柱升起",
+      "explanation": "这节经文说安拉升起诸天，没有人们能看见的支柱，然后在宝座上确立并使太阳和月亮服从。引力将行星保持在轨道上、将大气保持在地球上，完全没有可见支撑。无形支柱意象是对无形托住之力的清晰暗示。"
+    },
+    "astro-holds-heavens-earth-fatir": {
+      "title": "祂托住诸天与大地以免它们消亡",
+      "explanation": "这节经文说安拉托住诸天与大地以免它们消亡，在祂之后没有谁能托住它们。轨道稳定依赖引力平衡运动，这一平衡使行星不坠落也不飞走。托住的语言是神学性的，反思到引力秩序上。"
+    },
+    "astro-meteors-jinn": {
+      "title": "埋伏的流星",
+      "explanation": "这些经文讲述精灵发现天空充满强壮的守卫和流星，火焰埋伏等待任何聆听者。流星是流星体在高层大气中通过摩擦烧毁，可见为短暂条纹。这些经文直接提到天空中那些火热条纹。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - Majma' al-Buhuth》——Various Authors，第 10 卷第 1616 页，在其神学语境中讨论了这段经文。仅作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "astro-lamps-missiles-mulk": {
+      "title": "灯与射向恶魔的投射物",
+      "explanation": "这节经文说最低层天以灯装饰，并被造为射向恶魔的投射物。明亮流星确实如火的投射物划过夜空。灯与投射物的配对是对星辰与流星共同的清晰暗示。"
+    },
+    "astro-shooting-star-soothsayers": {
+      "title": "流星与被偷的消息",
+      "explanation": "这则传述描述流星划过夜空，以及恶魔偷一句天堂消息传给占卜者的解释。流星是大气中燃烧的自然碎片，每年在流星雨中可预测。这则传述关切虚假预测，这里反思到流星本身上。",
+      "classicalNote": "对这部圣训集的古典注释包括 al-Mubarakpuri 的《Tuhfat al-Ahwazi》，在其章节语境中讨论了这则传述。"
+    },
+    "geo-mountains-pegs": {
+      "title": "山岳如钉子",
+      "explanation": "这段经文将大地作为安息处与被描述为钉子的山岳配对。地质学家发现山脉将深厚的地壳根向下延伸，并被更密地幔中的浮力平衡，这种状态称为地壳均衡。钉子意象这里读作对那隐藏深度的暗示，而不是构造学的技术记述。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Hada'iq al-Rawh wa al-Rayhan fi Rawabi Ulum al-Qur'an》——Muhammad al-Amin al-Harari，第 31 卷第 16 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-mountains-lest-it-shake": {
+      "title": "稳固的山岳与稳定的大地",
+      "explanation": "这节经文将稳固的山岳与大地不在居民脚下摇晃、以及穿过山脉的道路联系起来。造山事实上是板块碰撞的产物，山脉在地质时间中不断上升和侵蚀。这一联系是对稳定与通行的反思，而地震仍在断层活跃处发生。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 14 卷第 114 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-uhud-mountain-loved": {
+      "title": "一座被知晓与喜爱的山",
+      "explanation": "看见吴侯德山时，先知以喜爱之情谈起它，将地标与记忆和归属联系起来。地方依恋研究和野外地质都指出，具名山岳锚定方向、集水区和社群身份。这是对人类与地形纽带的反思，而不是关于山如何形成的主张。"
+    },
+    "geo-earth-shaken-zalzalah": {
+      "title": "当大地被震动",
+      "explanation": "开篇经文描述大地以其最终震动被震动，并带出其负担。地震学将震动解释为断层突然滑动，将储存的应变以地震波释放。末世场景邀人反思人们也在较小尺度地震中遇到的地面运动。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Ma'mun ala Manhaj al-Tanzil wa al-Sahih al-Masnun》——Ma'mun Hammush，第 8 卷第 520 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-earthquake-of-the-hour": {
+      "title": "时辰的地震",
+      "explanation": "这节经文称时辰的地震为重大之事，描绘哺乳母亲分心、人们因恐惧显得醉了。强震确实能引起恐慌、迷失方向和失去平衡，这正是防备演习排练伏地、遮掩和抓牢的原因。这节经文是警告场景，而不是任何特定断层的预报。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 17 卷第 113 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-frequent-earthquakes-hadith": {
+      "title": "地震被列入考验",
+      "explanation": "这则传述将频繁地震列入将出现的迹象和考验。仪器目录如今每天记录许多小地震，大多无感，而破坏性地震聚集在板块边界。这则传述被视为促使灾害意识的反思，而不是地点或时间的预测工具。"
+    },
+    "geo-seven-earths-verse": {
+      "title": "层状的大地",
+      "explanation": "这节经文谈到七层天和数目类似的大地，一幅层状的创造图景。现代地球物理学反而描述一个大地，有薄地壳、厚地幔和金属核，由地震波绘制。相似只是对层状的宽泛反思，经文不应等同于地壳—地幔—地核模型。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Qur'an wa Naqd Mata'in al-Ruhban》——Salah al-Khalidi，第 1 卷第 35 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-heavens-in-layers": {
+      "title": "层层叠加",
+      "explanation": "这些经文描述诸天层层创造，并邀眼睛再次寻找任何缺陷。层状也是地质学家阅读大地的方式，从地表沉积层到由地震波推断的更深区域。本条是对有序结构的反思，而不是宣称天空与地壳共享相同层。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Dhayl al-Sawa'iq li-Mahw al-Abatil wa al-Makhariq》——Hammud ibn Abd Allah al-Tuwayjiri，第 1 卷第 234 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-seven-earths-land": {
+      "title": "沉入七层大地",
+      "explanation": "这则传述警告，不义地取走哪怕一拃土地，将使作恶者被环绕沉入七层大地。地表下深度的意象适合一个每块土地下都有土壤、岩石和更深层的世界。这是使用深度意象的道德警告，而不是地质剖面。"
+    },
+    "geo-winds-raise-clouds-rum": {
+      "title": "风升起云",
+      "explanation": "这节经文描述风搅动云，云散布天空并破裂，雨从其中涌出。气象学追踪同一顺序：湿空气被抬升、冷却到露点并凝结成云滴。这一描述是对云生长和雨可见阶段的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 179 卷第 4 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-heavy-clouds-araf": {
+      "title": "载水沉重的云",
+      "explanation": "这些经文谈到风承载沉重的云驱向死地，雨在那里使它复苏。成熟的云能容纳巨大质量的液态水和冰，被上升气流悬浮，直到液滴长得足够大落下。因此云的沉重是暗示背后的物理事实。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Hada'iq al-Rawh wa al-Rayhan fi Rawabi Ulum al-Qur'an》——Muhammad al-Amin al-Harari，第 9 卷第 355 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-rain-prayer-cloud": {
+      "title": "如山般的云",
+      "explanation": "在这则传述中，一个人在干旱中求雨，一朵云如山升起，雨下到下个周五。高耸的积雨云确实如山向上构建，然后释放大雨。这则叙事是对暴风云生长的反思，而降雨量仍是天气测量的事。"
+    },
+    "geo-rain-in-measure": {
+      "title": "按量降下的雨",
+      "explanation": "这节经文说雨按量降下并被使安顿在大地中，并提醒它可以被带走。水文学家为每个集水区将降雨预算为径流、土壤水分、地下水补给和蒸发。雨有量的安顿与它落下后水的那种分配相符。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-I'rab al-Mufassal li-Kitab Allah al-Murattal》——Bahjat Abd al-Wahid Salih，第 7 卷第 369 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-valleys-flow-foam": {
+      "title": "山谷流动，泡沫升起",
+      "explanation": "这一比喻描述雨使山谷按其容量流动，泡沫浮在表面。洪水确实携带泡沫、沉积物和碎片，每个河道只输送其大小和坡度允许的。这一意象是对径流行为的暗示，工程师至今仍在洪水估算中使用。"
+    },
+    "geo-rain-roads-cut": {
+      "title": "切断道路的雨",
+      "explanation": "这则传述讲述干旱，然后雨如此持续以致道路被切断、房屋受威胁。强或持续的降雨使土壤饱和、溪流上涨，并能冲毁未铺路的路线。这则记述反映降水作为缓解与灾害的双面。"
+    },
+    "geo-rain-to-springs": {
+      "title": "雨穿入泉水",
+      "explanation": "这节经文描述雨降下并穿过大地成为泉水。地下水科学跟随同一路径：渗入的水通过孔隙和裂缝移动，在地下水位与地表相遇处重新涌出。因此泉水是隐藏地下流动系统的排泄点。"
+    },
+    "geo-water-sunk-deep": {
+      "title": "如果你们的水沉下去",
+      "explanation": "这节经文问，如果人们依赖的水沉入大地深处，谁能带来流动的水。当抽水或干旱将地下水位降到井够不到之处时，井正以这种方式失效。这一问题突出对可及地下水的依赖。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fatawa al-Shabaka al-Islamiyya》——Various Authors，第 2 卷第 2991 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-springs-and-gardens": {
+      "title": "园圃旁的泉水",
+      "explanation": "这节经文将复苏的大地与枣椰和葡萄园及其中涌出的泉水结合。泉水通过即使在雨间也提供稳定水源，维持绿洲和山谷农场。保护泉水补给区使那供给不干涸或被污染。"
+    },
+    "geo-darkness-land-and-sea": {
+      "title": "陆地与海洋的黑暗",
+      "explanation": "这些经文谈到从陆地与海洋的黑暗中获救。阳光随海洋深度迅速消退，在约一公里以下，海洋处于仅被生物发光照亮的永久黑暗中。这一短语是一种反思，适合无光的深海及其他黑暗。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Madid fi Tafsir al-Qur'an al-Majid》——Ibn Ajiba，第 2 卷第 129 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-guidance-in-darkness": {
+      "title": "穿越海洋黑暗的指引",
+      "explanation": "这节经文将陆地与海洋黑暗中的指引与用于方向的星辰结合。水手历史上以星辰定位置，而深层洋流在船体下无声移动。本条反思黑暗、移动的海洋内部之上的导航。"
+    },
+    "geo-sea-water-pure": {
+      "title": "航行中的海水",
+      "explanation": "携带很少淡水的旅人被告知海水可用于小净，其死捕获是合法食物。这一规定承认海洋是可用资源，而饮用仍需要淡水，因为海水太咸。这是对海上生活的务实反思，而不是宣称海水可饮用。"
+    },
+    "geo-two-seas-sweet-salty": {
+      "title": "甜海与咸海",
+      "explanation": "这节经文描述两片海，一片甜而解渴，另一片咸而苦，其间有屏障和不可逾越的分隔。河流与海相遇处，较淡的水可以骑在较密的咸水之上，其间有明显的盐跃层。混合仍发生，但梯度可在长距离上持续。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Mawardi = al-Nukat wa al-Uyun》——al-Mawardi，第 4 卷第 149 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-two-seas-not-alike": {
+      "title": "两片不相同的海",
+      "explanation": "这节经文对比两片海，并指出从两者取鲜鱼和饰品。河口是最丰产的渔场之一，因为河流营养在盐度梯度上与海洋食物网相遇。淡水与咸水的对比是那种丰富性的物理基础。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Kathir》——Ibn Kathir，第 6 卷第 303 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-barrier-two-seas-naml": {
+      "title": "两海之间的屏障",
+      "explanation": "这里列出的迹象中有放置在两海之间的屏障。盐度和温度不同的水团之间的锋面抵抗立即混合，可被仪器追踪。屏障最好读作对这种锋面的暗示，而不是水中的固体墙。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Uthaymin: al-Naml》——Ibn Uthaymin，第 1 卷第 355 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-waves-like-mountains": {
+      "title": "如山般的波浪",
+      "explanation": "方舟被描绘在如山般的波浪中运行，努哈呼唤他的儿子。暴风海和海啸能升起使船只相形见绌的浪面，浪高随风速、持续时间和风区增长。这一比喻以直接言语捕捉危险海洋的尺度。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Hada'iq al-Rawh wa al-Rayhan fi Rawabi Ulum al-Qur'an》——Muhammad al-Amin al-Harari，第 13 卷第 95 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-sea-subjected-ships": {
+      "title": "骑乘海洋的船只",
+      "explanation": "这节经文谈到海洋被使可服务，以便船只凭命令在其上运行，人们寻求恩惠。浮力、洋流和可预测的风在发动机之前很久就使海上贸易成为可能。这一反思将海上旅行与水和空气的物理行为联系起来。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - Majma' al-Buhuth》——Various Authors，第 9 卷第 878 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-sea-voyage-umm-haram": {
+      "title": "异象中骑乘海洋",
+      "explanation": "在这则传述中，先知描述人们如王在宝座上骑乘海洋，乌姆·哈拉姆后来航行并在从坐骑跌落后去世。海上航行结合机会与波浪、天气和岸上事故的真实危险。这则传述是对海上风险的反思，而不是波浪力学的描述。"
+    },
+    "geo-earth-stirs-and-swells": {
+      "title": "贫瘠大地搅动并膨胀",
+      "explanation": "这节经文描绘大地贫瘠躺卧，然后雨落时搅动、膨胀并长出生长。润湿干土确实使黏土膨胀、种子吸水、微生物在数小时内重新活跃。这一顺序是对雨后土壤复苏的清晰暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 305 卷第 6 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-revives-earth-hadid": {
+      "title": "死亡后使大地复苏",
+      "explanation": "这节经文敦促人们知道安拉在死亡后使大地复苏。休眠种子、孢子和土壤生物能熬过干旱，水分返回时恢复生长。复苏被读作对活土壤那种韧性的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Liqa' al-Bab al-Maftuh》——Ibn Uthaymin，第 218 卷第 3 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-cultivating-dead-land": {
+      "title": "开垦无主土地",
+      "explanation": "这则传述给予开垦不属于任何人的土地者最强的权利。将贫瘠土地投入生产依赖土壤、水和持续照料，如果没有管理职责也能使土地退化。这则传述是对与责任相连的土地复苏的反思。"
+    },
+    "geo-mountain-streaks-colors": {
+      "title": "白、红与黑的条纹",
+      "explanation": "这些经文描述山岳有白色和红色不同深浅及极黑的条纹。暴露的岩层确实显示来自不同矿物质、氧化状态和火山沉积的这种条带。颜色是对山面可见层状成分的暗示。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fath al-Bayan fi Maqasid al-Qur'an》——Siddiq Hasan Khan，第 11 卷第 243 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-grown-from-earth": {
+      "title": "从大地生长，返回大地",
+      "explanation": "这些经文说人们如植物般从大地生长，将返回其中并再次被带出。埋葬将遗体置于土壤和沉积物中，随时间层层积累。本条是对大地既是起源又是安息处的反思，而不是化石记录主张。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - Majma' al-Buhuth》——Various Authors，第 10 卷第 1600 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-returned-to-earth": {
+      "title": "从大地，回到大地",
+      "explanation": "这节经文将从大地创造、返回其中和再次被带出结合。沉积作用埋葬落在洪泛平原、湖床和海底之物，在地层中保存痕迹。这一联系是对埋葬与层状的反思，而不是测年方法。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - Majma' al-Buhuth》——Various Authors，第 6 卷第 1036 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-seven-years-yusuf": {
+      "title": "七年播种与饥荒",
+      "explanation": "优素福将梦解释为七年勤奋播种、七个艰难年份消耗储备，然后一年雨。多年干旱是真实气候模式，粮食储存是抵御它的经典缓冲。这个故事是对干旱计划和粮食安全的直接记述。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Aysar al-Tafasir lil-Jaza'iri》——Abu Bakr al-Jaza'iri，第 2 卷第 618 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-years-of-drought-araf": {
+      "title": "干旱与果实短缺的年份",
+      "explanation": "这节经文讲述法老和他的族人被干旱年份和果实短缺所困。干旱减少土壤水分、开花坐果和果实产量，使艰难超出谷物本身。这一提及直接且细节上是农业的。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Karim - al-Muqaddam》——Muhammad Isma'il al-Muqaddam，第 65 卷第 11 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "geo-drought-rain-prayer": {
+      "title": "干旱，然后雨",
+      "explanation": "这则传述描述干旱中牲畜死亡、孩子饥饿，祈祷后雨降。干旱影响从牧场和水点级联到营养和迁徙。这则叙事反映那链条和雨带来的缓解，而不替代气候监测。"
+    },
+    "med-flee-leprosy": {
+      "title": "远离麻风病",
+      "explanation": "这则传述否认传染作为独立力量，却命令如逃避狮子般逃避麻风病人。现代医学通过病原体和暴露解释传播，汉森病事实上传染性弱且可用多药治疗治愈。保持距离的务实指示与那证据一起阅读，任何有症状的人应寻求医疗评估而不是污名。"
+    },
+    "med-sick-not-with-healthy": {
+      "title": "使病人远离健康者",
+      "explanation": "这则传述说不应将病人带到健康者处，同时否认自动传染。将传染性的人和动物与健康接触者分离仍是诊所、农场和疫情中的核心控制措施。这一配对教授预防而不宿命。"
+    },
+    "med-not-throw-destruction": {
+      "title": "不要招致毁灭",
+      "explanation": "这节经文命令在安拉的道路上花费，并禁止以自己的手将自己投入毁灭。公共卫生将这种谨慎读入避免不必要暴露、使用保护并遵循疫情指引。这是一种支持审慎预防的反思，而不是医疗建议的替代。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Majmu' Fatawa wa Maqalat Mutanawwi'a - Ibn Baz》——Ibn Baz，第 24 卷第 190 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-wash-hands-waking": {
+      "title": "醒来时洗手",
+      "explanation": "这则传述告诉从睡眠中醒来的人，在洗手三次之前不要将手浸入小净水，因为手可能在夜间触摸了不洁。与共享水、食物或脸接触前手卫生减少微生物转移。这一指示是早期、具体的卫生常规。"
+    },
+    "med-still-water-nasai": {
+      "title": "不要污染静水",
+      "explanation": "这则传述禁止在静水中小便然后用它小净。静水浓缩废物和病原体，保护水源免于排泄物是基础卫生。这一规则守护仪式洁净和社群健康。"
+    },
+    "med-pure-water-rain": {
+      "title": "被造纯净的水",
+      "explanation": "这节经文谈到雨作为纯水降下，使死地复苏并给人和牲畜饮用。安全水必须保护免于污染，需要时饮用前处理。这一描述是对水质作为要守护的祝福的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 124 卷第 5 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-fitrah-nails": {
+      "title": "菲特拉：指甲与梳理",
+      "explanation": "这则传述列出菲特拉的五种做法，包括剪指甲和修剪胡须。短而洁净的指甲减少其下携带的污垢和微生物，定期梳理支持皮肤和口腔卫生。这一清单将外表洁净与健康习惯结合。"
+    },
+    "med-siwak-purifies-mouth": {
+      "title": "西瓦克洁净口腔",
+      "explanation": "这则传述称西瓦克为口腔的洁净并使主喜悦。咀嚼枝条能机械去除牙菌斑，研究发现使用得当有益，尽管含氟牙膏和牙科护理仍重要。这一做法作为口腔卫生呈现，而不是牙病治疗的替代。"
+    },
+    "med-washing-before-prayer": {
+      "title": "洗脸、手与脚",
+      "explanation": "这节经文命令礼拜前洗脸和手至肘、抹头并洗脚。全天反复洗涤去除暴露皮肤和触摸食物与脸的手上的污垢。这是对仪式洗涤支持日常卫生的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Liqa' al-Bab al-Maftuh》——Ibn Uthaymin，第 8 卷第 3 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-eat-drink-not-excess": {
+      "title": "吃喝，不要过度",
+      "explanation": "这节经文允许吃喝同时禁止过度，并补充安拉不喜爱过度者。长期超出需要的能量摄入驱动体重增加，提高糖尿病和心血管疾病风险。这一命令是对饮食的直接节制原则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Munir - al-Zuhayli》——Wahba al-Zuhayli，第 7 卷第 14 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-food-suffices-more": {
+      "title": "一人的食物够两人",
+      "explanation": "这则传述说一人的食物够两人、两人的食物够四人，鼓励分享胜过囤积。分享餐食能抑制过食并将营养扩散给较少的人。这是对份量意识和慷慨的反思，而不是对任何个人的卡路里处方。"
+    },
+    "med-eat-good-not-transgress": {
+      "title": "吃美好的，不要逾越",
+      "explanation": "这节经文告诉以色列的子孙吃所提供的美好之物，不要在其中逾越。以适量有益食物构建的饮食比限制与过度的循环更好地保护代谢健康。这一警告被读作对均衡饮食的反思。"
+    },
+    "med-fasting-prescribed": {
+      "title": "为敬畏规定的斋戒",
+      "explanation": "这节经文规定斋戒，如为早期社群规定的，以便人们获得敬畏。斋戒期间身体从储存糖原转向脂肪氧化，胰岛素水平在餐间下降。所指目的的是精神的，生理效应因人和持续时间而异。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Safwat al-Tafasir》——Muhammad Ali al-Sabuni，第 1 卷第 109 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-fasting-shield": {
+      "title": "斋戒如盾牌",
+      "explanation": "这则传述称斋戒为盾牌，并指示斋戒者避免淫秽和争吵。围绕食物修习的自我调节可以带入斋戒期间的言语和脾气。任何斋戒在医学上不安全的人应使用豁免并寻求临床建议。"
+    },
+    "med-suhur-blessing": {
+      "title": "黎明前餐的祝福",
+      "explanation": "这则传述敦促吃苏胡尔，即黎明前餐，因为其中有祝福。长斋前吃喝支持全天能量和补水。这一建议适合明智准备，尤其在炎热气候。"
+    },
+    "med-water-every-living": {
+      "title": "水与一切生物",
+      "explanation": "这节经文将曾连为一体的诸天与大地与使一切生物由水而造结合。人类细胞、血液和消化都依赖水，脱水损害认知、肾脏和循环。这节经文是对水作为生命媒介的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 52 卷第 2 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-drink-three-breaths": {
+      "title": "分三口气饮水",
+      "explanation": "这则传述描述在器皿外分三口气饮水，称它更解渴、更有益健康。饮水时停顿减慢摄入并减少吞气，能缓解胃部不适。这是适度的餐桌习惯，而总液体需要取决于热、活动和健康。"
+    },
+    "med-milk-palatable": {
+      "title": "纯净可口的乳汁",
+      "explanation": "这节经文描述乳汁从牲畜废物与血液之间纯净可口地涌出供饮者。乳汁提供液体、蛋白质、钙和能量，尽管耐受和饮食需要在人与人之间不同。这一描述反思动物身体产生的滋养。"
+    },
+    "med-every-disease-treatment": {
+      "title": "治疗与疾病一同被造",
+      "explanation": "这则传述说安拉没有创造疾病而不也创造其治疗。那希望驱动寻找疗法，但一些状况仍缺乏治愈，治疗必须测试安全和益处。这则传述被读作鼓励寻求循证护理，而不是对任何产品的保证。"
+    },
+    "med-unqualified-practitioner": {
+      "title": "无资格从业者的责任",
+      "explanation": "这则传述使任何在不被知为从业者时行医并造成伤害的人负责。许可、训练和问责在每个时代保护患者免于不安全治疗。这一原则支持咨询合格专业人士而不是未经测试的从业者。"
+    },
+    "med-he-heals-me": {
+      "title": "当我生病，祂治愈我",
+      "explanation": "易卜拉欣说当他生病时，是他的主治愈他，将康复最终置于安拉。信士通常将祈祷与医学、手术和康复作为手段结合。这节经文是对疾病中信赖的反思，而不是拒绝治疗的理由。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Kathir》——Ibn Kathir，第 6 卷第 132 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-honey-verse": {
+      "title": "蜂蜜与对人们的疗愈",
+      "explanation": "这节经文描述来自蜜蜂颜色各异的饮品，其中有对人们的疗愈。蜂蜜有抗菌性质，证据支持某些用途如某些伤口敷料和咳嗽缓解，但它不是万能药，绝不能给十二个月以下婴儿。严重疾病需要专业诊断和治疗，并配合任何家庭疗法。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Karim wa I'rabuhu wa Bayanuhu - al-Durra》——Muhammad Ali Taha al-Durra，第 5 卷第 222 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-black-seed": {
+      "title": "历史做法中的黑籽",
+      "explanation": "这则传述谈到黑籽中对除死亡外每种疾病的疗愈，反映它作为疗法和香料的长期使用。对 Nigella sativa 的现代研究显示一些生物活性，但不确立它为一般疾病的治愈，它能与药物相互作用。它不应替代处方治疗，医疗建议应优先。"
+    },
+    "med-cupping-three-things": {
+      "title": "三件事中的拔罐",
+      "explanation": "这则传述提到拔罐、一口蜂蜜和烙灸，同时为社群禁止烙灸。拔罐是历史做法，其对大多数状况的证据有限，湿拔罐有感染、烧伤和失血风险。任何考虑它的人应寻求合格医疗建议和无菌、受监管护理，而不是自我治疗。"
+    },
+    "med-fever-cool-water": {
+      "title": "以水冷却发热",
+      "explanation": "这则传述描述发热来自火的热，并指示以水冷却它。现代指引提倡液体、轻衣和需要时退热药，并警告冰浴或酒精擦拭能引起寒战或伤害。持续、极高或令人担忧的发热，尤其婴儿，需要及时医疗护理。"
+    },
+    "med-visit-sick-fever": {
+      "title": "探访发热病人",
+      "explanation": "这则传述展现先知探访病人并说希望的话语，疾病将是赎罪。探访和安慰患者支持士气并帮助家人及早注意到恶化。安慰话语陪伴、绝不替代发热严重或持续时的评估。"
+    },
+    "med-ayyub-cool-spring": {
+      "title": "给艾优布的清凉泉水",
+      "explanation": "艾优布被告知击打地面，一股清凉泉水出现，供他在苦难后洗涤和饮用。凉水、休息和补水是许多疾病包括发热的基本安慰。这个故事是对缓解的反思，而发热原因仍需要诊断。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Mawsu'a al-Qur'aniyya》——Ibrahim al-Ibyari，第 11 卷第 72 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-weaning-two-years": {
+      "title": "两年断奶",
+      "explanation": "这节经文将感恩父母与母亲在虚弱中怀孩子并在两年中断奶结合。世界卫生组织建议纯母乳喂养约六个月，并以辅食持续母乳喂养至两年及以后。所指持续时间与那指引作为持续滋养的反思相符。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit lil-Wahidi》——al-Wahidi，第 3 卷第 443 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-thirty-months": {
+      "title": "怀胎与断奶：三十个月",
+      "explanation": "这节经文描述母亲艰难怀孩子，他的怀胎和断奶共三十个月。与两年断奶经文一起读，它长期为最短怀孕和哺乳持续时间的讨论提供依据。现代护理增加产前监测和对母婴的营养支持。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mabahith al-Tafsir li-Ibn al-Muzaffar al-Razi》——Abu al-Fada'il ibn al-Muzaffar al-Razi，第 1 卷第 278 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-milk-kinship": {
+      "title": "乳汁创造亲属关系",
+      "explanation": "这则传述将哺乳视为如血亲般创造通婚禁令，承认通过哺乳形成的深厚纽带。母乳也转移抗体和免疫因子，保护婴儿免于感染。这一法律裁定是对那早期滋养重要性的反思。"
+    },
+    "med-womb-darknesses": {
+      "title": "子宫黑暗中的创造",
+      "explanation": "这节经文描述在母亲体内三重黑暗中阶段接阶段的创造。子宫、胎膜和腹壁确实以层层保护包围发育中的婴儿。这是对隐藏发育的反思，而产前扫描和护理监测生长与风险。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Ma'mun ala Manhaj al-Tanzil wa al-Sahih al-Masnun》——Ma'mun Hammush，第 6 卷第 589 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-stages-in-womb": {
+      "title": "从尘土到童年的阶段",
+      "explanation": "这节经文追踪人类创造历经阶段，并指出有些人早逝、有些人到达衰弱老年。胚胎和胎儿发育确实以产前护理追踪的有序阶段展开。这段经文是对始于出生前的生命历程的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 17 卷第 117 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-pregnant-fasting-waived": {
+      "title": "怀孕时免除斋戒",
+      "explanation": "这则传述以这里传述的措辞说，安拉为旅人、孕妇和病人免除斋戒。怀孕增加营养和液体需要，斋戒决定应与了解个人风险的临床医生一起作出。这一让步保护母婴免于艰难。"
+    },
+    "med-suckling-wages": {
+      "title": "公平支付哺乳报酬",
+      "explanation": "这些经文安排分离后的哺乳，有公平支付和父母间按能力的咨询。在家庭承受压力时物质支持哺乳母亲保护婴儿营养。这一裁定将喂养婴儿与对母亲的公正结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Khazin Lubab al-Ta'wil fi Ma'ani al-Tanzil》——al-Khazin，第 4 卷第 309 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-musa-suckled": {
+      "title": "哺育他，不要害怕",
+      "explanation": "穆萨的母亲被启示哺育他，当她为他害怕时将他投入河中，并有返回的应许。早期母乳喂养在生命最初几天给予富含抗体的初乳。这个故事是对危险下母性照料的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Maraghi》——al-Maraghi, Ahmad ibn Mustafa，第 20 卷第 37 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "med-tahnik-newborn": {
+      "title": "以枣做塔赫尼克",
+      "explanation": "这则传述描述新生儿易卜拉欣被命名、以枣做塔赫尼克并受祝福。它被记录为欢迎的历史做法，而现代指引建议纯母乳喂养约六个月，幼儿不给蜂蜜或甜糊。家庭应遵循当前儿科建议喂养新生儿。"
+    },
+    "psych-tested-loss": {
+      "title": "以恐惧、饥饿与损失考验",
+      "explanation": "这些经文宣布以恐惧、饥饿和财富、生命与果实损失考验，并向说他们属于安拉并归向祂的耐心者报喜。损失后的悲伤通常历经渴望、麻木和逐渐重新投入的波浪。这些经文在那过程中框定耐心和意义建构。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fath al-Bayan fi Maqasid al-Qur'an》——Siddiq Hasan Khan，第 1 卷第 319 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-not-lose-heart": {
+      "title": "不要灰心或悲伤",
+      "explanation": "吴侯德挫折后，信士被告知不要灰心或悲伤，因为如果他们是信士，他们将占上风。在更大目的内重构失败能保护士气，防止绝望硬化为无助。这是对损失后集体应对的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Karim - al-Muqaddam》——Muhammad Isma'il al-Muqaddam，第 26 卷第 4 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-eyes-weep-heart-grieves": {
+      "title": "眼睛流泪，心悲伤",
+      "explanation": "在他的幼儿易卜拉欣去世时，先知说眼睛流泪、心悲伤，而舌头只说使主喜悦的。这则传述肯定眼泪与信仰和耐心相容。健康的悲伤允许表达而不是要求麻木。"
+    },
+    "psych-trust-provision": {
+      "title": "信赖与来自无形方式的供给",
+      "explanation": "这些经文应许，谁敬畏安拉，谁找到出路和来自意想不到之处的供给，信赖安拉足够。超越自己控制的支持感能在不确定期间降低威胁评估。持续焦虑仍值得专业帮助，并配合精神应对。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Durar al-Muntaqat min al-Kalimat al-Mulqat》——Amin al-Shaqawi，第 5 卷第 404 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-cave-do-not-grieve": {
+      "title": "山洞中：不要悲伤",
+      "explanation": "迁徙期间躲在山洞中，先知安慰阿布·伯克尔不要悲伤，因为安拉与他们同在。感知到的陪伴和可信赖者的平静安慰缓冲压力反应。这一场景是对威胁下共同调节的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Taysir al-Latif al-Mannan fi Khulasat Tafsir al-Qur'an》——Abd al-Rahman al-Sa'di，第 1 卷第 236 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-refuge-worry-grief": {
+      "title": "避难于忧虑与悲伤",
+      "explanation": "这一祈祷寻求避难于忧虑与悲伤、无能与懒惰、怯懦、吝啬、债务和被压倒。精确命名压力源是应对和解决问题的第一步。这一祈祷是精神做法，可以与焦虑障碍的治疗和医疗并置。"
+    },
+    "psych-restrain-anger-pardon": {
+      "title": "克制愤怒，宽恕人们",
+      "explanation": "敬畏安拉者被描述为在安逸与艰难中花费、克制愤怒并宽恕人们。反应前停顿使唤醒下降，使选择反应比冲动反应更可能。这节经文将冲动控制与宽恕作为配对技能结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Asas fi al-Tafsir》——Sa'id Hawwa，第 2 卷第 879 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-forgive-when-angry": {
+      "title": "愤怒时宽恕",
+      "explanation": "信士被描述为避免大罪，愤怒时宽恕。愤怒后宽恕能减少反刍和生理压力，而不在伤害持续处要求重新建立信赖。这节经文是对安全释放怨恨的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 25 卷第 44 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-do-not-get-angry": {
+      "title": "不要愤怒",
+      "explanation": "一个人反复请求建议，每次被告知不要愤怒。简短、重复的指示作为难忘规则，用于唤醒下推理变窄的时刻。现代愤怒工作为同一目标增加呼吸、离开场景和重新评估。"
+    },
+    "psych-restrain-soul-desire": {
+      "title": "克制灵魂免于欲望",
+      "explanation": "这些经文应许乐园给畏惧站在主前并克制灵魂免于低级欲望的人。延迟满足需要将未来结果记在心中对抗即时拉力。这些经文将那克制框定为有长远视野的崇拜。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 30 卷第 80 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-patience-and-prayer": {
+      "title": "通过耐心与祈祷求助",
+      "explanation": "信士被告知通过耐心和祈祷求助，并保证安拉与耐心者同在。结构化停顿和仪式能打断冲动并恢复深思熟虑的选择。这节经文是对耐心作为主动做法而非被动等待的反思。"
+    },
+    "psych-paradise-hardships": {
+      "title": "被艰难环绕的乐园",
+      "explanation": "这则传述说乐园被艰难环绕，火狱被欲望环绕。值得的目标通常要求现在容忍不适以换取以后益处，这是延迟满足的核心。这一意象使那权衡生动难忘。"
+    },
+    "psych-remember-and-thank": {
+      "title": "记念我，感谢我",
+      "explanation": "这节经文命令记念安拉以便祂记念信士，感谢祂而不否认。注意到所受美好的感恩做法与更好情绪和关系满意度相关。这节经文将感谢与记念而非仅仅感觉联系。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi Mahasin al-Ta'wil》——Jamal al-Din al-Qasimi，第 1 卷第 432 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-eat-and-thank": {
+      "title": "吃供给并感谢",
+      "explanation": "这节经文命令吃合法美好的供给并感谢安拉的祝福。带着感恩品味食物能减慢进食并提高对足够的意识。这是一种将滋养、合法性与感谢结合的反思。"
+    },
+    "psych-look-at-lower": {
+      "title": "在世俗方面看较低者",
+      "explanation": "这则传述指示看财富和外表较低者而不是较高者，以免轻视安拉的祝福。这种向下比较抵消不断向上比较驱动的嫉妒。这一建议是建立在注意力上的务实感恩练习。"
+    },
+    "psych-sincere-worship": {
+      "title": "以真诚虔诚崇拜",
+      "explanation": "这节经文说人们只被命令以真诚虔诚崇拜安拉、确立礼拜和给予天课。从内在价值而非观众认可行动，在认可缺席时维持动机。这节经文是对意图作为行动框架的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Ma'mun ala Manhaj al-Tanzil wa al-Sahih al-Masnun》——Ma'mun Hammush，第 8 卷第 515 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-charity-showing-off": {
+      "title": "被炫耀败坏的施舍",
+      "explanation": "这节经文警告信士不要以提醒和伤害使施舍无效，如为被人们看见而花费的人。动机对结果重要，表演性给予能损害尊严和关系。这一比喻是对审查自己动机的反思。"
+    },
+    "psych-hearts-and-deeds": {
+      "title": "祂看心与行为",
+      "explanation": "这则传述说安拉不看形体或财富，而看心和行为。以外表和地位判断是有充分记录的偏见，而意图和行为是品格的更好指引。这则传述将评估重新框定到内在生命。"
+    },
+    "psych-feed-poor-orphan-captive": {
+      "title": "喂养穷人、孤儿与俘虏",
+      "explanation": "这些经文称赞出于对安拉的爱喂养穷人、孤儿和俘虏、不求奖赏或感谢的人。不期待回报的利他是成熟同理心的标志。这段经文甚至将关怀扩展到俘虏，是关切的显著拓宽。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Maraghi》——al-Maraghi, Ahmad ibn Mustafa，第 29 卷第 164 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-steep-path-feeding": {
+      "title": "陡峭之路：释放与喂养",
+      "explanation": "这些经文称释放奴隶和在饥饿日喂养孤儿或贫困者为陡峭之路。代价高昂的帮助，尤其资源稀缺时，以行动表达同理心。这一意象是对费力同情的反思。"
+    },
+    "psych-believers-one-body": {
+      "title": "信士如一个身体",
+      "explanation": "这则传述将信士在相互爱与同情中比作一个身体，一个肢体受苦时以发热和失眠回应。同理关切在群体中扩散并激励照料受伤成员。这一比喻是共享感受的直接模型。"
+    },
+    "psych-reconcile-believers": {
+      "title": "在你们兄弟之间和解",
+      "explanation": "这些经文命令以公正和公平在交战信士之间缔造和平，称信士为兄弟。恢复公平的调解防止怨恨硬化为报复循环。这段经文给和解既程序又亲属框架。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Majallat Majma' al-Fiqh al-Islami》——Various Authors，第 11 卷第 815 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-repel-evil-better": {
+      "title": "以更好者击退邪恶",
+      "explanation": "这节经文教导以更好者击退邪恶，以便敌人可能成为亲密朋友，这是耐心者达到的地位。降级和意外的善意能打断敌意归因并开启修复。这是对转变冲突而非仅仅赢得冲突的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Sa'di = Taysir al-Karim al-Rahman》——Abd al-Rahman al-Sa'di，第 1 卷第 749 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-prophet-reconciles": {
+      "title": "出去和解",
+      "explanation": "这则传述讲述先知与同伴出去在 Banu Amr ibn Awf 争执群体之间和解。受尊敬的调解者亲自到达标志认真并降低退让成本。这一例子是对主动缔造和平的反思。"
+    },
+    "psych-peoples-to-know": {
+      "title": "民族与部落以便彼此认识",
+      "explanation": "这节经文说人类被造为民族和部落以便彼此认识，尊贵仅凭敬畏。平等地位下跨群体接触减少偏见并构建更广泛归属。这节经文是对多样性作为相识设计的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Liqa' al-Bab al-Maftuh》——Ibn Uthaymin，第 125 卷第 4 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-hold-together": {
+      "title": "共同紧握，不要分裂",
+      "explanation": "这节经文命令共同紧握安拉的绳索不要分裂，回忆曾经敌意变为兄弟情谊。共享身份和共同目的保护群体免于碎片化和孤独。这一命令是直接凝聚原则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit li-Tantawi》——Muhammad Sayyid Tantawi，第 2 卷第 199 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-believer-building": {
+      "title": "信士如建筑",
+      "explanation": "这则传述将信士比作另一信士如墙的砖相互加强，手指交错。社会支持缓冲压力并改善整个生命周期的健康结果。这一意象是抵御孤立相互加强的直接模型。"
+    },
+    "psych-lord-not-forsaken": {
+      "title": "你的主没有离弃你",
+      "explanation": "这些经文安慰先知他的主没有离弃或厌恶他，后来者比先前者更好。创伤后，恢复被托住和有未来的感觉能抵消被遗弃信念。这段经文是对启示痛苦停顿后安慰的反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Taysir al-Tafsir lil-Qattan》——Ibrahim al-Qattan，第 3 卷第 437 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-burden-capacity": {
+      "title": "没有灵魂被加负超出能力",
+      "explanation": "这节经文指出安拉不加负灵魂超出其能力，并教导宽恕和仁慈的祈祷。将要求感知为可熬过支持应对，而压倒性创伤仍需要他人照料和支持。这节经文是对局限与仁慈的反思，而不是否认痛苦。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Hada'iq al-Rawh wa al-Rayhan fi Rawabi Ulum al-Qur'an》——Muhammad al-Amin al-Harari，第 4 卷第 149 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-thorn-expiation": {
+      "title": "哪怕一根刺的扎",
+      "explanation": "这则传述说没有疲劳、疾病、忧愁或痛苦降临穆斯林，哪怕一根刺的扎，而没有罪的赎罪。在痛苦中找到意义能帮助适应，前提是不阻碍治疗或安全。这则传述是对痛苦内重要性的反思。"
+    },
+    "psych-not-despair-mercy-yusuf": {
+      "title": "不要对安拉的仁慈绝望",
+      "explanation": "雅各布派儿子寻找优素福和他的兄弟，禁止对安拉的缓解绝望，说只有不信者对它绝望。希望在证据薄弱、悲伤古老时维持寻找行为。这一命令是习得性无助的直接解药。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 13 卷第 35 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-not-despair-sins": {
+      "title": "不要绝望，无论罪多大",
+      "explanation": "这节经文对逾越自己的仆人说话，禁止对安拉仁慈绝望，因为祂宽恕一切罪。凝结为无望的羞耻阻碍悔改和修复，而希望重新开启两者。这节经文是对绝望的直接干预。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ahmad Hutayba》——Ahmad Hutayba，第 358 卷第 2 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-good-opinion-allah": {
+      "title": "我如我的仆人所想的我",
+      "explanation": "这则传述说安拉如祂的仆人所想的祂，仆人记念祂时祂与他同在。期望塑造坚持，对支持的希望看法能维持艰难中的努力。这则传述是对锚定在记念中的乐观的反思。"
+    },
+    "psych-walk-humbly": {
+      "title": "谦逊地在大地上行走",
+      "explanation": "至仁主的仆人被描述谦逊地在大地上行走，以和平回答无知者。步态和言语的谦逊降低地位竞争和喂养它们的偏见。这一肖像是低自我的直接行为图景。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Ma'mun ala Manhaj al-Tanzil wa al-Sahih al-Masnun》——Ma'mun Hammush，第 5 卷第 436 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-luqman-walk-moderate": {
+      "title": "鲁格曼：适中你的步伐",
+      "explanation": "鲁格曼建议儿子不要轻蔑地从人们转开脸颊、不要得意行走，要适中步伐并降低声音。轻蔑肢体语言损害关系并标志膨胀的自重要性。这一劝告是谦逊的直接训练。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baghawi》——al-Baghawi, Abu Muhammad，第 6 卷第 288 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "psych-speck-of-pride": {
+      "title": "一粒傲慢",
+      "explanation": "这则传述警告，心中有傲慢微粒的人不得进入乐园，然后澄清喜爱漂亮衣服不是傲慢，傲慢是拒绝真理并鄙视人们。这一定义精确针对自我偏见，而不是健康的自我呈现。这是对傲慢的直接诊断。"
+    },
+    "eco-ant-nation-not-burned": {
+      "title": "一只蚂蚁，整个民族",
+      "explanation": "这则圣训责备一位因一只蚂蚁咬他而烧掉整个蚁群的先知，问一个颂扬安拉的整个民族是否应为一咬而被摧毁。群居昆虫是有组织的社群，其丧失移除翻土、种子传播和其他物种的食物。这则传述教导比例回应和尊重整个生物社群。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud li-Ibn Raslan》——Ibn Raslan，第 11 卷第 488 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-mecca-sanctuary-wildlife": {
+      "title": "树木与猎物安全的圣地",
+      "explanation": "这则圣训宣布麦加为圣地，那里荆棘灌木不被连根拔起、树木不被砍伐、猎物不被追赶。保护区如今是核心保护工具，因为不受干扰的栖息地使物种进食、繁殖和恢复。圣地规则是早期、基于地点的植物与动物共同保护。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Kifayat al-Akhyar fi Hall Ghayat al-Ikhtisar》——Taqi al-Din al-Hisni，第 1 卷第 230 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-creatures-dispersed": {
+      "title": "分散在诸天与大地中的生物",
+      "explanation": "这节经文称诸天与大地的创造和分散其中的生物为安拉的迹象，祂意欲时有能力聚集它们。生物多样性正是那种分散，物种跨越从土壤到树冠到深海的栖息地分布。这节经文将生物的多样性呈现为要研究和保护的迹象。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 25 卷第 37 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-every-animal-from-water": {
+      "title": "每种动物皆由水造",
+      "explanation": "这节经文描述每种动物皆由水造，然后列出爬行、用两条腿行走和用四条腿行走的生物。生命依赖细胞和栖息地中的水，动物身体计划围绕那共享需求多样化。作为暗示阅读，这节经文将起源统一与形式多样结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 109 卷第 3 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-hima-protected-pasture": {
+      "title": "希马：保留的牧地",
+      "explanation": "这则圣训为安拉和祂的使者保留希马，即受保护牧场，并指出一个具名地点留作天课动物的放牧。让牧场休息于开放放牧使草恢复、根保持土壤、食草动物在匮乏季节找到饲料。管理的放牧保留区仍是抵御过度放牧和土地退化的实用工具。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Wafa' al-Wafa' bi-Akhbar Dar al-Mustafa》——al-Samhudi，第 3 卷第 220 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-food-chain-abasa": {
+      "title": "从雨到谷物到饲料",
+      "explanation": "这些经文追踪雨倾泻、大地裂开，然后谷物、葡萄、草药、橄榄、枣椰和茂密园圃作为人和牲畜的供给。那顺序是食物网概要，从水和土壤经生产者到人和动物消费者。这段经文教导食用者看见喂养他们的链条。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Hadith》——Muhammad Izza Darwaza，第 2 卷第 126 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-livestock-provision": {
+      "title": "牲畜：温暖、食物与运输",
+      "explanation": "这些经文列出为人们创造的牲畜，给予温暖和益处、食物、傍晚返回和清晨外出时的美，以及运到遥远土地的负荷。驯化动物将人无法消化的草转化为乳、肉、纤维和牵引。相互依存是真实的，它携带喂养和休息的义务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Allah Yuhaddith Ibadahu an Nafsihi》——Umar Sulayman al-Ashqar，第 1 卷第 186 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-livestock-subdued": {
+      "title": "骑乘、食用和饮用牲畜",
+      "explanation": "这些经文说牲畜被创造并为人们驯服，有些骑乘有些食用，从中获得益处和饮品，并问人们难道不感恩。食草动物将能量从牧场植物转移到人类食物，这正是草地健康和动物健康共同升降的原因。这里的感恩与承认那种依赖相连。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Kathir》——Ibn Kathir，第 6 卷第 357 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-pairs-of-fruit": {
+      "title": "每种果实的成对",
+      "explanation": "这节经文描述大地展开有山岳和河流，每种果实的两种被置其中，夜覆盖昼，是给反思者的迹象。果实只在授粉后形成，常常需要蜜蜂和其他昆虫在花之间移动花粉。植物生殖中的成对正是传粉者网络保持运作的。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Qur'an wa I'jazuhu al-Ilmi》——Muhammad Isma'il Ibrahim，第 1 卷第 145 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-palm-pollination-knowledge": {
+      "title": "为枣椰授粉：世俗知识",
+      "explanation": "这则圣训报告人们将枣椰雄性部分转移到雌性，停止时产量差，先知告诉他们他们更了解世俗事务。枣椰人工授粉至今仍实行，因为仅风常常在果园中给予差的坐果。这则传述尊崇关于植物如何生殖的观察、实用知识。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mafhum Tajdid al-Din》——Bistami Muhammad Sa'id，第 1 卷第 244 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-four-creatures-not-killed": {
+      "title": "四种不可杀的生物",
+      "explanation": "这则圣训禁止杀四种生物：蚂蚁、蜜蜂、戴胜和雀鹰。蚂蚁和蜜蜂是传粉者、土壤工作者和支持更广泛食物网的猎物，而所提鸟类是食虫者。这样的短保护清单是物种保护的早期形式。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Ibn Majah lil-Harari = Murshid Dhawi al-Hija wa al-Haja ila Sunan Ibn Majah》——Muhammad al-Amin al-Harari，第 19 卷第 74 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-gardens-grain-pairs": {
+      "title": "园圃、谷物与成对果实",
+      "explanation": "这节经文描述雨长出各种植物、绿色生长、堆叠谷物、枣椰簇、葡萄、橄榄和石榴，相似却不同，并邀人观看果实成熟。开花植物在那果实形成前通过花粉转移生殖，常常由昆虫。这节经文将注意力引向成熟作为值得仔细观察的迹象。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Samarqandi = Bahr al-Ulum》——Abu al-Layth al-Samarqandi，第 1 卷第 471 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-shared-water-pasture-fire": {
+      "title": "水、牧场与火是共享的",
+      "explanation": "这些传述说穆斯林共享三件事，草、水和火，水、牧场和火不能拒绝任何人。放牧地和水点等公地在访问被围封或无规则过度使用时崩溃。将它们视为共享必需品是干旱之地的管理原则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud lil-Abbad》——Abd al-Muhsin al-Abbad，第 396 卷第 19 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-water-you-drink": {
+      "title": "你们喝的水",
+      "explanation": "这些经文问人们是否考虑过他们喝的水，是他们从云中降下它还是安拉，并指出它本可被变苦。淡水是所有水的小而可再生部分，仅通过雨循环补充。这一问题将每口饮水变成不要浪费它的提醒。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Razi = Mafatih al-Ghayb aw al-Tafsir al-Kabir》——al-Fakhr al-Razi，第 29 卷第 422 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-pure-water-rain": {
+      "title": "降下的纯水",
+      "explanation": "这些经文描述风作为喜讯被派，纯水从天空降下使死地复苏并给牲畜和许多人饮用。雨天然含盐低，这正是它渗入而非径流时能淋洗土壤并补充含水层的原因。捕获和保护那水是基本保护。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi Mahasin al-Ta'wil》——Jamal al-Din al-Qasimi，第 7 卷第 430 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-revive-barren-land": {
+      "title": "谁使贫瘠土地复苏",
+      "explanation": "这些传述说谁使贫瘠土地复苏，或将其投入开垦，谁有最强主张，不义的侵占没有权利。以水、土壤照料和种植恢复退化土地使它返回生产，同时储存碳和栖息地。这一规则奖赏恢复工作而非仅仅占有。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fayd al-Qadir》——Abd al-Ra'uf al-Munawi，第 6 卷第 39 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-cultivate-or-share-land": {
+      "title": "开垦它或让你的兄弟开垦",
+      "explanation": "这则圣训说谁有土地应自己开垦或给兄弟开垦，而不是在他人需要食物时让它闲置。使适宜土地保持仔细生产，并分享访问，支持粮食安全而不清除新栖息地。饥饿邻居旁闲置的肥沃土地被呈现为道德问题。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Ibn Majah lil-Harari = Murshid Dhawi al-Hija wa al-Haja ila Sunan Ibn Majah》——Muhammad al-Amin al-Harari，第 14 卷第 234 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-harvest-day-due": {
+      "title": "在收获日给予应得",
+      "explanation": "这节经文描述园圃、枣椰、作物和橄榄，命令吃其果实并在收获日给予应得，禁止浪费。在收获时分享一部分产量，在储存损失和投机之前，是田边粮食政策。同一经文将生产、分配和克制结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 2 卷第 185 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-destroying-crops-livestock": {
+      "title": "摧毁作物与牲畜是腐败",
+      "explanation": "这节经文谴责那转身时努力在大地传播腐败并摧毁作物和牲畜的人，说安拉不喜爱腐败。烧田、毒水或屠杀畜群摧毁社群多年依赖的生产基础。在冲突中保护作物和动物如今也是人道法规则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Ta'liq wa al-Idah ala Tafsir al-Jalalayn, vol. 1》——Abd al-Rahman ibn Nasir al-Barrak，第 1 卷第 432 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-eat-drink-without-extravagance": {
+      "title": "吃喝而不奢侈",
+      "explanation": "这则圣训允许吃、喝、施舍和穿衣，只要不涉及奢侈或虚荣。过度消费驱动排放、浪费和债务，而在足够之外增加很少福祉。所划界限不在使用与拒绝之间，而在足够与过度之间。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Subul al-Salam Sharh Bulugh al-Maram》——al-San'ani，第 4 卷第 626 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-squanderers-brothers": {
+      "title": "不要浪费地挥霍",
+      "explanation": "这些经文命令给予亲属、穷人和滞留的旅人应得，禁止浪费地挥霍，称挥霍者为恶魔的兄弟。浪费被框定为分配失败，因为挥霍的本可满足具名者的权利。减少浪费和满足需要被呈现为一个义务，而不是两个。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 3 卷第 253 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-lote-tree-shade": {
+      "title": "不要砍遮阴树",
+      "explanation": "这则圣训严厉警告砍伐枣树，阿布·达乌德解释它指无权利砍伐旅人和野兽在其阴凉下庇护的树。炎热干燥地方的遮阴树是人和动物的基础设施，使地面凉爽并保持土壤。无需要移除它们摧毁多年生长的共享益处。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tawdih li-Sharh al-Jami' al-Sahih》——Ibn al-Mulaqqin，第 15 卷第 240 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-good-tree-roots-branches": {
+      "title": "好树，根稳固枝达天空",
+      "explanation": "这些经文将好言比作好树，根稳固、枝达天空，凭主的许可每季结果。成熟树确实做那工作，以根锚定土壤，将水和碳提升到树冠和果实。这一意象尊崇长寿树为稳定、季节性给予者。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Irshad al-Sari li-Sharh Sahih al-Bukhari》——al-Qastallani，第 7 卷第 188 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-fire-from-green-tree": {
+      "title": "从绿树取火",
+      "explanation": "这节经文说安拉从绿树为人们造火，人们从中点火。木材储存光合作用捕获的太阳能，这正是绿色生长后来燃烧时能释放热的原因。这节经文将活树与人类能量结合，从而与重新种植被砍之物的义务结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Karim wa I'rabuhu wa Bayanuhu - al-Durra》——Muhammad Ali Taha al-Durra，第 7 卷第 778 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-no-corruption-after-reform": {
+      "title": "在其改革后不要腐败大地",
+      "explanation": "这节经文禁止在大地被整顿后造成腐败，命令以恐惧和希望呼唤安拉。已恢复、梯田化、种植或保护的土地能被倾倒、过度放牧或粗心清除迅速破坏。这节经文保护改革本身，不只是未触土地。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Zad al-Masir fi Ilm al-Tafsir》——Ibn al-Jawzi，第 2 卷第 130 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-world-green-stewards": {
+      "title": "世界是绿色的，你们是管理者",
+      "explanation": "这则圣训称世界甜美绿色，说安拉将人们安置其中作为继承者看他们如何行动。管理语言使土地照料成为将被审查的信托，而不是无限提取的许可。退化土壤、水和栖息地是那信托如何保持的证据。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Jawami' al-Akhbar - Abd al-Karim al-Khudayr》——Abd al-Karim al-Khudayr，第 9 卷第 4 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-thirsty-dog-well": {
+      "title": "给口渴狗的水",
+      "explanation": "这些传述讲述一个人爬下井、喝水，然后再次爬下为一只喘气并因渴吃泥的狗装鞋，并被宽恕。动物如人般受渴，提供水是现代动物照料标准承认的基本福利义务。奖赏附于注意到另一生物的痛苦并行动。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Kawthar al-Ma'ani al-Darari fi Kashf Khabaya Sahih al-Bukhari》——Muhammad al-Khidr al-Shinqiti，第 4 卷第 410 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-emaciated-camel": {
+      "title": "关于这些动物畏惧安拉",
+      "explanation": "这则圣训报告先知经过一头消瘦骆驼，说关于这些不会说话的动物畏惧安拉，只在适合时骑乘、适合时喂养。工作动物需要食物、休息和与状况匹配的负荷，同样的义务如今写入福利法规。不能说话的动物仍对饲养者有主张。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mirqat al-Mafatih Sharh Mishkat al-Masabih》——al-Mulla Ali al-Qari，第 6 卷第 2204 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-every-creature-provision": {
+      "title": "每个生物的供给在安拉身上",
+      "explanation": "这节经文说大地上没有生物，其供给不在安拉身上，祂知道它的居所和存放处。野生动物依赖在正确季节提供食物、水和庇护的栖息地。摧毁那栖息地切断经文说保证的供给，使栖息地照料成为义务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Lata'if al-Isharat = Tafsir al-Qushayri》——Abd al-Karim al-Qushayri，第 2 卷第 123 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-rain-springs-earth": {
+      "title": "雨、泉水与多色作物",
+      "explanation": "这节经文描述水从天空降下，作为泉水穿过大地，长出颜色各异的作物，然后枯萎崩碎。那是陆地水循环、渗透、地下水流动和植物生长，随后腐朽将碳返回土壤。更新与分解被展现为一个连续过程。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Razi = Mafatih al-Ghayb aw al-Tafsir al-Kabir》——al-Fakhr al-Razi，第 26 卷第 439 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-water-in-measure": {
+      "title": "按量降下的水",
+      "explanation": "这节经文说水按量从天空降下并安顿在大地中，祂有能力将它带走。含水层和土壤水分是有限储存，以有限速率补给并被过度抽水耗竭。按补给量度使用是按量之水的务实含义。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Kashshaf - Wa ma'ahu al-Intisaf wa Mashahid al-Insaf wa al-Kafi al-Shaf》——al-Zamakhshari，第 3 卷第 179 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-do-not-curse-wind": {
+      "title": "不要诅咒风",
+      "explanation": "这则圣训禁止诅咒风，称它来自安拉的仁慈，带来雨和微风或摧毁，教导请求它的好并避难于它的恶。风移动水分、花粉和种子，驱动更新水并分散生命的天气系统。这则传述以理解其双重角色替代诅咒自然力。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Ibn Majah lil-Harari = Murshid Dhawi al-Hija wa al-Haja ila Sunan Ibn Majah》——Muhammad al-Amin al-Harari，第 22 卷第 98 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eco-barren-earth-stirs": {
+      "title": "贫瘠大地随雨搅动膨胀",
+      "explanation": "这节经文描述大地贫瘠，然后水降在它上，它搅动、膨胀并长出每种悦目的植物。润湿干土唤醒微生物、膨胀黏土并释放根能吸收的营养。雨后土壤复苏是可测量的生物觉醒，不只是诗意意象。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Sha'rawi》——al-Sha'rawi，第 16 卷第 9709 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-dead-earth-grain": {
+      "title": "以谷物复苏的死地",
+      "explanation": "这节经文称死地为迹象，被安拉复苏，祂从中长出人们吃的谷物。分解者将死根、叶和粪肥回收为喂养下一作物的土壤有机物。肥力借自先前生命，这正是将残余返回土壤重要的原因。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qasimi Mahasin al-Ta'wil》——Jamal al-Din al-Qasimi，第 8 卷第 183 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-earth-revived-after-death": {
+      "title": "祂在死亡后使大地复苏",
+      "explanation": "这节经文说要知道安拉在死亡后使大地复苏，并已使迹象清晰以便人们推理。休耕期、覆盖作物和有机物重建集约使用耗尽的土壤。恢复可能，但遵循根和微生物的缓慢时间表。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 27 卷第 387 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-earth-adornment-harvest": {
+      "title": "大地披上装饰，然后收获",
+      "explanation": "这节经文将今生比作雨与大地植物混合，直到大地披上装饰、人们以为对它有掌控力，然后命令来临它被割下。收获移除营养，必须以粪肥、堆肥或休耕返回土壤才能继续产出。这节经文警告不要将肥沃季节误认为永久控制。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Samarqandi = Bahr al-Ulum》——Abu al-Layth al-Samarqandi，第 2 卷第 111 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-effects-of-mercy": {
+      "title": "看仁慈复苏大地的效果",
+      "explanation": "这节经文命令看安拉仁慈的效果，祂如何在死亡后使大地复苏，并肯定祂使死者复苏。雨后季节变绿是人们年年能研究的观察证据。这节经文将熟悉季节变化变成更新的教训。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 179 卷第 5 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eco-first-fruit-season": {
+      "title": "第一果实的祝福",
+      "explanation": "这些传述说人们看见季节第一果实时带给先知，他为他们的果实、城市和量度祈求祝福，然后给在场最小孩子。第一果实标志季节转折点，农业社群至今观看以计划收获和市场。这一做法在季节开始结合感恩、测量和分享。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh al-Masabih li-Ibn al-Malak》——Ibn al-Malak，第 3 卷第 364 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-write-what-you-hear": {
+      "title": "写下来以保存它",
+      "explanation": "这则圣训报告阿卜杜拉·本·阿姆鲁写下他从先知听见的一切以记住它，被告知写因为只有真理从他出来。书写是外部记忆，保真度远胜无辅助回忆，这正是记录、日志和备份存在的原因。这一反思关乎保存做法，而不是现代储存技术。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Qurrat Ayn al-Muhtaj fi Sharh Muqaddimat Sahih Muslim ibn al-Hajjaj》——Muhammad ibn Ali ibn Adam al-Ithyubi，第 1 卷第 497 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-reminder-guarded": {
+      "title": "被降下并守护的提醒",
+      "explanation": "这节经文说安拉降下提醒并将守护它。社群通过背诵、书写和交叉核对副本保存文本，是冗余与核实的早期文化。作为反思，它邀人对任何损失会伤害人们的记录同样照料，而不宣称经文描述校验和。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Kashshaf - Wa ma'ahu al-Intisaf wa Mashahid al-Insaf wa al-Kafi al-Shaf》——al-Zamakhshari，第 2 卷第 572 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-concise-comprehensive-speech": {
+      "title": "简洁而全面的言语",
+      "explanation": "这则圣训说先知以简洁言语被派，言语形式短而含义广。计算中的压缩同样寻求仍无损恢复完整信息的最短编码。这一联系是对表达经济的反思，而不是信息论主张。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fiqh al-Islam = Sharh Bulugh al-Maram》——Abd al-Qadir Shaybat al-Hamd，第 2 卷第 167 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-taught-expression": {
+      "title": "教授《古兰经》与表达",
+      "explanation": "这些经文提到至仁主教授《古兰经》、创造人并教授表达。语言使有限声音和符号集编码开放范围的含义，这是所有文本编码背后的基本事实。这些经文将那能力呈现为要诚实使用的恩赐。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baghawi》——al-Baghawi, Abu Muhammad，第 4 卷第 330 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-diversity-of-tongues": {
+      "title": "语言与颜色的多样性",
+      "explanation": "这节经文称人们语言和颜色的多样性为安拉给知晓者的迹象之一。数千语言以不同声音系统、文字和语法编码相同人类需要，软件必须处理而不压平它们。这节经文将语言多样性框定为迹象，而不是要抹除的缺陷。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Kashshaf - Wa ma'ahu al-Intisaf wa Mashahid al-Insaf wa al-Kafi al-Shaf》——al-Zamakhshari，第 3 卷第 473 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-arabic-quran-understood": {
+      "title": "阿拉伯语《古兰经》以便你们理解",
+      "explanation": "这节经文说经典以阿拉伯语《古兰经》降下，以便最初听者理解。编码只在发送者和接收者共享代码时运作，无论语言、字符集或文件格式。这一反思关乎使媒介与受众解码能力匹配。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Aysar al-Tafasir lil-Jaza'iri》——Abu Bakr al-Jaza'iri，第 2 卷第 593 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-seal-ring-letters": {
+      "title": "使信件被接受的印章",
+      "explanation": "这则圣训报告给统治者的信件除非盖章不会被接受，因此先知制作刻有他名字和头衔的银戒指作为印章。印章是代表身份和权威的符号，是签名和认证令牌的祖先。这一做法展现表征与信任被共同设计。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Irshad al-Sari li-Sharh Sahih al-Bukhari》——al-Qastallani，第 10 卷第 234 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-nun-and-pen": {
+      "title": "努恩，与笔和他们所写的",
+      "explanation": "这节经文以字母努恩、笔和他们所写的起誓。单个书写符号能同时携带声音、含义和身份，这正是文字是言语如此强大压缩的原因。这一誓言尊崇书写本身为真理的载体。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Mawsu'a al-Qur'aniyya》——Ibrahim al-Ibyari，第 11 卷第 353 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-taught-names": {
+      "title": "教阿丹名字",
+      "explanation": "这节经文说安拉教阿丹名字，全部，然后将它们呈现给天使。命名是第一符号系统，将稳定标签附于事物以便能指称、计数和推理。每个数据库模式和变量名延续同一命名行为。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit lil-Wahidi》——al-Wahidi，第 1 卷第 116 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-clear-register": {
+      "title": "记在清晰册簿中",
+      "explanation": "这节经文说安拉使死者复苏，记录人们送前和留下的，将万物记在清晰册簿中。册簿是带审计轨迹的符号表征，条目代表行为和效果。这一反思将记录保存与对记录所代表者的问责联系。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Madid fi Tafsir al-Qur'an al-Majid》——Ibn Ajiba，第 4 卷第 560 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-shares-for-men-women": {
+      "title": "男人有份额，女人有份额",
+      "explanation": "这节经文为男人分配父母和近亲留下的份额，为女人分配父母和近亲留下的份额，无论少或多，作为义务部分。它在应用分数之前定义谁算遗产程序的应得输入。清晰权利规则是任何公平分配算法的第一步。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fath al-Qadir lil-Shawkani》——al-Shawkani，第 1 卷第 493 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-kalala-ruling": {
+      "title": "卡拉拉情形：无父母或子女时",
+      "explanation": "这节经文给出一个人去世不留父母或子女的裁定，兄弟姐妹份额随其数目变化。这是遗产程序的边界情形，明确指定而非留给猜测。好的规格，法律或软件，以同样方式命名其边界情形。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Marah Labid li-Kashf Ma'na al-Qur'an al-Majid》——Nawawi al-Jawi，第 1 卷第 246 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-proof-claimant-oath": {
+      "title": "证据来自主张者，誓言来自否认者",
+      "explanation": "这则圣训指出清晰决策规则：证据应由主张者提供，誓言由被主张者提供。基于规则的系统，从法院到软件验证，在纠纷开始前分配责任和默认值时运作。这一反思关乎明确规则替代任意判断。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh al-Arba'in al-Nawawiyya lil-Uthaymin》——Ibn Uthaymin，第 1 卷第 327 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-stand-firm-witnesses": {
+      "title": "作为见证者坚定公正",
+      "explanation": "这节经文命令信士作为安拉的见证者坚定公正，即使对自己、父母和亲属，无论富贫，不要跟随欲望偏离公正。当见证者将证词弯向利益或亲属时核实失败。独立、无私的证明是可信记录的人类根源。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Munir - al-Zuhayli》——Wahba al-Zuhayli，第 6 卷第 118 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-judge-strives-mistaken": {
+      "title": "努力而犯错的法官",
+      "explanation": "这则圣训说努力并正确裁决的法官得两份奖赏，努力而犯错的仍得一份。任何决策系统的错误处理应区分勤奋、可审查的错误与疏忽，奖赏纠正胜过隐瞒。这则传述保护诚实努力，同时仍更珍视正确答案。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Lami' al-Sabih bi-Sharh al-Jami' al-Sahih》——Shams al-Din al-Birmawi，第 17 卷第 283 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-no-burden-beyond-capacity": {
+      "title": "没有灵魂被加负超出能力",
+      "explanation": "这节经文说安拉不加负灵魂超出其能力，并教导为遗忘和错误请求宽恕。忽视人类局限的系统，无论表格、工作量或警报，制造错误然后责备用户。为能力设计并宽恕诚实疏失是边界情形义务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Kashshaf - Wa ma'ahu al-Intisaf wa Mashahid al-Insaf wa al-Kafi al-Shaf》——al-Zamakhshari，第 1 卷第 332 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-no-blame-weak-sick": {
+      "title": "弱者、病人或穷人无责备",
+      "explanation": "这节经文解除弱者、病人和找不到可花费者，在对安拉和祂使者真诚时的责备。规则需要为无自身过错无法满足要求的人明文豁免。数字服务中的无障碍例外遵循同一道德逻辑。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 11 卷第 5 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-no-blame-blind-lame": {
+      "title": "盲人、瘸子或病人无责备",
+      "explanation": "这节经文指出在所讨论义务中盲人、瘸子或病人无责备，同时应许服从者奖赏。命名谁豁免防止一般规则压垮它从未打算加负的人。涉及残疾的边界情形值得明确处理，法律和软件皆然。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 341 卷第 2 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-convey-as-heard": {
+      "title": "如你所听传达它",
+      "explanation": "这些传述祝福听见某事并如所听传达的人，指出到达者可能比最初听者更理解它。无默默编辑的忠实转述是传输完整性的人类版本，每环可核查。伊斯纳德传统在这一义务上建立整个溯源链，作为数据血缘的类比，而不是宣称它发明计算。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Nayl al-Amani fi Tawdih Muqaddimat al-Qastallani》——Abd al-Hadi Naja al-Abyari，第 1 卷第 15 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-convey-even-one-verse": {
+      "title": "从我传达，哪怕一节经文",
+      "explanation": "这些传述命令从先知传达哪怕一节经文，同时严厉警告对他说谎。广泛分发与严格归属配对，使副本传播而不失去来源。计算中的溯源图以类比追求分享与可追溯的同一配对。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tawdih li-Sharh al-Jami' al-Sahih》——Ibn al-Mulaqqin，第 22 卷第 136 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-convey-the-message": {
+      "title": "传达降给你的",
+      "explanation": "这节经文命令使者传达从主降给他的，警告扣留部分将使使命失败。传输链只如其最弱环可信，因此每一次转述的完整重要。这节经文使忠实、完整转发成为义务而非选项。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Madid fi Tafsir al-Qur'an al-Majid》——Ibn Ajiba，第 2 卷第 60 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-explain-to-people": {
+      "title": "降下以便你向人们解释",
+      "explanation": "这节经文说提醒降给先知以便他向人们解释降给他们的，他们可能反思。传输包括解释和教授，不只是将符号从一处复制到另一处。解释而非仅仅倾倒数据的文档遵循同一原则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 14 卷第 143 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-alter-after-hearing": {
+      "title": "听后篡改言语",
+      "explanation": "这节经文描述一群人听见安拉的言语、理解它，然后明知篡改它。接收后在完全知情下篡改是完整性检查和版本历史旨在揭露的核心错误。这节经文将故意篡改视为道德行为，而不是文书事故。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fath al-Qadir lil-Shawkani》——al-Shawkani，第 1 卷第 120 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-distort-words-places": {
+      "title": "将言语从其位置扭曲",
+      "explanation": "这节经文谈到将言语从其位置扭曲并忘记部分他们被提醒的。将短语移出语境能如重写它般改变含义，这是选择性引用仍使用的篡改技巧。使语境附于信息是保持它完整的一部分。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Mawsu'a al-Qur'aniyya》——Ibrahim al-Ibyari，第 9 卷第 373 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-twist-tongues-book": {
+      "title": "扭曲舌头模仿经典",
+      "explanation": "这节经文谴责那些以经典扭曲舌头使听者以为它来自经典而其实不然，并明知对安拉说谎的人。伪造归属是古老攻击，如今被复制文本、假截图和合成媒体放大。将引用与其来源核对仍是基本防御。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Kifaya fi al-Tafsir bi-al-Ma'thur wa al-Diraya》——Abd Allah Khidr Hamad，第 6 卷第 166 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-narrate-thinking-false": {
+      "title": "传述你认为虚假的",
+      "explanation": "这则圣训说谁传述来自先知的圣训而认为它虚假，是两个说谎者之一，发明者或重复者。转发你怀疑伪造的内容与创造它共享责任，这是社交平台仍难以执行的规则。怀疑足以停止转述直到核查。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Ibn Maja - al-Rajihi》——Abd al-Aziz ibn Abd Allah al-Rajihi，第 2 卷第 5 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-relate-everything-hears": {
+      "title": "足够虚假：传述你听见的一切",
+      "explanation": "这则圣训说一个人传述他听见的一切足够虚假。无过滤转发，不核查来源或合理性，即使无说谎意图也传播错误。来源认证始于拒绝转述未核实的。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Qurrat Ayn al-Muhtaj fi Sharh Muqaddimat Sahih Muslim ibn al-Hajjaj》——Muhammad ibn Ali ibn Adam al-Ithyubi，第 1 卷第 497 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-tongues-receive-slander": {
+      "title": "以舌头接收诽谤",
+      "explanation": "这些经文责备以舌头接收诽谤并以嘴说他们没有知识的信士，以为它小而在安拉那里它大。未经核查来源重复的主张在每一跳获得虚假可信度。这些经文要求传输前有知识，尤其声誉受害处。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 99 卷第 3 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-enter-houses-permission": {
+      "title": "未经许可不要进入房屋",
+      "explanation": "这些经文禁止进入自己以外的房屋直到寻求许可并问候其人，并命令被告知返回时转回。访问前同意和尊重拒绝是现在账户、摄像头和数据需要的隐私边界的家庭形式。这一规则保护家庭内部免于未邀眼睛。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Samarqandi = Bahr al-Ulum》——Abu al-Layth al-Samarqandi，第 2 卷第 506 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-avoid-suspicion-spying": {
+      "title": "避免怀疑、窥探与背后议论",
+      "explanation": "这节经文命令避免许多怀疑，禁止窥探和背后议论，将背后议论比作吃死兄弟的肉。对邻居和同事的监控，线上或线下，即使什么没发现也腐蚀信任。这节经文在他人私生活和过错周围设定界限。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Fasl al-Khitab fi al-Zuhd wa al-Raqa'iq wa al-Adab》——Muhammad Nasr al-Din Muhammad Uwayda，第 10 卷第 311 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-peeping-into-house": {
+      "title": "未经许可窥视房屋",
+      "explanation": "这则圣训说谁未经居住者许可看入房屋，如果眼睛被挖出无主张，这是房主隐私权的严厉陈述。未经授权观看，无论通过门洞或被黑摄像头，侵犯同一界限。许可是区分客人与间谍的。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud lil-Abbad》——Abd al-Muhsin al-Abbad，第 587 卷第 7 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-beware-suspicion-spying": {
+      "title": "警惕怀疑，不要窥探",
+      "explanation": "这则圣训警告怀疑是最坏的虚假故事，禁止寻找他人过错和相互窥探。仅凭怀疑监控人们制造它声称要管制的不信任。隐私规范，在社群和系统中，始于拒绝那监控。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qurtubi = al-Jami' li-Ahkam al-Qur'an》——al-Qurtubi，第 16 卷第 331 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-truthfulness-leads-righteousness": {
+      "title": "诚实通向正义",
+      "explanation": "这则圣训命令坚持诚实，它通向正义和乐园，警告虚假通向邪恶和火狱，人们按习惯被记录为诚实者或说谎者。信息环境奖赏被重复的，因此习惯准确是基础设施形式。这则传述将说真话视为由修习形成的品格。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mirqat al-Mafatih Sharh Mishkat al-Masabih》——al-Mulla Ali al-Qari，第 7 卷第 3029 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "cs-straight-speech": {
+      "title": "说正直言语",
+      "explanation": "这些经文命令信士敬畏安拉并说正直真实言语，应许他们行为将被整顿、罪被宽恕。精确、诚实言语防止模糊或倾斜措辞创造的误解和虚假记录。与信息质量的联系在行为上直接，在技术上反思。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 213 卷第 8 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-atom-weight-deeds": {
+      "title": "一粒原子重量的善或恶",
+      "explanation": "这些经文说谁做一粒原子重量的善将看见它，谁做一粒原子重量的恶将看见它。到达小行为的问责不留将伤害藏在大型系统或平均数内的空间。算法设计者和部署者仍对许多人的小而重复效果负责。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baghawi》——al-Baghawi, Abu Muhammad，第 5 卷第 293 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "cs-three-judges-accountability": {
+      "title": "三名法官，一名在乐园",
+      "explanation": "这则圣训描述三名法官，一名知晓正义并按它裁决进入乐园，两名专横或无知裁决进入火狱。决策者，人类或算法，对知晓标准和公正应用都负责。选择无知胜过学习被视为有罪，而不是借口。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Subul al-Salam Sharh Bulugh al-Maram》——al-San'ani，第 8 卷第 45 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-raising-foundations-house": {
+      "title": "升起房屋地基",
+      "explanation": "这节经文描述亚伯拉罕和以实玛利升起房屋地基并祈求接受。地基将结构荷载带入地面，升得正直决定上方墙壁是否保持垂直无裂。这节经文尊崇地基工作为崇拜劳动，而不是隐藏苦役。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Bayan al-Nazm fi al-Qur'an al-Karim》——Muhammad Faruq al-Zayn，第 1 卷第 98 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-building-from-foundations": {
+      "title": "从地基被击的建筑",
+      "explanation": "这节经文描述阴谋者建筑安拉从地基来临，屋顶从上方落在他们身上。当地基通过沉降、冲刷或腐朽失败，整个上方结构受损无论屋顶多强。这一意象力量借自真实结构真理。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Kashif li-Daqa'iq al-Mufradat al-Qur'aniyya》——Iman bint Abd al-Latif Kurdi，第 1 卷第 424 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-dam-of-arim": {
+      "title": "阿里姆大坝的洪水",
+      "explanation": "这节经文讲述赛巴、他们两园圃，以及他们转离时阿里姆大坝洪水被派，以苦果和柽柳替代园圃。大坝失败或忽视能在一个季节内摧毁整个山谷依赖的灌溉系统。维护水基础设施被呈现为感恩它的一部分。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 22 卷第 59 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-barrier-between-mountains": {
+      "title": "两山之间的屏障",
+      "explanation": "这些经文描述祖勒盖尔奈尼到达两山之间山口，几乎不懂言语的人请求屏障抵御土地腐败。山口屏障如大坝运作，利用地形以远少于独立墙的材料阻挡威胁。选址是第一工程决定。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Muqatil ibn Sulayman》——Muqatil，第 2 卷第 601 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-canal-damming-zubayr": {
+      "title": "灌溉，然后让水流",
+      "explanation": "这则圣训解决关于用于灌溉枣椰的哈拉运河纠纷，命令祖拜尔灌溉直到水到达坑间墙，然后释放给邻居。临时筑坝和定时释放是小运河系统公平分享有限水流的方式。这一裁定设定深度限制和将水传递义务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud li-Ibn Raslan》——Ibn Raslan，第 15 卷第 52 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-valleys-flow-measure": {
+      "title": "山谷按量流动",
+      "explanation": "这节经文描述水降下使山谷按量流动，表面携带泡沫，并将其比作为饰品和工具熔化的金属。集水区大小和河道容量设定山谷能携带多少洪水，水库和溢洪道设计必须尊重。这节经文将水流和金属加工结合在一个量度意象中。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit - al-Zuhayli》——Wahba al-Zuhayli，第 2 卷第 1158 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-surplus-water-pasture": {
+      "title": "不要扣留多余的水免于牧场",
+      "explanation": "这些传述禁止扣留多余的水以便牧场被阻止生长，禁止出售多余的水。当上游用户囤积下游田地和畜群生存需要的水流时灌溉系统社会性失败。分享多余的水是保持整个山谷生产力的规则。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tuhfat al-Abrar Sharh Masabih al-Sunna》——Nasir al-Din al-Baydawi，第 2 卷第 243 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-cow-not-irrigating": {
+      "title": "不耕地或灌溉的牛",
+      "explanation": "这节经文描述所要求的牛未训练耕地或灌溉田地，健全无瑕。耕地和提水是动物动力任务，因此工作动物训练是农场基础设施的一部分。这一细节展现灌溉为受众世界普通、可辨认劳动。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Adhb al-Namir min Majalis al-Shinqiti fi al-Tafsir》——Muhammad al-Amin al-Shinqiti，第 1 卷第 133 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-water-sunken-away": {
+      "title": "如果你们的水沉下去",
+      "explanation": "这节经文问如果人们的水沉入大地，谁能带来流动水。当提取超出补给时井和含水层失败，没有运河能从空源灌溉。这一问题教导对必须量度和守护地下水的依赖。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Karim - al-Muqaddam》——Muhammad Isma'il al-Muqaddam，第 177 卷第 35 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-iron-softened-david": {
+      "title": "为大卫软化的铁",
+      "explanation": "这些经文说安拉给大卫恩惠，为他软化铁，命令制作完整铠甲环扣精确量度。加热铁直到可加工，然后定准每环尺寸，是温度和量度决定质量的锻造工艺。这段经文提到材料过程和它要求的精确。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tafsir al-Wasit lil-Wahidi》——al-Wahidi，第 3 卷第 487 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-be-stones-or-iron": {
+      "title": "成为石头或铁",
+      "explanation": "这节经文挑战复活否认者成为石头或铁，或任何他们认为更硬的创造，仍被复苏。铁被提为硬度和力量的代名词，人们需要不会失败工具和武器时伸手材料。这一意象预设一个从锻造知晓铁性质的世界。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 15 卷第 50 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-bellows-blacksmith": {
+      "title": "铁匠的风箱",
+      "explanation": "这则圣训将坏同伴比作吹一对风箱的人，可能烧衣服或留下难闻气味，不同于麝香携带者。风箱将空气强入锻炉达到铁加工温度，是冶炼和锻造的关键工具。日常意象预设听者知晓锻炉及其危险。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tadhkir al-Anam bi-Sunan wa Adab al-Siyam》——Salim Jamal al-Hindawi，第 1 卷第 106 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-building-parts-support": {
+      "title": "如建筑，各部分相互支撑",
+      "explanation": "这些传述将信士比作各部分相互支撑的建筑，手指交错展现。复合和框架结构同样获得强度因为成员分享荷载并相互支撑，超出任何单件单独携带。这一比喻运作因为听者知晓建筑如何站立。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mirqat al-Mafatih Sharh Mishkat al-Masabih》——al-Mulla Ali al-Qari，第 7 卷第 3102 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-solid-structure-ranks": {
+      "title": "如坚固结构的行列",
+      "explanation": "这节经文说安拉喜爱在祂道路上以行列战斗仿佛坚固、紧凑结构的人。坚固结构抵抗因为其部分结合对齐，没有弱间隙供失败开始。这一意象借自团结字面上是力量的砌体。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Razi = Mafatih al-Ghayb aw al-Tafsir al-Kabir》——al-Fakhr al-Razi，第 29 卷第 527 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-spider-house-weakest": {
+      "title": "蜘蛛的房子，最弱的房子",
+      "explanation": "这节经文将取安拉以外保护者比作蜘蛛取房子，称蜘蛛房子为最弱房子。结构耐久性取决于材料、接头和暴露，网作为庇护失败无论几何多精巧。这节经文教导以结构实际能承受判断它。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Muntasir al-Kattani》——Muhammad al-Muntasir al-Kattani，第 166 卷第 2 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-wall-about-collapse": {
+      "title": "将倒塌的墙，被扶正",
+      "explanation": "这节经文讲述城镇中一面将倒塌的墙，正义仆人将其扶正，后来解释为守护其下孤儿宝藏。在倒塌前修复将倒塌的墙是预防维护，比失败后重建便宜安全。这个故事尊崇为他人益处所做安静结构修复。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Kathir》——Ibn Kathir，第 5 卷第 166 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-mosque-sparrow-nest": {
+      "title": "如麻雀巢的清真寺",
+      "explanation": "这则圣训应许乐园房屋给为安拉建清真寺的人，哪怕如麻雀巢或更小。小而坚固结构服务真实需要，耐久性不同于大小或装饰。这则传述珍视真诚且适合目的建筑。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Kawthar al-Ma'ani al-Darari fi Kashf Khabaya Sahih al-Bukhari》——Muhammad al-Khidr al-Shinqiti，第 7 卷第 196 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-unravelling-yarn": {
+      "title": "纺强后拆纱",
+      "explanation": "这节经文禁止如纺强后拆纱的女人，在确认誓言后打破它们。纺纱从扭曲纤维获得强度，拆解浪费使它耐久的工作。这一意象警告不要拆毁坚固建设，在工艺或承诺中。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mawqi' al-Islam Su'al wa Jawab》——Muhammad Salih al-Munajjid，第 5 卷第 1093 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-planks-and-nails": {
+      "title": "载于木板与钉子",
+      "explanation": "这些经文说努哈载于木板和钉子船只，在安拉注视下航行。以钉子或木钉紧固的木板船体必须防水且足够强在波浪中弯曲而不打开接缝。这节经文提到造船实际材料，木材和紧固件。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 5 卷第 165 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-ark-amid-waves": {
+      "title": "山浪中航行的方舟",
+      "explanation": "这些经文描述方舟载他们在如山波浪中航行，努哈呼唤儿子登船。重海船体必须乘波而不倾覆或进水，取决于干舷、稳定性和防水完整性。这一场景传达每个造船者设计对抗的海况。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Wazifat al-Sura al-Fanniyya fi al-Qur'an》——Abd al-Salam Ahmad al-Raghib，第 1 卷第 271 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-guidance-darkness-land-sea": {
+      "title": "陆地与海洋黑暗中的指引",
+      "explanation": "这节经文问谁在陆地与海洋黑暗中指引人们并在仁慈前派风为喜讯，结论安拉超越伙伴。旅人在仪器前很久以星辰、风和地标穿越沙漠和海洋，从天空读取指引。这节经文将安全到达框定为要承认的仁慈。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir Ibn Ashur al-Tahrir wa al-Tanwir》——Ibn Ashur，第 20 卷第 16 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-landmarks-and-stars": {
+      "title": "地标，人们以星辰受指引",
+      "explanation": "这节经文提到大地中设定地标，人们以星辰受指引。寻路结合家附近固定地标与远离它们天体参考，现代导航以信标和卫星使用同一层叠。失去任一层提高迷路风险。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 14 卷第 115 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-travel-by-night": {
+      "title": "夜间旅行，大地被折叠",
+      "explanation": "这则圣训建议坚持夜间旅行，因为大地夜间更容易穿越。在炎热沙漠，夜间旅行避免人和动物热压力并使星辰作指引。按条件安排移动是基本运输工程。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Tawdih li-Sharh al-Jami' al-Sahih》——Ibn al-Mulaqqin，第 18 卷第 112 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-carry-loads-to-towns": {
+      "title": "将负荷运到你们无法到达城镇",
+      "explanation": "这节经文说牲畜将人们负荷运到除非自身极艰难无法到达城镇。驮畜有由体重、地形和距离设定严格负荷限制，超出伤害动物并失去货物。使负荷与容量匹配是最古老运输计算。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Baydawi = Anwar al-Tanzil wa Asrar al-Ta'wil》——Nasir al-Din al-Baydawi，第 3 卷第 220 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-beasts-not-pulpits": {
+      "title": "不要将野兽背当讲坛",
+      "explanation": "这则圣训禁止将野兽背当坐谈讲坛，说安拉使它们服从将人们运到无困难无法到达城镇。负荷下动物应卸载休息而不是保持站立负重。负荷容量包括负荷下时间，不只是重量。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud lil-Abbad》——Abd al-Muhsin al-Abbad，第 304 卷第 2 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-remove-harm-road-faith": {
+      "title": "移除道路伤害是信仰",
+      "explanation": "这则圣训将移除道路有害物计为信仰最少分支，在安拉独一宣言之下。清除共享路径危险、碎片和障碍防止永不知谁帮助陌生人受伤。公共工程维护被框定为信仰行为。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Muhit al-Thajjaj fi Sharh Sahih al-Imam Muslim ibn al-Hajjaj》——Muhammad ibn Ali ibn Adam al-Ithyubi，第 41 卷第 108 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-thorny-branch-road": {
+      "title": "移除道路荆棘枝",
+      "explanation": "这则圣训讲述一个人发现道路荆棘枝并移除它，安拉欣赏他的行动并宽恕他。小障碍引起跌倒、刺伤和绕行，尤其儿童、老人和动物。这则传述奖赏共享道路不显眼的维护。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Bahr al-Muhit al-Thajjaj fi Sharh Sahih al-Imam Muslim ibn al-Hajjaj》——Muhammad ibn Ali ibn Adam al-Ithyubi，第 41 卷第 102 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-not-sit-every-path": {
+      "title": "不要坐在每条路径威胁",
+      "explanation": "这节经文禁止坐在每条路径，威胁并使人们转离安拉道路并寻求使它弯曲。道路和路径是通行权，其阻塞或威吓伤害整个社群移动和贸易。保持路线开放安全是经文保护公共义务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《al-Mawsu'a al-Qur'aniyya》——Ibrahim al-Ibyari，第 9 卷第 505 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-well-of-ruma": {
+      "title": "谁挖鲁马井",
+      "explanation": "这则圣训报告先知应许乐园给谁买并挖鲁马井，奥斯曼提醒人们他买并挖了它。公共井是清洁水基础设施，给整个街区安全供给而不是依赖私人所有者。捐赠水源仍是最耐久施舍之一。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Wafa' al-Wafa' bi-Akhbar Dar al-Mustafa》——al-Samhudi，第 3 卷第 138 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-sea-water-pure": {
+      "title": "它的水是洁净的",
+      "explanation": "这则圣训回答携带很少淡水并怕用它小净口渴水手，说海水是洁净手段，其死肉允许。知道哪些水源安全用于哪些用途是供水计划开始。这一裁定移除海上旅行和工作人们艰难。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh al-Sunna lil-Baghawi》——al-Baghawi, Abu Muhammad，第 2 卷第 55 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-rain-fruits-provision": {
+      "title": "雨降下，果实为供给",
+      "explanation": "这节经文说安拉创造诸天与大地，从天空降水并长出果实为供给，使船只服从航海、河流服务人们。供水、食物生产和运输都挂在同一雨上。捕获并清洁那水基础设施支撑每个其他服务。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qurtubi = al-Jami' li-Ahkam al-Qur'an》——al-Qurtubi，第 9 卷第 366 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-rain-purify-water": {
+      "title": "雨降下洁净你们",
+      "explanation": "这节经文描述安拉从天空降水洁净信士、移除污秽、加强心并坚定脚。清洁洗涤水防止疾病并恢复士气，公共卫生仍在营地和城市测量联系。这节经文将身体洁净与压力下坚定结合。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Tafsir al-Qur'an al-Thari al-Jami'》——Muhammad al-Hilal，第 10 卷第 11 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-medina-sanctuary-trees": {
+      "title": "麦地那树木不应砍伐",
+      "explanation": "这则圣训宣布麦加为两山之间圣地，说其树木不应砍伐，其中不犯罪。城市树木保护使街道凉爽、清洁空气并给居民阴凉和鸟鸣在炎热城市。城市周围明确的绿色边界是可辨认规划，术语存在前数世纪。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Sharh Sunan Abi Dawud lil-Abbad》——Abd al-Muhsin al-Abbad，第 234 卷第 10 页，Qaf 为这则圣训和主题返回。经 Qaf 作为研究辅助查阅。"
+    },
+    "eng-two-gardens-river": {
+      "title": "两园圃其间河流",
+      "explanation": "这些经文描述两葡萄园被枣椰环绕其间作物，两者结果不失败，河流穿过。枣椰、藤和田作物围绕水层叠种植是绿洲园系统，遮阴土壤并延展水分。城市绿地以树冠、水和多样性同一原则运作。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《Mukhtasar Tafsir al-Baghawi al-Musamma bi-Ma'alim al-Tanzil》——Abd Allah al-Zayd，第 4 卷第 548 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    },
+    "eng-gardens-right-left-saba": {
+      "title": "两园圃，右与左",
+      "explanation": "这节经文描述赛巴家园右左两园圃，命令吃主供给并感谢。园圃位于定居点两侧展现与灌溉和感恩相连计划绿色基础设施。当系统被忽视，同一段展现园圃被苦生长替代。",
+      "classicalNote": "经 Qaf 查阅的古典注释：《I'rab al-Qur'an lil-Nahhas》——Abu Ja'far al-Nahhas，第 3 卷第 231 页，讨论了这段经文。经 Qaf 作为研究辅助查阅；《古兰经》文本本身未打包，而是通过 Quran Foundation Content Sync 加载。"
+    }
+  }
+}

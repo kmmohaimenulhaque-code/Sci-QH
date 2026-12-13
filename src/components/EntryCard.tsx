@@ -7,6 +7,7 @@ import { fmtAyahRef, fmtNum, fmtRefNumber, isRtl, languageMeta, t } from "../lib
 import { UiIcon } from "./icons";
 import { entryTier } from "../lib/engage";
 import { ShareImageButton } from "./ShareImageButton";
+import { entryClassicalNote, entryExplanation, entryTitle, isTranslated, useLocaleContent } from "../lib/locale-content";
 
 interface Props {
   entry: Entry;
@@ -39,6 +40,11 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
     return () => { cancelled = true; };
   }, [entry, lang]);
 
+  const locale = useLocaleContent(lang);
+  const translated = lang === "en" || isTranslated(locale, entry);
+  const title = entryTitle(locale, entry);
+  const explanation = entryExplanation(locale, entry);
+  const classicalNote = entryClassicalNote(locale, entry);
   const grade = entry.hadith?.references[0]?.grade;
   const translationLang = hydration?.translationLang ?? lang;
 
@@ -66,7 +72,7 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
         </span>
       </div>
 
-      <h3 className="entry-card__title">{entry.title}</h3>
+      <h3 className="entry-card__title">{title}</h3>
       {entry.type === "ayah" && entry.ayah && (
         <p className="entry-card__subref">
           {entry.ayah.surahName.startsWith("Surah ")
@@ -166,21 +172,21 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
 
       <div className="science-box">
         <div className="science-box__label">{t(lang, "scienceExplanation")}</div>
-        {lang !== "en" && (
+        {!translated && (
           <p className="translation-fallback-note">{t(lang, "contentEnglishNote")}</p>
         )}
-        <p className="science-box__body" dir="ltr" lang="en">{entry.explanation}</p>
-        {(entry.scienceCitations.length > 0 || entry.classicalNote) && (
+        <p className="science-box__body" dir={translated ? undefined : "ltr"} lang={translated ? lang : "en"}>{explanation}</p>
+        {(entry.scienceCitations.length > 0 || classicalNote) && (
           <>
             <button className="link-gold" onClick={() => setShowSources((s) => !s)}>
               {t(lang, "sourcesNote")} {showSources ? "↑" : isRtl(lang) ? "←" : "→"}
             </button>
             {showSources && (
-              <div className="sources" dir="ltr" lang="en">
+              <div className="sources">
                 {entry.scienceCitations.length > 0 && (
                   <ul>{entry.scienceCitations.map((c, i) => <li key={i}>{c}</li>)}</ul>
                 )}
-                {entry.classicalNote && <p className="classical-note">{entry.classicalNote}</p>}
+                {classicalNote && <p className="classical-note" dir={translated ? undefined : "ltr"} lang={translated ? lang : "en"}>{classicalNote}</p>}
               </div>
             )}
           </>
@@ -196,7 +202,7 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
           <div className="related-label">{t(lang, "relatedEntries")}</div>
           <div className="related-chips">
             {related.map((r) => (
-              <a key={r.id} className="related-chip" href={href.entry(r.id)}>{r.title}</a>
+              <a key={r.id} className="related-chip" href={href.entry(r.id)}>{entryTitle(locale, r)}</a>
             ))}
           </div>
         </div>
@@ -219,13 +225,13 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }
         <ShareImageButton
           className="btn-outline-gold"
           label={t(lang, "shareImage")} downloadLabel={t(lang, "downloadImage")}
-          title={entry.title}
+          title={title}
           reference={entryReference(entry, lang)}
           arabic={entry.type === "hadith" ? entry.hadith?.arabic
             : hydration?.verses.map((v) => v.arabic).join(" ")}
           body={entry.type === "hadith"
-            ? (entry.hadith?.english ?? entry.explanation)
-            : (hydration?.verses.map((v) => v.translation).filter(Boolean).join(" ") || entry.explanation)}
+            ? (entry.hadith?.english ?? explanation)
+            : (hydration?.verses.map((v) => v.translation).filter(Boolean).join(" ") || explanation)}
           badges={[strengthLabel(lang, entry.strength),
             ...(grade ? [grade] : []),
             t(lang, entryTier(entry) === "curated" ? "curatedTier"
