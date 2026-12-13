@@ -24,18 +24,26 @@
 //   - Verses: GET /verses/by_range?from=23:12&to=23:14&fields=text_uthmani
 //     &translations=<resourceId>  (also /verses/by_chapter/{n}, /verses/by_key/{k})
 //   - English translation resource 20 = Saheeh International (verified).
-//     Bengali resource id was NOT verified from docs at build time, so when
-//     QF_TRANSLATION_BN is unset we resolve it live from
-//     GET /resources/translations?language=bn and cache the first match.
-//     TODO(provisioning): pin QF_TRANSLATION_BN once credentials exist.
+//   - The other 12 app languages (fr ar es pt de ru zh hi ur bn id ja):
+//     ids are resolved live from GET /resources/translations?language=<xx>
+//     and cached 24h (negative results 1h). A candidate id below is used
+//     ONLY if it appears in that language's live list, so a stale/wrong
+//     candidate can never serve another language's text; otherwise the
+//     first listed translation for the language wins. Env override per
+//     language: QF_TRANSLATION_<LANG> (e.g. QF_TRANSLATION_UR=97).
+//   - If Quran Foundation lists no translation for a language, the proxy
+//     returns the English translation with translationLang="en" and
+//     fallback=true so the client labels it honestly. Never faked.
 //
 // Client contract (same-origin only, no CORS wildcard):
 //   GET /api/quran/status
 //     -> 200 {configured, environment: "production"|"prelive"|"unconfigured"}
-//   GET /api/quran/verses?surah=23&from=12&to=14&lang=en|bn
-//     -> 200 {verses:[{surah,ayah,arabic,translation,lang}], environment}
-//   GET /api/quran/sync?keys=23:12,23:13,2:255&lang=en|bn
-//     -> 200 {verses:[...], etag, syncedAt, environment}  (ETag / 304 aware)
+//   GET /api/quran/verses?surah=23&from=12&to=14&lang=<13 app languages>
+//     -> 200 {verses:[{surah,ayah,arabic,translation,lang}], lang,
+//             translationLang, translationId, fallback, environment}
+//   GET /api/quran/sync?keys=23:12,23:13,2:255&lang=<lang>
+//     -> 200 {verses:[...], etag, syncedAt, lang, translationLang,
+//             translationId, fallback, environment}  (ETag / 304 aware)
 //        Verses-batch sync: the full Content Resource Sync snapshot API
 //        (resources filter, snapshot_url mutations, quran_core:1) is real but
 //        its snapshot payloads are resource-shaped, not verse-shaped, and
@@ -49,13 +57,12 @@
 
 import { createHash } from "node:crypto";
 
+// Request only the scopes this proxy actually calls: asking for an
+// ungranted extra scope fails the whole token request (invalid_scope).
 const GRANULAR_SCOPES = [
   "content.quran.read",
   "content.translations.read",
-  "content.tafsirs.read",
-  "content.audio.read",
   "content.metadata.read",
-  "content.sync.read",
 ].join(" ");
 
 const ENVS = {
@@ -72,9 +79,35 @@ const ENVS = {
 const CACHE_CONTROL =
   "public, s-maxage=604800, stale-while-revalidate=86400"; // 7-day sync cadence
 
+// The 13 app languages (Settings picker). Values are the language codes
+// Quran Foundation expects on /resources/translations?language=.
+const SUPPORTED_LANGS = [
+  "en", "fr", "ar", "es", "pt", "de", "ru", "zh", "hi", "ur", "bn", "id", "ja",
+];
+
+// Candidate translation resource ids (Quran.com/QF catalogue). Each is
+// honoured ONLY when the live /resources/translations list for that exact
+// language contains it — see resolveTranslation(). English 20 (Saheeh
+// International) is verified; the rest are preferences, not assumptions.
+const CANDIDATE_TRANSLATION_IDS = {
+  en: "20", // Saheeh International (verified)
+  fr: "31", // Muhammad Hamidullah
+  ar: "91", // Al-Muyassar (Arabic tafsir-style rendering, if listed)
+  es: "83", // Spanish (candidate)
+  pt: "43", // Samir El-Hayek (candidate)
+  de: "27", // Bubenheim & Elyas
+  ru: "45", // Elmir Kuliev
+  zh: "56", // Ma Jian (Simplified Chinese, candidate)
+  hi: "122", // Hindi (candidate)
+  ur: "97", // Urdu (candidate)
+  bn: "161", // Taisirul Quran (candidate)
+  id: "33", // Indonesian Ministry of Religious Affairs
+  ja: "35", // Japanese (candidate)
+};
+
 function config() {
-  const clientId = process.env.QF_CLIENT_ID || "";
-  const clientSecret = process.env.QF_CLIENT_SECRET || "";
+  const clientId = ((process.env.QF_CLIENT_ID || "").trim()).trim();
+  const clientSecret = ((process.env.QF_CLIENT_SECRET || "").trim()).trim();
   const envName = (process.env.QF_ENV || "prelive").toLowerCase();
   const environment = envName === "production" ? "production" : "prelive";
   return {
@@ -83,14 +116,18 @@ function config() {
     configured: Boolean(clientId && clientSecret),
     environment,
     ...ENVS[environment],
-    translationEn: process.env.QF_TRANSLATION_EN || "20", // Saheeh International
-    translationBn: process.env.QF_TRANSLATION_BN || "", // resolved live if empty
+    // Per-language env pins, e.g. QF_TRANSLATION_BN. English defaults to
+    // the verified Saheeh International id; others resolve live if unset.
+    translationOverrides: Object.fromEntries(
+      SUPPORTED_LANGS.map((l) => [l, process.env[`QF_TRANSLATION_${l.toUpperCase()}`] || ""]),
+    ),
   };
 }
 
 // ---- token cache (module scope; survives warm invocations) ----
 let tokenCache = { token: null, expiresAt: 0, scopeMode: null };
-let bnTranslationCache = { id: null, expiresAt: 0 };
+// lang -> { id: string|null, expiresAt } resolved translation ids.
+const translationCache = new Map();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -129,7 +166,7 @@ async function getToken(cfg) {
   // older credentials (docs: requesting an ungranted scope -> invalid_scope).
   const modes = tokenCache.scopeMode
     ? [tokenCache.scopeMode]
-    : [GRANULAR_SCOPES, "content"];
+    : [GRANULAR_SCOPES, "content.quran.read", "content"];
   let lastError = null;
   for (const scope of modes) {
     const { res, data } = await requestToken(cfg, scope);
@@ -163,20 +200,53 @@ async function qfGet(cfg, path) {
   return res;
 }
 
-async function resolveTranslationId(cfg, lang) {
-  if (lang === "en") return cfg.translationEn;
-  if (cfg.translationBn) return cfg.translationBn;
-  if (bnTranslationCache.id && Date.now() < bnTranslationCache.expiresAt) {
-    return bnTranslationCache.id;
+/**
+ * Resolve the Quran Foundation translation id for a language.
+ * Returns { id, translationLang, fallback }: when no translation exists
+ * for the language, id is the English one and fallback=true.
+ * Resolution order: env pin -> cached -> live /resources/translations
+ * (candidate id if present in that language's list, else first listed).
+ */
+async function resolveTranslation(cfg, lang) {
+  const pinned = cfg.translationOverrides[lang];
+  if (pinned) return { id: pinned, translationLang: lang, fallback: false };
+  if (lang === "en") {
+    return { id: CANDIDATE_TRANSLATION_IDS.en, translationLang: "en", fallback: false };
   }
-  const res = await qfGet(cfg, "/resources/translations?language=bn");
-  if (!res.ok) return null;
-  const data = await res.json().catch(() => ({}));
-  const list = data.translations || data.data || [];
-  const first = Array.isArray(list) ? list[0] : null;
-  const id = first?.id != null ? String(first.id) : null;
-  if (id) bnTranslationCache = { id, expiresAt: Date.now() + 24 * 3600 * 1000 };
-  return id;
+  const cached = translationCache.get(lang);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.id
+      ? { id: cached.id, translationLang: lang, fallback: false }
+      : englishFallback();
+  }
+  let id = null;
+  try {
+    const res = await qfGet(cfg, `/resources/translations?language=${lang}`);
+    if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data.translations)
+        ? data.translations
+        : Array.isArray(data.data) ? data.data : [];
+      const ids = list
+        .map((entry) => (entry && entry.id != null ? String(entry.id) : null))
+        .filter(Boolean);
+      const candidate = CANDIDATE_TRANSLATION_IDS[lang];
+      id = candidate && ids.includes(candidate) ? candidate : ids[0] ?? null;
+    }
+  } catch {
+    id = null; // resolution failure -> honest English fallback below
+  }
+  translationCache.set(lang, {
+    id,
+    // Cache hits a day; misses only an hour so a newly added QF
+    // translation is picked up without a redeploy.
+    expiresAt: Date.now() + (id ? 24 : 1) * 3600 * 1000,
+  });
+  return id ? { id, translationLang: lang, fallback: false } : englishFallback();
+}
+
+function englishFallback() {
+  return { id: CANDIDATE_TRANSLATION_IDS.en, translationLang: "en", fallback: true };
 }
 
 function stripHtml(text) {
@@ -201,8 +271,9 @@ function normalizeVerse(v, lang) {
   };
 }
 
-async function fetchRange(cfg, surah, from, to, lang) {
-  const translationId = await resolveTranslationId(cfg, lang);
+async function fetchRange(cfg, surah, from, to, resolved) {
+  const translationId = resolved.id;
+  const lang = resolved.translationLang;
   const params = new URLSearchParams({
     from: `${surah}:${from}`,
     to: `${surah}:${to}`,
@@ -254,6 +325,7 @@ export default async function handler(req, res) {
     return sendJson(res, 200, {
       configured: cfg.configured,
       environment: cfg.configured ? cfg.environment : "unconfigured",
+      supportedLanguages: SUPPORTED_LANGS,
     }, { "Cache-Control": "no-store" });
   }
 
@@ -272,7 +344,8 @@ export default async function handler(req, res) {
     }, { "Cache-Control": "no-store" });
   }
 
-  const lang = url.searchParams.get("lang") === "bn" ? "bn" : "en";
+  const requestedLang = (url.searchParams.get("lang") || "en").toLowerCase();
+  const lang = SUPPORTED_LANGS.includes(requestedLang) ? requestedLang : "en";
 
   try {
     if (route === "verses") {
@@ -286,7 +359,8 @@ export default async function handler(req, res) {
           message: "Expected surah 1-114, from>=1, to>=from, range <= 51 ayahs.",
         });
       }
-      const { res: upstream, verses } = await fetchRange(cfg, surah, from, to, lang);
+      const resolved = await resolveTranslation(cfg, lang);
+      const { res: upstream, verses } = await fetchRange(cfg, surah, from, to, resolved);
       if (!verses) {
         return sendJson(res, upstream.status === 429 ? 429 : 502, {
           error: "qf_upstream_error",
@@ -294,7 +368,14 @@ export default async function handler(req, res) {
           environment: cfg.environment,
         }, { "Cache-Control": "no-store" });
       }
-      const body = { verses, environment: cfg.environment };
+      const body = {
+        verses,
+        lang,
+        translationLang: resolved.translationLang,
+        translationId: resolved.id,
+        fallback: resolved.fallback,
+        environment: cfg.environment,
+      };
       const etag = `"${createHash("sha256").update(JSON.stringify(body)).digest("hex")}"`;
       if (req.headers["if-none-match"] === etag) {
         res.statusCode = 304;
@@ -335,9 +416,10 @@ export default async function handler(req, res) {
       } else groups.push({ surah: p.surah, from: p.ayah, to: p.ayah });
     }
     const wanted = new Set(parsed.map((p) => `${p.surah}:${p.ayah}`));
+    const resolved = await resolveTranslation(cfg, lang);
     const verses = [];
     for (const g of groups) {
-      const { res: upstream, verses: got } = await fetchRange(cfg, g.surah, g.from, g.to, lang);
+      const { res: upstream, verses: got } = await fetchRange(cfg, g.surah, g.from, g.to, resolved);
       if (!got) {
         return sendJson(res, upstream.status === 429 ? 429 : 502, {
           error: "qf_upstream_error",
@@ -348,7 +430,7 @@ export default async function handler(req, res) {
       verses.push(...got.filter((v) => wanted.has(`${v.surah}:${v.ayah}`)));
     }
     const etag = `"${createHash("sha256")
-      .update(JSON.stringify({ verses, lang, env: cfg.environment }))
+      .update(JSON.stringify({ verses, lang, translationId: resolved.id, env: cfg.environment }))
       .digest("hex")}"`;
     if (req.headers["if-none-match"] === etag) {
       res.statusCode = 304;
@@ -360,6 +442,10 @@ export default async function handler(req, res) {
       verses,
       etag,
       syncedAt: new Date().toISOString(),
+      lang,
+      translationLang: resolved.translationLang,
+      translationId: resolved.id,
+      fallback: resolved.fallback,
       environment: cfg.environment,
       mode: "verses-batch",
     }, { "Cache-Control": CACHE_CONTROL, ETag: etag });
@@ -369,6 +455,11 @@ export default async function handler(req, res) {
     return sendJson(res, 502, {
       error: "qf_upstream_error",
       message: "Could not reach the Quran Foundation Content API.",
+      // Non-secret upstream diagnosis: invalid_client = wrong/mismatched
+      // credential pair or prelive pair used with QF_ENV=production;
+      // invalid_scope = scopes not granted to this app.
+      upstreamStatus: err?.upstreamStatus || null,
+      upstreamError: err?.upstreamError || null,
       environment: cfg.environment,
     }, { "Cache-Control": "no-store" });
   }

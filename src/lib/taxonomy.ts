@@ -1,6 +1,7 @@
 import taxonomyJson from "../data/taxonomy.json";
 import entriesJson from "../data/entries.json";
 import type { Entry, EntriesFile, Science, Subcategory, Taxonomy, Topic } from "./types";
+import { fmtAyahRef, fmtRefNumber, t, type LangCode } from "./i18n";
 
 export const taxonomy = taxonomyJson as Taxonomy;
 export const bundledEntries: Entry[] = (entriesJson as EntriesFile).entries;
@@ -36,13 +37,18 @@ export const subcategoryCounts = (entries: Entry[], scienceId: string, subId: st
 export const topicCounts = (entries: Entry[], scienceId: string, subId: string, topicId: string) =>
   countEntries(entries, (e) => e.topicPath[0] === scienceId && e.topicPath[1] === subId && e.topicPath[2] === topicId);
 
-export function entryReference(e: Entry): string {
+/** Localised reference, e.g. "Surah Ar-Rahman ৫৫:৭" in Bengali numerals.
+ *  Surah/book names are proper names and stay as curated. */
+export function entryReference(e: Entry, lang: LangCode = "en"): string {
   if (e.type === "ayah" && e.ayah) {
-    const range = e.ayah.ayahFrom === e.ayah.ayahTo
-      ? `${e.ayah.ayahFrom}` : `${e.ayah.ayahFrom}–${e.ayah.ayahTo}`;
-    return `Surah ${e.ayah.surahName} ${e.ayah.surah}:${range}`;
+    const ref = fmtAyahRef(lang, e.ayah.surah, e.ayah.ayahFrom, e.ayah.ayahTo);
+    return t(lang, "surahNameRef", { name: e.ayah.surahName, ref });
   }
-  if (e.hadith) return e.hadith.references.map((r) => `${r.book} ${r.number}`).join(" · ");
+  if (e.hadith) {
+    return e.hadith.references
+      .map((r) => `${r.book} ${fmtRefNumber(lang, r.number)}`)
+      .join(" · ");
+  }
   return e.title;
 }
 
@@ -51,6 +57,17 @@ export const STRENGTH_LABEL: Record<Entry["strength"], string> = {
   "clear-allusion": "Clear Allusion",
   reflection: "Reflection",
 };
+
+export function strengthLabel(lang: LangCode, strength: Entry["strength"]): string {
+  return t(
+    lang,
+    strength === "direct-mention"
+      ? "strengthDirect"
+      : strength === "clear-allusion"
+        ? "strengthClear"
+        : "strengthReflection",
+  );
+}
 
 /** Search references, keywords, topics, titles, explanations, citations. */
 export function searchEntries(entries: Entry[], query: string): Entry[] {

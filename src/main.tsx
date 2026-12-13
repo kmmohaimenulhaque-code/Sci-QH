@@ -1,9 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { applyDocumentLang, isLangCode, storedLang } from "./lib/i18n";
 import "./styles/tokens.css";
 import "./styles/components.css";
 import "./styles/app.css";
+
+// Correct lang/dir before first paint (?lang= deep link, else saved mirror).
+{
+  const linked = new URLSearchParams(window.location.search).get("lang");
+  applyDocumentLang(isLangCode(linked) ? linked : storedLang() ?? "en");
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -1,26 +1,32 @@
 import { useEffect, useState } from "react";
 import type { Entry } from "../lib/types";
 import { href } from "../lib/router";
-import { entryReference, STRENGTH_LABEL } from "../lib/taxonomy";
+import { entryReference, strengthLabel } from "../lib/taxonomy";
 import { hydrateAyah, type HydrationResult, type Lang } from "../lib/quran";
+import { fmtAyahRef, fmtNum, fmtRefNumber, isRtl, languageMeta, t } from "../lib/i18n";
 import { UiIcon } from "./icons";
+import { entryTier } from "../lib/engage";
+import { ShareImageButton } from "./ShareImageButton";
 
 interface Props {
   entry: Entry;
+  /** Chosen app language (Settings). No per-card toggle anymore. */
   lang: Lang;
-  onLangChange: (lang: Lang) => void;
   related: Entry[];
   bookmarked: boolean;
   onToggleBookmark: (id: string) => void;
 }
 
 /**
- * Mockup 03 entry card: reference badge, strength pill, RTL Arabic slot,
- * English/বাংলা toggle, science explanation box, citations, classical note,
- * related chips, share/bookmark. Ayah text hydrates from the device cache /
- * Content Sync proxy; until then an honest placeholder, never fake text.
+ * Entry card: reference badge, strength pill, RTL Arabic slot, translation
+ * in the chosen Settings language (English fallback labelled when Quran
+ * Foundation has no translation for it), science explanation box,
+ * citations, classical note, related chips, share/bookmark. Ayah text
+ * hydrates from the device cache / Content Sync proxy; until then an
+ * honest placeholder, never fake text. Curated explanation/hadith text
+ * stays English and is labelled as such outside English.
  */
-export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onToggleBookmark }: Props) {
+export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark }: Props) {
   const [hydration, setHydration] = useState<HydrationResult | null>(null);
   const [showSources, setShowSources] = useState(false);
 
@@ -34,70 +40,91 @@ export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onTo
   }, [entry, lang]);
 
   const grade = entry.hadith?.references[0]?.grade;
+  const translationLang = hydration?.translationLang ?? lang;
 
   return (
     <article className="entry-card">
       <div className="entry-card__header">
         <span className="ref-badge">
           {entry.type === "ayah" && entry.ayah
-            ? `SURAH ${entry.ayah.surah} : ${entry.ayah.ayahFrom}${entry.ayah.ayahTo !== entry.ayah.ayahFrom ? `–${entry.ayah.ayahTo}` : ""}`
-            : entryReference(entry)}
+            ? `${t(lang, "surahWord")} ${fmtAyahRef(lang, entry.ayah.surah, entry.ayah.ayahFrom, entry.ayah.ayahTo).replace(":", " : ")}`
+            : entryReference(entry, lang)}
         </span>
         <span className="entry-card__badges">
           {grade && (
             <span className="strength-badge strength-badge--grade">
               <UiIcon name="star" size={12} /> {grade.toUpperCase()}
-              {entry.reviewerStatus === "verified" ? " (VERIFIED)" : ""}
+              {entry.reviewerStatus === "verified" ? ` (${t(lang, "verified")})` : ""}
             </span>
           )}
-          <span className="strength-badge">{STRENGTH_LABEL[entry.strength]}</span>
+          <span className="strength-badge">{strengthLabel(lang, entry.strength)}</span>
+          <span className={`strength-badge tier-badge tier-badge--${entryTier(entry)}`}>
+            {t(lang, entryTier(entry) === "curated" ? "curatedTier"
+              : entryTier(entry) === "qaf-verified" ? "qafVerifiedTier"
+              : entryTier(entry) === "qaf-sampled" ? "qafSampledTier" : "autoTier")}
+          </span>
         </span>
       </div>
 
       <h3 className="entry-card__title">{entry.title}</h3>
       {entry.type === "ayah" && entry.ayah && (
-        <p className="entry-card__subref">Surah {entry.ayah.surahName} · {entry.ayah.surah}:{entry.ayah.ayahFrom}
-          {entry.ayah.ayahTo !== entry.ayah.ayahFrom ? `–${entry.ayah.ayahTo}` : ""}</p>
+        <p className="entry-card__subref">
+          {entry.ayah.surahName.startsWith("Surah ")
+            ? fmtAyahRef(lang, entry.ayah.surah, entry.ayah.ayahFrom, entry.ayah.ayahTo)
+            : t(lang, "surahNameRef", {
+                name: entry.ayah.surahName,
+                ref: fmtAyahRef(lang, entry.ayah.surah, entry.ayah.ayahFrom, entry.ayah.ayahTo),
+              })}
+        </p>
       )}
 
       {entry.type === "ayah" ? (
         <>
           {hydration === null ? (
-            <div className="arabic-placeholder">Checking this device's Content Sync cache…</div>
+            <div className="arabic-placeholder">{t(lang, "checkingCache")}</div>
           ) : hydration.state === "ready" ? (
             <>
               <div className="arabic-block" dir="rtl" lang="ar">
                 {hydration.verses.map((v) => (
-                  <span key={v.ayah}>{v.arabic} <span className="ayah-marker">۝{v.ayah}</span> </span>
+                  <span key={v.ayah}>{v.arabic} <span className="ayah-marker">۝{fmtNum(lang, v.ayah)}</span> </span>
                 ))}
               </div>
-              <div className="lang-toggle" role="group" aria-label="Translation language">
-                <button className={lang === "en" ? "is-active" : ""} onClick={() => onLangChange("en")}>English</button>
-                <button className={lang === "bn" ? "is-active" : ""} onClick={() => onLangChange("bn")}>বাংলা</button>
-              </div>
+              {hydration.fallback && (
+                <p className="translation-fallback-note">
+                  {t(lang, "translationFallback", { language: languageMeta(lang).nativeName })}
+                </p>
+              )}
               {hydration.verses.some((v) => v.translation) ? (
-                <p className={`translation-text${lang === "bn" ? " is-bengali" : ""}`}>
+                <p
+                  className={`translation-text${translationLang === "bn" ? " is-bengali" : ""}`}
+                  dir={isRtl(translationLang) ? "rtl" : "ltr"}
+                  lang={translationLang}
+                >
                   {hydration.verses.map((v) => v.translation).filter(Boolean).join(" ")}
                 </p>
               ) : (
                 <p className="translation-text translation-text--missing">
-                  {lang === "bn" ? "বাংলা অনুবাদ এখনো সিঙ্ক হয়নি।" : "Translation not synced for this language yet."}
+                  {t(lang, "translationMissing")}
                 </p>
               )}
             </>
           ) : (
             <div className="arabic-placeholder">
               <span className="arabic-placeholder__title">
+                {hydration.state === "offline"
+                  ? t(lang, "ayahOfflineTitle")
+                  : t(lang, "ayahNotSynced")}
+              </span>
+              <span>
                 {hydration.state === "unconfigured"
-                  ? "Ayah text not synced yet"
+                  ? t(lang, "placeholderUnconfigured")
                   : hydration.state === "offline"
-                    ? "Offline — ayah not on this device yet"
-                    : "Ayah text not synced yet"}
+                    ? t(lang, "placeholderOffline")
+                    : hydration.state === "error"
+                      ? t(lang, "placeholderError")
+                      : t(lang, "placeholderNotSynced")}
               </span>
-              <span>{hydration.message}</span>
-              <span className="arabic-placeholder__note">
-                Quran text is never bundled or shared in packs; it syncs to your own device via Quran Foundation Content Sync.
-              </span>
+              <span className="arabic-placeholder__note">{t(lang, "placeholderNote")}</span>
             </div>
           )}
         </>
@@ -107,16 +134,29 @@ export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onTo
             <div className="arabic-block" dir="rtl" lang="ar">{entry.hadith.arabic}</div>
           ) : (
             <div className="arabic-placeholder">
-              <span className="arabic-placeholder__title">Reference only in this entry</span>
-              <span>Arabic text is not bundled with this card; the references above are exact.</span>
+              <span className="arabic-placeholder__title">{t(lang, "referenceOnly")}</span>
+              <span>{t(lang, "referenceOnlyBody")}</span>
             </div>
           )}
-          {entry.hadith?.english && <p className="translation-text">{entry.hadith.english}</p>}
+          {entry.hadith?.english && (
+            <>
+              {lang !== "en" && (
+                <p className="translation-fallback-note">{t(lang, "hadithEnglishNote")}</p>
+              )}
+              <p className="translation-text" dir="ltr" lang="en">{entry.hadith.english}</p>
+            </>
+          )}
           {entry.hadith && (
             <ul className="hadith-refs">
               {entry.hadith.references.map((r) => (
                 <li key={`${r.book}-${r.number}`}>
-                  {r.book} {r.number} — {r.grade} ({r.gradedBy})
+                  {r.sourceUrl ? (
+                    <a href={r.sourceUrl} target="_blank" rel="noreferrer">
+                      {r.book} {fmtRefNumber(lang, r.number)}
+                    </a>
+                  ) : (
+                    <>{r.book} {fmtRefNumber(lang, r.number)}</>
+                  )}{" "}— {r.grade} ({r.gradedBy})
                 </li>
               ))}
             </ul>
@@ -125,15 +165,18 @@ export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onTo
       )}
 
       <div className="science-box">
-        <div className="science-box__label">Science Explanation</div>
-        <p className="science-box__body">{entry.explanation}</p>
+        <div className="science-box__label">{t(lang, "scienceExplanation")}</div>
+        {lang !== "en" && (
+          <p className="translation-fallback-note">{t(lang, "contentEnglishNote")}</p>
+        )}
+        <p className="science-box__body" dir="ltr" lang="en">{entry.explanation}</p>
         {(entry.scienceCitations.length > 0 || entry.classicalNote) && (
           <>
             <button className="link-gold" onClick={() => setShowSources((s) => !s)}>
-              Sources &amp; Scholarly Note {showSources ? "↑" : "→"}
+              {t(lang, "sourcesNote")} {showSources ? "↑" : isRtl(lang) ? "←" : "→"}
             </button>
             {showSources && (
-              <div className="sources">
+              <div className="sources" dir="ltr" lang="en">
                 {entry.scienceCitations.length > 0 && (
                   <ul>{entry.scienceCitations.map((c, i) => <li key={i}>{c}</li>)}</ul>
                 )}
@@ -145,12 +188,12 @@ export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onTo
       </div>
 
       {entry.reviewerStatus === "pending" && (
-        <p className="pending-note">Reviewer status: pending — treat as a draft curation.</p>
+        <p className="pending-note">{t(lang, "pendingNote")}</p>
       )}
 
       {related.length > 0 && (
         <div>
-          <div className="related-label">Related Entries</div>
+          <div className="related-label">{t(lang, "relatedEntries")}</div>
           <div className="related-chips">
             {related.map((r) => (
               <a key={r.id} className="related-chip" href={href.entry(r.id)}>{r.title}</a>
@@ -159,16 +202,42 @@ export function EntryCard({ entry, lang, onLangChange, related, bookmarked, onTo
         </div>
       )}
 
+      {entryTier(entry) !== "curated" && (
+        <p className="pending-note">{t(lang, "tierNote")}</p>
+      )}
+      {entry.sourceUrl && (
+        <p className="source-link-row">
+          <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
+            {t(lang, "sourceLink")} ↗
+          </a>
+        </p>
+      )}
       <div className="entry-card__actions">
         <a className="btn-outline-gold" href={href.shareCard(entry.id)}>
-          <UiIcon name="share" size={16} /> Share
+          <UiIcon name="share" size={16} /> {t(lang, "share")}
         </a>
+        <ShareImageButton
+          className="btn-outline-gold"
+          label={t(lang, "shareImage")} downloadLabel={t(lang, "downloadImage")}
+          title={entry.title}
+          reference={entryReference(entry, lang)}
+          arabic={entry.type === "hadith" ? entry.hadith?.arabic
+            : hydration?.verses.map((v) => v.arabic).join(" ")}
+          body={entry.type === "hadith"
+            ? (entry.hadith?.english ?? entry.explanation)
+            : (hydration?.verses.map((v) => v.translation).filter(Boolean).join(" ") || entry.explanation)}
+          badges={[strengthLabel(lang, entry.strength),
+            ...(grade ? [grade] : []),
+            t(lang, entryTier(entry) === "curated" ? "curatedTier"
+              : entryTier(entry) === "qaf-verified" ? "qafVerifiedTier"
+              : entryTier(entry) === "qaf-sampled" ? "qafSampledTier" : "autoTier")]}
+        />
         <button
           className={`btn-outline-gold${bookmarked ? " is-active" : ""}`}
           onClick={() => onToggleBookmark(entry.id)}
           aria-pressed={bookmarked}
         >
-          <UiIcon name="bookmark" size={16} /> {bookmarked ? "Saved" : "Bookmark"}
+          <UiIcon name="bookmark" size={16} /> {bookmarked ? t(lang, "savedBtn") : t(lang, "bookmark")}
         </button>
       </div>
     </article>

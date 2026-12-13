@@ -50,9 +50,10 @@ button { font-family: inherit; }
   background: var(--gold-soft); color: var(--ivory-primary);
 }
 .taxonomy-tree__sub {
-  display: block; padding: 0.35rem 0.6rem 0.35rem 2.2rem;
-  color: var(--ivory-muted); font-size: 0.85rem; border-left: 1px solid var(--border-hairline);
-  margin-left: 1.1rem;
+  display: block; padding: 0.35rem 0.6rem; padding-inline-start: 2.2rem;
+  color: var(--ivory-muted); font-size: 0.85rem;
+  border-inline-start: 1px solid var(--border-hairline);
+  margin-inline-start: 1.1rem;
 }
 .taxonomy-tree__sub.is-active { color: var(--gold-champagne); background: var(--gold-soft); }
 .sidebar-foot { margin-top: 0.9rem; border-top: 1px solid var(--border-hairline); padding-top: 0.7rem; }
@@ -107,11 +108,11 @@ button { font-family: inherit; }
 .hadith-refs { list-style: none; color: var(--ivory-muted); font-size: 0.84rem; display: flex; flex-direction: column; gap: 0.25rem; }
 .link-gold {
   background: none; border: none; color: var(--gold-brushed); cursor: pointer;
-  font-size: 0.85rem; padding: 0.5rem 0 0; align-self: flex-end; display: block; margin-left: auto;
+  font-size: 0.85rem; padding: 0.5rem 0 0; align-self: flex-end; display: block; margin-inline-start: auto;
 }
 .sources { margin-top: 0.6rem; color: var(--ivory-secondary); font-size: 0.85rem; }
-.sources ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
-.classical-note { margin-top: 0.6rem; border-left: 2px solid var(--gold-champagne); padding-left: 0.8rem; }
+.sources ul { padding-inline-start: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.classical-note { margin-top: 0.6rem; border-inline-start: 2px solid var(--gold-champagne); padding-inline-start: 0.8rem; }
 .pending-note { color: var(--ivory-muted); font-size: 0.8rem; font-style: italic; }
 .related-label { color: var(--ivory-muted); font-size: 0.82rem; margin-bottom: 0.45rem; }
 .related-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -169,7 +170,7 @@ button { font-family: inherit; }
 }
 .notice svg { color: var(--gold-champagne); flex: none; margin-top: 0.1rem; }
 .notice--error { border-color: rgba(220, 120, 90, 0.55); }
-.notice--error ul { padding-left: 1.1rem; margin-top: 0.4rem; }
+.notice--error ul { padding-inline-start: 1.1rem; margin-top: 0.4rem; }
 .notice--ok { border-color: var(--border-hairline-strong); background: var(--gold-soft); }
 .integrity-banner {
   display: flex; align-items: center; gap: 0.8rem;
@@ -230,3 +231,94 @@ button { font-family: inherit; }
 .empty-state { display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
 .empty-state svg { color: var(--gold-brushed); }
 .bottom-nav { z-index: 40; padding-bottom: calc(0.65rem + env(safe-area-inset-bottom)); }
+
+/* ---------- Settings: language picker ---------- */
+.language-list { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.4rem 0; }
+.language-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; text-align: start; cursor: pointer;
+  background: var(--bg-inset); color: var(--ivory-secondary);
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+  padding: 0.75rem 1rem; font-size: 0.95rem;
+}
+.language-row:hover { border-color: var(--border-hairline-strong); }
+.language-row.is-active {
+  background: var(--gold-soft); color: var(--ivory-primary);
+  border-color: var(--border-hairline-strong);
+}
+.language-row__names { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+.language-row__native { font-weight: 600; }
+.language-row__english { color: var(--ivory-muted); font-size: 0.82rem; }
+
+/* Honest labelling: English fallback translation / English curated text */
+.translation-fallback-note {
+  color: var(--gold-champagne); font-size: 0.8rem; font-style: italic;
+}
+
+/* ---------- RTL mirroring (العربية / اردو) ----------
+   Layout uses flex/grid + logical properties, so dir=rtl mirrors the
+   shell, nav, cards and rows automatically. Directional glyphs flip: */
+[dir="rtl"] .chev-flip { display: inline-flex; transform: scaleX(-1); }
+[dir="rtl"] .breadcrumb { letter-spacing: 0; }
+[dir="rtl"] .vault-subtitle { letter-spacing: 0; }
+[dir="rtl"] .taxonomy-tree__science { letter-spacing: 0; }
+[dir="rtl"] .science-box__label { letter-spacing: 0.02em; }
+/* Arabic ayah text is always RTL, whatever the UI language is. */
+.arabic-block { direction: rtl; text-align: right; }
+/* Urdu/Arabic UI text reads better with taller line height (Nastaliq). */
+html[lang="ur"] body { line-height: 1.9; }
+html[lang="ar"] body { line-height: 1.75; }
+
+/* ---------- Prayer times + notifications ---------- */
+.prayer-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+  border-color: var(--border-hairline-strong);
+}
+.prayer-error { color: #e8a13a; font-size: 0.9rem; }
+.city-search { display: flex; gap: 0.5rem; }
+.city-search input {
+  flex: 1; background: var(--bg-inset); color: var(--ivory-primary);
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+  padding: 0.6rem 0.8rem; font-size: 0.95rem;
+}
+.vault-row select {
+  background: var(--bg-inset); color: var(--ivory-primary);
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+  padding: 0.5rem 0.7rem; max-width: 55%;
+}
+.prayer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.5rem;
+}
+.prayer-cell {
+  display: flex; flex-direction: column; gap: 0.15rem; align-items: center;
+  background: var(--bg-inset); border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md); padding: 0.6rem 0.4rem;
+}
+.prayer-cell strong { color: var(--gold-champagne); font-size: 1.05rem; }
+.gold-toggle { accent-color: var(--gold-brushed); width: 1.25rem; height: 1.25rem; }
+.sound-choices { display: inline-flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+.chip {
+  background: var(--bg-inset); color: var(--ivory-secondary); cursor: pointer;
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-pill);
+  padding: 0.45rem 0.9rem; font-size: 0.88rem;
+}
+.chip.is-active {
+  background: var(--gold-soft); color: var(--ivory-primary);
+  border-color: var(--border-hairline-strong);
+}
+.ramadan-map {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.4rem;
+}
+.ramadan-cell {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1; border-radius: 50%; font-size: 0.8rem;
+  border: 1px solid var(--border-hairline); color: var(--ivory-muted);
+  background: var(--bg-inset);
+}
+.ramadan-cell.is-done {
+  background: var(--gold-brushed); color: #1a1408; font-weight: 700;
+  border-color: var(--gold-brushed);
+}
+.ramadan-cell.is-today { outline: 2px solid var(--gold-champagne); outline-offset: 2px; }

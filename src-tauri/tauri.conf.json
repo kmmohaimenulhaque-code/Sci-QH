@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "app": {
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https:; worker-src 'self' blob:"
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https:; worker-src 'self' blob:"
     },
     "windows": [
       {
@@ -46,7 +46,7 @@
         ]
       }
     },
-    "longDescription": "Ayat & Science (Sci-QH) arranges Quran verses and Hadith from the six books by science topics and nested subcategories, with shareable .qscience packages and chunked QR codes. Quran text is served via the Quran Foundation Content API and synced to the device; it is never bundled.",
+    "longDescription": "Ayat and Science (Sci-QH) arranges Quran verses and Hadith from the six books by science topics and nested subcategories, with shareable .qscience packages and chunked QR codes. Quran text is served via the Quran Foundation Content API and synced to the device; it is never bundled.",
     "macOS": {
       "minimumSystemVersion": "10.15"
     },
@@ -63,6 +63,10 @@
       "wix": {
         "language": "en-US"
       }
+    },
+    "iOS": {
+      "minimumSystemVersion": "14.0",
+      "infoPlist": "Info.plist"
     }
   },
   "identifier": "com.mha.sciqh",

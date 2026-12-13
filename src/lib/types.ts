@@ -40,6 +40,7 @@ export interface HadithRef {
   datasetEdition: string; // fawazahmed0 edition key, e.g. "eng-bukhari"
   datasetNumber: number; // lookup key in that edition
   grade: string; // e.g. "Sahih"
+  sourceUrl?: string; // sunnah.com canonical link
   gradedBy: string; // scholar/publisher attribution for the grade
 }
 
@@ -60,6 +61,11 @@ export interface Entry {
     english?: string; // public-domain (Unlicense) text from fawazahmed0
   };
   reviewerStatus: "verified" | "pending";
+  /** Provenance tier. Absent = curated 515. Corpus items are labelled
+   *  honestly: qaf-verified = classical passage found (NOT human review). */
+  tier?: "curated" | "qaf-verified" | "qaf-sampled" | "auto-classified";
+  canonicalId?: string; // corpus dedupe id across science packs
+  sourceUrl?: string; // quran.com / sunnah.com source hyperlink
 }
 
 export interface EntriesFile {

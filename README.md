@@ -15,8 +15,19 @@ Built for the **BuildGood Ramadan Global Buildathon — Quran track**.
 
 ## Screenshots
 
-<!-- TODO: add screenshots before submission (home taxonomy, topic page,
-     ayah card with Arabic + translation, QR share sheet, offline state). -->
+| Home, daily card | Topic, corpus + gold seal |
+|---|---|
+| ![Home daily card](docs/screenshots/home-daily.png) | ![Topic corpus](docs/screenshots/topic-corpus.png) |
+
+| Settings, 13 languages | Arabic RTL home |
+|---|---|
+| ![Settings 13 languages](docs/screenshots/settings-13-languages.png) | ![Arabic RTL home](docs/screenshots/arabic-rtl-home.png) |
+
+| Prayer anchors + Ramadan map | Complete Library |
+|---|---|
+| ![Notifications and map](docs/screenshots/settings-notifications-map.png) | ![Complete Library](docs/screenshots/vault-library-card.png) |
+
+![Library browse and search](docs/screenshots/library-page.png)
 
 _Screenshots coming with the first tagged release._
 
@@ -172,6 +183,8 @@ fallback per platform. Full instructions: [docs/SIGNING.md](docs/SIGNING.md).
 
 ## Licence
 
-MIT for code and original curation — see [LICENSE](LICENSE). Quran text and
-translations remain under Quran Foundation terms and are served at runtime,
-never bundled. Hadith dataset: Unlicense.
+MIT for code, see [LICENSE](LICENSE). CC BY 4.0 for the curation layer
+(taxonomy, classifications, explanations), see [LICENSE-DATA.md](LICENSE-DATA.md).
+Quran text and translations remain under Quran Foundation terms and are
+served at runtime, never bundled. Hadith dataset: Unlicense.
+Security reports: see [SECURITY.md](SECURITY.md).

@@ -3,9 +3,11 @@ import type { Entry, QSciencePackage } from "../lib/types";
 import { buildPackage, serializePackage, type PackageScope } from "../lib/package";
 import { encodeToFrames, frameToQrDataUrl } from "../lib/qr";
 import { UiIcon } from "./icons";
+import { fmtNum, t, tCount, type LangCode } from "../lib/i18n";
 
 interface Props {
   entries: Entry[];
+  lang: LangCode;
   scope: PackageScope;
   scopeLabel: string;
   /** Deep link back to this view, e.g. "#/s/biology/human-body/embryology". */
@@ -19,11 +21,11 @@ type Tab = "qr" | "file" | "link";
  * animated QR frame player (auto-advance + manual, frame i/n, progress
  * segments, speed toggle), gold download button.
  */
-export function ShareSheet({ entries, scope, scopeLabel, deepLinkPath }: Props) {
+export function ShareSheet({ entries, lang, scope, scopeLabel, deepLinkPath }: Props) {
   const [tab, setTab] = useState<Tab>("qr");
   const [pkg, setPkg] = useState<QSciencePackage | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
+  const [copied, setCopied] = useState<"packageCopied" | "deepLinkCopied" | "copyFailed" | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -44,12 +46,12 @@ export function ShareSheet({ entries, scope, scopeLabel, deepLinkPath }: Props) 
 
   const deepLink = `${window.location.origin}${window.location.pathname}${deepLinkPath}`;
 
-  async function copy(text: string, label: string) {
+  async function copy(text: string, label: "packageCopied" | "deepLinkCopied") {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(label);
     } catch {
-      setCopied("Copy failed — select and copy manually");
+      setCopied("copyFailed");
     }
     window.setTimeout(() => setCopied(null), 2500);
   }
@@ -67,66 +69,57 @@ export function ShareSheet({ entries, scope, scopeLabel, deepLinkPath }: Props) 
 
   return (
     <section className="share-sheet">
-      <h1 className="lesson-title">Share: {scopeLabel}</h1>
-      <p className="share-sheet__sub">
-        Zero-server offline transfer · {entries.length} {entries.length === 1 ? "entry" : "entries"}
-      </p>
+      <h1 className="lesson-title">{t(lang, "shareTitle", { name: scopeLabel })}</h1>
+<p className="share-sheet__sub">{tCount(lang, "shareSub", entries.length)}</p>
 
-      <div className="segmented" role="tablist" aria-label="Share method">
-        <button role="tab" aria-selected={tab === "qr"} className={tab === "qr" ? "is-active" : ""} onClick={() => setTab("qr")}>QR Sequence</button>
-        <button role="tab" aria-selected={tab === "file"} className={tab === "file" ? "is-active" : ""} onClick={() => setTab("file")}>.qscience File</button>
-        <button role="tab" aria-selected={tab === "link"} className={tab === "link" ? "is-active" : ""} onClick={() => setTab("link")}>Deep Link</button>
+      <div className="segmented" role="tablist" aria-label={t(lang, "shareMethod")}>
+        <button role="tab" aria-selected={tab === "qr"} className={tab === "qr" ? "is-active" : ""} onClick={() => setTab("qr")}>{t(lang, "qrSequence")}</button>
+        <button role="tab" aria-selected={tab === "file"} className={tab === "file" ? "is-active" : ""} onClick={() => setTab("file")}>{t(lang, "qscienceFile")}</button>
+        <button role="tab" aria-selected={tab === "link"} className={tab === "link" ? "is-active" : ""} onClick={() => setTab("link")}>{t(lang, "deepLink")}</button>
       </div>
 
       {error && <p className="notice notice--error">{error}</p>}
-      {!pkg && !error && <p className="notice">Preparing package…</p>}
+      {!pkg && !error && <p className="notice">{t(lang, "preparingPackage")}</p>}
 
       {pkg && tab === "qr" && (
         qrTooLarge ? (
-          <p className="notice notice--error">
-            This collection is too large for QR transfer. Use the .qscience file instead — it carries the same entries.
-          </p>
+<p className="notice notice--error">{t(lang, "qrTooLarge")}</p>
         ) : (
-          <QrPlayer frames={frames} />
+          <QrPlayer frames={frames} lang={lang} />
         )
       )}
 
       {pkg && tab === "file" && (
         <div className="panel share-panel">
-          <p>
-            A <code>.qscience</code> pack ({sizeKb} KB) with {entries.length} entries, integrity-checked
-            with SHA-256. Send it by Bluetooth, USB, or any messenger — no server involved.
-          </p>
-          <p className="muted">Checksum: <code className="mono-break">{pkg.checksum}</code></p>
-          <button className="btn-outline-gold" onClick={() => copy(packageText, "Package JSON copied")}>
-            <UiIcon name="copy" size={16} /> Copy package JSON
+          <p>{t(lang, "packBody", { size: sizeKb, n: entries.length })}</p>
+          <p className="muted">{t(lang, "checksum")} <code className="mono-break">{pkg.checksum}</code></p>
+          <button className="btn-outline-gold" onClick={() => copy(packageText, "packageCopied")}>
+            <UiIcon name="copy" size={16} /> {t(lang, "copyPackageJson")}
           </button>
         </div>
       )}
 
       {pkg && tab === "link" && (
         <div className="panel share-panel">
-          <p>Anyone with the app installed lands exactly here. The link carries no data itself.</p>
+          <p>{t(lang, "deepLinkBody")}</p>
           <p className="mono-break">{deepLink}</p>
-          <button className="btn-outline-gold" onClick={() => copy(deepLink, "Deep link copied")}>
-            <UiIcon name="link" size={16} /> Copy deep link
+          <button className="btn-outline-gold" onClick={() => copy(deepLink, "deepLinkCopied")}>
+            <UiIcon name="link" size={16} /> {t(lang, "copyDeepLink")}
           </button>
         </div>
       )}
 
-      <p className="share-sheet__note">
-        Quran text hydrates locally on receiver via Content Sync; curated notes &amp; public-domain hadiths included.
-      </p>
-      {copied && <p className="notice notice--ok">{copied}</p>}
+      <p className="share-sheet__note">{t(lang, "shareNote")}</p>
+      {copied && <p className="notice notice--ok">{t(lang, copied)}</p>}
       <button className="btn-gold" onClick={download} disabled={!pkg}>
-        <UiIcon name="download" size={18} /> Download .qscience Pack ({sizeKb} KB)
+        <UiIcon name="download" size={18} /> {t(lang, "downloadPack", { size: sizeKb })}
       </button>
     </section>
   );
 }
 
 /** Animated chunked-QR player: auto-advance, prev/next, pause, 1x/2x. */
-export function QrPlayer({ frames }: { frames: string[] }) {
+export function QrPlayer({ frames, lang }: { frames: string[]; lang: LangCode }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(frames.length > 1);
   const [speed, setSpeed] = useState<1 | 2>(1);
@@ -160,11 +153,11 @@ export function QrPlayer({ frames }: { frames: string[] }) {
     <div className="qr-frame">
       <div className="qr-canvas-wrap">
         {dataUrl
-          ? <img src={dataUrl} alt={`QR frame ${index + 1} of ${frames.length}`} width={260} height={260} />
-          : <div className="qr-placeholder">Rendering QR…</div>}
+          ? <img src={dataUrl} alt={t(lang, "qrFrameAlt", { i: index + 1, n: frames.length })} width={260} height={260} />
+          : <div className="qr-placeholder">{t(lang, "renderingQr")}</div>}
       </div>
       <div className="qr-meta">
-        <span>Frame {index + 1} of {frames.length}</span>
+        <span>{t(lang, "frameOf", { i: index + 1, n: frames.length })}</span>
         <span className="ref-badge">{header}|…</span>
       </div>
       <div
@@ -177,25 +170,23 @@ export function QrPlayer({ frames }: { frames: string[] }) {
         ))}
       </div>
       <div className="qr-controls">
-        <button className="icon-btn" aria-label="Previous frame"
+        <button className="icon-btn" aria-label={t(lang, "prevFrame")}
           onClick={() => setIndex((index - 1 + frames.length) % frames.length)}>
           <UiIcon name="chevL" />
         </button>
-        <button className="qr-play-btn" aria-label={playing ? "Pause" : "Play"}
+        <button className="qr-play-btn" aria-label={playing ? t(lang, "pause") : t(lang, "play")}
           onClick={() => setPlaying((p) => !p)} disabled={frames.length < 2}>
           <UiIcon name={playing ? "pause" : "play"} size={22} />
         </button>
-        <button className="icon-btn" aria-label="Next frame"
+        <button className="icon-btn" aria-label={t(lang, "nextFrame")}
           onClick={() => setIndex((index + 1) % frames.length)}>
           <UiIcon name="chevR" />
         </button>
         <button className="speed-pill" onClick={() => setSpeed(speed === 1 ? 2 : 1)}
-          aria-label="Toggle playback speed">{speed}x</button>
+          aria-label={t(lang, "toggleSpeed")}>{fmtNum(lang, speed)}x</button>
       </div>
       <p className="muted qr-hint">
-        {frames.length === 1
-          ? "One frame — the receiver scans or pastes it in Import."
-          : "Keep this playing; the receiver collects every frame in Import, in any order."}
+{frames.length === 1 ? t(lang, "qrHintOne") : t(lang, "qrHintMany")}
       </p>
     </div>
   );

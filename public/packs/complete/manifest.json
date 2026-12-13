@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-13T10:28:57.783Z",
+ "totalHadith": 33426,
+ "totalAyahs": 6236,
+ "totalBytes": 57217417,
+ "totalGzipBytes": 12049685,
+ "packs": [
+  {
+   "id": "bukhari",
+   "kind": "hadith",
+   "file": "bukhari.json",
+   "count": 7257,
+   "bytes": 13108626,
+   "gzipBytes": 3137001,
+   "sha256": "2cf820207621f6f7da974f4bf9b6ae21ff2aab63c10c5fbf162670175e2a8158"
+  },
+  {
+   "id": "muslim",
+   "kind": "hadith",
+   "file": "muslim.json",
+   "count": 7120,
+   "bytes": 11555572,
+   "gzipBytes": 2425687,
+   "sha256": "fb7f8f398c52cde11cf5a1dc29d6dc817d197558c8f215bc8f4329652f88d8a0"
+  },
+  {
+   "id": "abudawud",
+   "kind": "hadith",
+   "file": "abudawud.json",
+   "count": 5266,
+   "bytes": 8816845,
+   "gzipBytes": 1904060,
+   "sha256": "7db879469c71c718e1af58eae6e171435c2f36d58ec487690095ba3903bae364"
+  },
+  {
+   "id": "tirmidhi",
+   "kind": "hadith",
+   "file": "tirmidhi.json",
+   "count": 3906,
+   "bytes": 8116599,
+   "gzipBytes": 1615759,
+   "sha256": "af486a3222f5b0ac3625ce32ec133a853b083100721c7acebbbf90135298faf3"
+  },
+  {
+   "id": "nasai",
+   "kind": "hadith",
+   "file": "nasai.json",
+   "count": 5546,
+   "bytes": 8427174,
+   "gzipBytes": 1577122,
+   "sha256": "b843014653ddcb495a590083af3a9327076966ab997006d38dc9f278ea54ecb2"
+  },
+  {
+   "id": "ibnmajah",
+   "kind": "hadith",
+   "file": "ibnmajah.json",
+   "count": 4331,
+   "bytes": 6498608,
+   "gzipBytes": 1304384,
+   "sha256": "4d635347b6997127e99e1584767c060515360df6040c1c1660795827113e188c"
+  },
+  {
+   "id": "ayahs",
+   "kind": "ayah",
+   "file": "ayahs.json",
+   "count": 6236,
+   "bytes": 693993,
+   "gzipBytes": 85672,
+   "sha256": "b700c23777b1fdf1545bf0c16bee8fc155a46bf3cdd62b51ed80c639b54330ef"
+  }
+ ]
+}

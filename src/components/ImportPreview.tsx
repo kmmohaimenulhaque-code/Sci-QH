@@ -5,9 +5,12 @@ import {
 } from "../lib/package";
 import { isFrameText, reassembleFrames } from "../lib/qr";
 import { BrandMark, UiIcon } from "./icons";
+import { QrScanner } from "./QrScanner";
+import { fmtDateTime, t, tCount, type LangCode } from "../lib/i18n";
 
 interface Props {
   existing: Entry[];
+  lang: LangCode;
   onImported: (merged: Entry[], summary: string) => Promise<void> | void;
 }
 
@@ -17,16 +20,18 @@ type Tab = "file" | "paste" | "scan";
  * Mockup 05 import: File (.qscience) / Paste (JSON or QS1 frames) tabs,
  * integrity banner, pack summary, non-overwriting preview with
  * new / duplicate / conflict counts and per-conflict choices.
- * Camera scanning is intentionally not faked — paste/file only.
+ * Camera scanning (live QS1 chunk collection), file, and paste all feed
+ * the same preview flow.
  */
-export function ImportPreview({ existing, onImported }: Props) {
+export function ImportPreview({ existing, lang, onImported }: Props) {
   const [tab, setTab] = useState<Tab>("file");
+  const [scanning, setScanning] = useState(false);
   const [pkg, setPkg] = useState<QSciencePackage | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [pasteText, setPasteText] = useState("");
   const [mode, setMode] = useState<"new-only" | "review">("new-only");
   const [choices, setChoices] = useState<Record<string, ConflictChoice>>({});
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ added: number; replaced: number; skipped: number } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const preview = useMemo(
@@ -67,7 +72,7 @@ export function ImportPreview({ existing, onImported }: Props) {
     const effectiveChoices = mode === "review" ? choices : {};
     const { merged, added, replaced, skipped } = applyImport(existing, pkg, effectiveChoices);
     await onImported(merged, `Imported ${added} new, replaced ${replaced}, skipped ${skipped}.`);
-    setDone(`Done — ${added} new ${added === 1 ? "entry" : "entries"} added, ${replaced} replaced by your choice, ${skipped} skipped. Nothing was overwritten without your confirmation.`);
+    setDone({ added, replaced, skipped });
     setPkg(null);
     setPasteText("");
   }
@@ -81,66 +86,72 @@ export function ImportPreview({ existing, onImported }: Props) {
 
   return (
     <section className="import-view">
-      <h1 className="lesson-title">Import Data Pack</h1>
-      <p className="share-sheet__sub">Offline Import &amp; Preview</p>
+      <h1 className="lesson-title">{t(lang, "importTitle")}</h1>
+      <p className="share-sheet__sub">{t(lang, "importSub")}</p>
 
-      <div className="segmented" role="tablist" aria-label="Import method">
-        <button role="tab" aria-selected={tab === "scan"} className={tab === "scan" ? "is-active" : ""} onClick={() => setTab("scan")}>Scan QR</button>
-        <button role="tab" aria-selected={tab === "file"} className={tab === "file" ? "is-active" : ""} onClick={() => setTab("file")}>File (.qscience)</button>
-        <button role="tab" aria-selected={tab === "paste"} className={tab === "paste" ? "is-active" : ""} onClick={() => setTab("paste")}>Paste</button>
+      <div className="segmented" role="tablist" aria-label={t(lang, "importMethod")}>
+        <button role="tab" aria-selected={tab === "scan"} className={tab === "scan" ? "is-active" : ""} onClick={() => setTab("scan")}>{t(lang, "scanQr")}</button>
+        <button role="tab" aria-selected={tab === "file"} className={tab === "file" ? "is-active" : ""} onClick={() => setTab("file")}>{t(lang, "fileTab")}</button>
+        <button role="tab" aria-selected={tab === "paste"} className={tab === "paste" ? "is-active" : ""} onClick={() => setTab("paste")}>{t(lang, "paste")}</button>
       </div>
 
-      {tab === "scan" && (
+      {tab === "scan" && (scanning ? (
+        <QrScanner
+          lang={lang}
+          onCancel={() => setScanning(false)}
+          onComplete={(text) => { setScanning(false); void ingest(text); }}
+        />
+      ) : (
         <div className="panel share-panel">
-          <p>Camera scanning is not built into this version — nothing here pretends otherwise.</p>
-          <p className="muted">
-            Ask the sender to share the <strong>.qscience file</strong>, or copy the QR frame text
-            (<code>QS1|…</code> lines) and paste it under the Paste tab. Frames can arrive in any order.
-          </p>
+          <p>{t(lang, "scanBody1")}</p>
+          <button className="btn-gold" onClick={() => setScanning(true)}>
+            {t(lang, "scanWithCamera")}
+          </button>
+          <p className="muted">{t(lang, "scanBody2")}</p>
         </div>
-      )}
+      ))}
 
       {tab === "file" && (
         <div className="panel share-panel">
-          <p>Choose a <code>.qscience</code> pack received offline. It is validated on this device; nothing is uploaded.</p>
+          <p>{t(lang, "choosePackBody")}</p>
           <input
             ref={fileRef} type="file" accept=".qscience,application/json,text/plain"
-            className="visually-hidden" aria-label="Choose .qscience file"
+            className="visually-hidden" aria-label={t(lang, "chooseFileAria")}
             onChange={(e) => onFile(e.target.files?.[0])}
           />
           <button className="btn-gold" onClick={() => fileRef.current?.click()}>
-            <UiIcon name="upload" size={18} /> Choose .qscience File
+            <UiIcon name="upload" size={18} /> {t(lang, "chooseFile")}
           </button>
         </div>
       )}
 
       {tab === "paste" && (
         <div className="panel share-panel">
-          <label className="field-label" htmlFor="paste-pack">Paste package JSON or QS1 QR frames (one per line)</label>
+          <label className="field-label" htmlFor="paste-pack">{t(lang, "pasteLabel")}</label>
           <textarea
             id="paste-pack" className="paste-area" rows={8} value={pasteText}
             onChange={(e) => setPasteText(e.target.value)}
             placeholder={'QS1|a4f9c1|1|5|…\nQS1|a4f9c1|2|5|…'}
           />
           <button className="btn-gold" disabled={!pasteText.trim()} onClick={() => ingest(pasteText)}>
-            Validate &amp; Preview
+            {t(lang, "validatePreview")}
           </button>
         </div>
       )}
 
       {errors.length > 0 && (
         <div className="notice notice--error" role="alert">
-          <strong>Import refused.</strong>
+          <strong>{t(lang, "importRefused")}</strong>
           <ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
         </div>
       )}
-      {done && <p className="notice notice--ok">{done}</p>}
+      {done && <p className="notice notice--ok">{t(lang, "importDone", done)}</p>}
 
       {pkg && preview && (
         <>
           <div className="integrity-banner">
             <UiIcon name="shield" size={22} />
-            <span><strong>Integrity Check Passed</strong> · Validated Offline</span>
+            <span><strong>{t(lang, "integrityPassed")}</strong></span>
           </div>
 
           <div className="panel pack-summary">
@@ -148,33 +159,33 @@ export function ImportPreview({ existing, onImported }: Props) {
             <div>
               <h2 className="pack-summary__title">{pkg.scopeLabel}</h2>
               <p className="muted">
-                {ayahCount} Ayah Links · {hadithCount} Hadith · {pkg.entries.length} entries
+                {t(lang, "packCounts", { a: ayahCount, h: hadithCount, n: pkg.entries.length })}
               </p>
               <p className="muted">
-                Scope: {pkg.scope} · Exported {new Date(pkg.exportedAt).toLocaleString()}
+                {t(lang, "packScope", { scope: pkg.scope, date: fmtDateTime(lang, new Date(pkg.exportedAt)) })}
               </p>
-              <p className="muted">Format: .qscience pack (SHA-256 verified)</p>
+              <p className="muted">{t(lang, "packFormat")}</p>
             </div>
           </div>
 
           <div className="notice">
-            <UiIcon name="info" size={18} /> Existing entries will not be overwritten without confirmation.
+            <UiIcon name="info" size={18} /> {t(lang, "noOverwrite")}
           </div>
 
           <div className="preview-counts">
-            <span className="ref-badge">{preview.newEntries.length} new</span>
-            <span className="strength-badge">{preview.duplicates.length} already present</span>
-            <span className="strength-badge">{preview.conflicts.length} conflict{preview.conflicts.length === 1 ? "" : "s"}</span>
+            <span className="ref-badge">{t(lang, "newCount", { n: preview.newEntries.length })}</span>
+            <span className="strength-badge">{t(lang, "alreadyPresent", { n: preview.duplicates.length })}</span>
+            <span className="strength-badge">{tCount(lang, "conflictsCount", preview.conflicts.length)}</span>
           </div>
 
-          <h2 className="section-label">Import Preference</h2>
+          <h2 className="section-label">{t(lang, "importPreference")}</h2>
           <label className={`radio-row${mode === "new-only" ? " is-active" : ""}`}>
             <input type="radio" name="import-mode" checked={mode === "new-only"} onChange={() => setMode("new-only")} />
-            Add new entries only (Recommended)
+            {t(lang, "addNewOnly")}
           </label>
           <label className={`radio-row${mode === "review" ? " is-active" : ""}`}>
             <input type="radio" name="import-mode" checked={mode === "review"} onChange={() => setMode("review")} />
-            Review &amp; merge individually
+            {t(lang, "reviewMerge")}
           </label>
 
           {mode === "review" && preview.conflicts.length > 0 && (
@@ -182,16 +193,16 @@ export function ImportPreview({ existing, onImported }: Props) {
               {preview.conflicts.map(({ incoming, existing: current }) => (
                 <div key={incoming.id} className="panel conflict-row">
                   <strong>{incoming.title}</strong>
-                  <p className="muted">Yours: “{current.title}” · Incoming differs in content.</p>
+                  <p className="muted">{t(lang, "yoursIncoming", { title: current.title })}</p>
                   <div className="lang-toggle">
                     <button
                       className={(choices[incoming.id] ?? "keep") === "keep" ? "is-active" : ""}
                       onClick={() => setChoices({ ...choices, [incoming.id]: "keep" })}
-                    >Keep mine</button>
+                    >{t(lang, "keepMine")}</button>
                     <button
                       className={choices[incoming.id] === "replace" ? "is-active" : ""}
                       onClick={() => setChoices({ ...choices, [incoming.id]: "replace" })}
-                    >Replace</button>
+                    >{t(lang, "replace")}</button>
                   </div>
                 </div>
               ))}
@@ -199,13 +210,13 @@ export function ImportPreview({ existing, onImported }: Props) {
           )}
 
           <div className="import-actions">
-            <button className="btn-outline-gold" onClick={() => { setPkg(null); setErrors([]); }}>Cancel</button>
+            <button className="btn-outline-gold" onClick={() => { setPkg(null); setErrors([]); }}>{t(lang, "cancel")}</button>
             <button className="btn-gold" onClick={confirmImport} disabled={importable === 0}>
-              Import {importable} {importable === 1 ? "Entry" : "Entries"}
+              {tCount(lang, "importEntries", importable)}
             </button>
           </div>
           {importable === 0 && (
-            <p className="muted">Nothing new to import — every entry is already on this device.</p>
+            <p className="muted">{t(lang, "nothingNew")}</p>
           )}
         </>
       )}

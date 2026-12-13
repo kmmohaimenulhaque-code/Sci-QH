@@ -1,0 +1,519 @@
+/**
+ * Matte-gold share-card renderer (1080×1350 PNG, 4:5 portrait).
+ *
+ * Pure canvas, no external assets: the card is drawn from text only, using
+ * the app's own font stacks (with serif fallbacks when the webfonts have not
+ * loaded) and the exact palette from src/styles/tokens.css.
+ */
+
+export interface ShareCardEntry {
+  title: string;
+  reference: string;
+  /** Optional Arabic (Quran/Hadith) text, rendered large and RTL. */
+  arabic?: string;
+  /** Translation / explanation text; excerpted and wrapped to fit. */
+  body: string;
+  /** Strength + tier badges, e.g. ["Direct mention", "Tier 1"]. */
+  badges: string[];
+}
+
+export const SHARE_CARD_WIDTH = 1080;
+export const SHARE_CARD_HEIGHT = 1350;
+
+/** Palette copied from src/styles/tokens.css (matte obsidian / gold ivory). */
+export const SHARE_CARD_COLORS = {
+  bgObsidian: "#0a0a0c",
+  bgSurface: "#121216",
+  bgCard: "#16161b",
+  ivoryPrimary: "#f4ece0",
+  ivorySecondary: "#cfc5b4",
+  ivoryMuted: "#8f877a",
+  goldBrushed: "#d4af37",
+  goldChampagne: "#c9a962",
+  goldSoft: "rgba(212, 175, 55, 0.14)",
+  borderHairline: "rgba(201, 169, 98, 0.18)",
+  borderHairlineStrong: "rgba(212, 175, 55, 0.42)",
+} as const;
+
+const SERIF = `"Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif`;
+const SANS = `"Inter", "Noto Sans", "Noto Sans Arabic", -apple-system, "Segoe UI", sans-serif`;
+const ARABIC = `"Amiri Quran", "Scheherazade New", "Amiri", "Noto Naskh Arabic", serif`;
+
+/** Minimal structural type so tests can pass a mock measuring context. */
+export interface MeasureContext {
+  measureText(text: string): { width: number };
+}
+
+/**
+ * Shorten `text` to at most `maxChars` characters (ellipsis included),
+ * preferring a word boundary and normalising whitespace.
+ */
+export function excerpt(text: string, maxChars: number): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (maxChars <= 0) return "";
+  if (normalized.length <= maxChars) return normalized;
+  if (maxChars === 1) return "…";
+
+  const limit = maxChars - 1; // room for the ellipsis
+  const slice = normalized.slice(0, limit);
+  const lastSpace = slice.lastIndexOf(" ");
+  // Prefer the word boundary unless it would throw away most of the budget
+  // (e.g. a short first word followed by one very long word).
+  const cut =
+    lastSpace >= limit * 0.4 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:·—-]+$/u, "")}…`;
+}
+
+function breakLongWord(
+  ctx: MeasureContext,
+  word: string,
+  maxWidth: number,
+): string[] {
+  const chunks: string[] = [];
+  let chunk = "";
+  for (const ch of Array.from(word)) {
+    if (chunk && ctx.measureText(chunk + ch).width > maxWidth) {
+      chunks.push(chunk);
+      chunk = ch;
+    } else {
+      chunk += ch;
+    }
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks;
+}
+
+/**
+ * Greedy word-wrap. Honours explicit newlines (blank lines are kept),
+ * collapses runs of spaces, and hard-breaks single words wider than
+ * `maxWidth`. Returns [] for empty text or a non-positive width.
+ */
+export function wrapText(
+  ctx: MeasureContext,
+  text: string,
+  maxWidth: number,
+): string[] {
+  if (maxWidth <= 0 || !text.trim()) return [];
+
+  const lines: string[] = [];
+  for (const paragraph of text.trim().split(/\r?\n/)) {
+    const words = paragraph.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines.push("");
+      continue;
+    }
+    let line = "";
+    const flush = () => {
+      if (line) lines.push(line);
+      line = "";
+    };
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        line = candidate;
+        continue;
+      }
+      flush();
+      if (ctx.measureText(word).width <= maxWidth) {
+        line = word;
+      } else {
+        const chunks = breakLongWord(ctx, word, maxWidth);
+        lines.push(...chunks.slice(0, -1));
+        line = chunks[chunks.length - 1] ?? "";
+      }
+    }
+    flush();
+  }
+  return lines;
+}
+
+/* ------------------------------------------------------------------ */
+/* Canvas drawing                                                      */
+/* ------------------------------------------------------------------ */
+
+const CONTENT_X = 110;
+const CONTENT_WIDTH = SHARE_CARD_WIDTH - CONTENT_X * 2; // 860
+const CENTER_X = SHARE_CARD_WIDTH / 2;
+const BADGES_BOTTOM = 1168;
+const FOOTER_BASELINE = 1264;
+
+/** Cap `lines` at `maxLines`, ellipsising the last kept line to fit. */
+function truncateLines(
+  ctx: MeasureContext,
+  lines: string[],
+  maxLines: number,
+  maxWidth: number,
+): string[] {
+  if (lines.length <= maxLines) return lines;
+  const kept = lines.slice(0, maxLines);
+  let last = kept[maxLines - 1].replace(/[\s,;:·—-]+$/u, "");
+  while (last && ctx.measureText(`${last}…`).width > maxWidth) {
+    last = last.slice(0, -1).trimEnd();
+  }
+  kept[maxLines - 1] = last ? `${last}…` : "…";
+  return kept;
+}
+
+/** Pick the largest size from `sizes` whose wrap fits in `maxLines`. */
+function fitText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  fontFor: (size: number) => string,
+  sizes: number[],
+  maxLines: number,
+  maxWidth: number,
+): { size: number; lines: string[] } {
+  for (const size of sizes) {
+    ctx.font = fontFor(size);
+    const lines = wrapText(ctx, text, maxWidth);
+    if (lines.length <= maxLines) return { size, lines };
+  }
+  const size = sizes[sizes.length - 1];
+  ctx.font = fontFor(size);
+  return {
+    size,
+    lines: truncateLines(ctx, wrapText(ctx, text, maxWidth), maxLines, maxWidth),
+  };
+}
+
+/** Eight-pointed star (two squares, one rotated 45°) — the card motif. */
+function drawStar(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  stroke: string,
+  lineWidth: number,
+  fill?: string,
+) {
+  ctx.save();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = lineWidth;
+  if (fill) ctx.fillStyle = fill;
+  for (const rotation of [0, Math.PI / 4]) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const angle = rotation + (i * Math.PI) / 2 + Math.PI / 4;
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    if (fill) ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawDivider(ctx: CanvasRenderingContext2D, y: number, halfWidth = 190) {
+  const c = SHARE_CARD_COLORS;
+  ctx.save();
+  ctx.strokeStyle = c.borderHairlineStrong;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(CENTER_X - halfWidth, y);
+  ctx.lineTo(CENTER_X - 22, y);
+  ctx.moveTo(CENTER_X + 22, y);
+  ctx.lineTo(CENTER_X + halfWidth, y);
+  ctx.stroke();
+  // Centre diamond.
+  ctx.fillStyle = c.goldBrushed;
+  ctx.beginPath();
+  ctx.moveTo(CENTER_X, y - 8);
+  ctx.lineTo(CENTER_X + 8, y);
+  ctx.lineTo(CENTER_X, y + 8);
+  ctx.lineTo(CENTER_X - 8, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function roundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.arcTo(x + w, y, x + w, y + radius, radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+  ctx.lineTo(x + radius, y + h);
+  ctx.arcTo(x, y + h, x, y + h - radius, radius);
+  ctx.lineTo(x, y + radius);
+  ctx.arcTo(x, y, x + radius, y, radius);
+  ctx.closePath();
+}
+
+interface BadgePill {
+  label: string;
+  width: number;
+}
+
+/** Lay badges out in centred rows (max 3); over-wide labels are ellipsised. */
+function layoutBadges(
+  ctx: CanvasRenderingContext2D,
+  badges: string[],
+): BadgePill[][] {
+  const font = `600 26px ${SANS}`;
+  ctx.font = font;
+  const rows: BadgePill[][] = [];
+  let row: BadgePill[] = [];
+  let rowWidth = 0;
+  const gap = 16;
+
+  for (const raw of badges) {
+    let label = excerpt(raw.trim().toUpperCase(), 40);
+    if (!label) continue;
+    while (label.length > 1 && ctx.measureText(label).width + 48 > CONTENT_WIDTH) {
+      label = `${label.slice(0, -2).trimEnd()}…`;
+    }
+    const width = ctx.measureText(label).width + 48;
+    if (row.length && rowWidth + gap + width > CONTENT_WIDTH) {
+      rows.push(row);
+      if (rows.length >= 3) return rows;
+      row = [];
+      rowWidth = 0;
+    }
+    rowWidth += (row.length ? gap : 0) + width;
+    row.push({ label, width });
+  }
+  if (row.length && rows.length < 3) rows.push(row);
+  return rows;
+}
+
+async function loadFonts(): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts?.load) return;
+  const loads = [
+    `600 64px "Cormorant Garamond"`,
+    `italic 500 34px "Cormorant Garamond"`,
+    `64px "Amiri Quran"`,
+    `600 26px "Inter"`,
+  ].map((spec) => document.fonts.load(spec).catch(() => []));
+  // Never let a slow/blocked font stall the share; serif fallback is fine.
+  await Promise.race([
+    Promise.all(loads),
+    new Promise((resolve) => setTimeout(resolve, 1200)),
+  ]);
+}
+
+function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    if (typeof canvas.toBlob === "function") {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("Share card rendering produced no image."));
+      }, "image/png");
+      return;
+    }
+    // Fallback for engines without toBlob.
+    try {
+      const base64 = canvas.toDataURL("image/png").split(",")[1] ?? "";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      resolve(new Blob([bytes], { type: "image/png" }));
+    } catch (err) {
+      reject(err instanceof Error ? err : new Error(String(err)));
+    }
+  });
+}
+
+/**
+ * Render the entry as a 1080×1350 matte-gold share card PNG.
+ * Long titles/Arabic/body text shrink, then ellipsise, so nothing ever
+ * spills past the border or over the badges/footer.
+ */
+export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
+  if (typeof document === "undefined") {
+    throw new Error("Share card rendering requires a browser canvas.");
+  }
+  await loadFonts();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = SHARE_CARD_WIDTH;
+  canvas.height = SHARE_CARD_HEIGHT;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D is not available in this browser.");
+
+  const c = SHARE_CARD_COLORS;
+
+  /* Background: obsidian gradient + a soft gold glow behind the header. */
+  const bg = ctx.createLinearGradient(0, 0, 0, SHARE_CARD_HEIGHT);
+  bg.addColorStop(0, c.bgCard);
+  bg.addColorStop(0.45, c.bgSurface);
+  bg.addColorStop(1, c.bgObsidian);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
+
+  const glow = ctx.createRadialGradient(CENTER_X, 150, 40, CENTER_X, 150, 560);
+  glow.addColorStop(0, "rgba(212, 175, 55, 0.16)");
+  glow.addColorStop(1, "rgba(212, 175, 55, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, SHARE_CARD_WIDTH, 720);
+
+  // Faint watermark star, kept well behind the text.
+  drawStar(ctx, CENTER_X, 700, 330, "rgba(212, 175, 55, 0.05)", 2);
+
+  /* Double gold border with corner stars. */
+  ctx.strokeStyle = c.borderHairlineStrong;
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(34, 34, SHARE_CARD_WIDTH - 68, SHARE_CARD_HEIGHT - 68);
+  ctx.strokeStyle = c.borderHairline;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(50, 50, SHARE_CARD_WIDTH - 100, SHARE_CARD_HEIGHT - 100);
+  for (const [x, y] of [
+    [50, 50],
+    [SHARE_CARD_WIDTH - 50, 50],
+    [50, SHARE_CARD_HEIGHT - 50],
+    [SHARE_CARD_WIDTH - 50, SHARE_CARD_HEIGHT - 50],
+  ] as const) {
+    ctx.fillStyle = c.bgObsidian;
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+    drawStar(ctx, x, y, 15, c.goldChampagne, 1.8, c.goldSoft);
+  }
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+
+  /* Header motif + eyebrow. */
+  drawStar(ctx, CENTER_X, 128, 36, c.goldBrushed, 2.5, c.goldSoft);
+  ctx.fillStyle = c.goldBrushed;
+  ctx.beginPath();
+  ctx.arc(CENTER_X, 128, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = `600 27px ${SANS}`;
+  ctx.fillStyle = c.goldChampagne;
+  ctx.fillText("A Y A T   &   S C I E N C E", CENTER_X, 212);
+
+  /* Badges are laid out first so the body knows where it must stop. */
+  const badgeRows = layoutBadges(ctx, entry.badges ?? []);
+  const badgeHeight = badgeRows.length
+    ? badgeRows.length * 52 + (badgeRows.length - 1) * 16
+    : 0;
+  const badgesTop = BADGES_BOTTOM - badgeHeight;
+
+  /* Title. */
+  let cursor = 248;
+  const title = fitText(
+    ctx,
+    excerpt(entry.title, 160),
+    (size) => `600 ${size}px ${SERIF}`,
+    [72, 64, 56, 48],
+    3,
+    CONTENT_WIDTH,
+  );
+  ctx.font = `600 ${title.size}px ${SERIF}`;
+  ctx.fillStyle = c.ivoryPrimary;
+  const titleLineHeight = title.size * 1.14;
+  title.lines.forEach((line, i) => {
+    ctx.fillText(line, CENTER_X, cursor + title.size * 0.92 + i * titleLineHeight);
+  });
+  cursor += title.lines.length * titleLineHeight + 22;
+
+  /* Reference line. */
+  const reference = fitText(
+    ctx,
+    excerpt(entry.reference, 120),
+    (size) => `italic 500 ${size}px ${SERIF}`,
+    [36, 32, 28],
+    2,
+    CONTENT_WIDTH,
+  );
+  ctx.font = `italic 500 ${reference.size}px ${SERIF}`;
+  ctx.fillStyle = c.goldChampagne;
+  const referenceLineHeight = reference.size * 1.25;
+  reference.lines.forEach((line, i) => {
+    ctx.fillText(
+      line,
+      CENTER_X,
+      cursor + reference.size * 0.92 + i * referenceLineHeight,
+    );
+  });
+  cursor += reference.lines.length * referenceLineHeight + 30;
+  drawDivider(ctx, cursor);
+  cursor += 34;
+
+  /* Arabic, large and RTL. */
+  const arabic = entry.arabic?.trim();
+  if (arabic) {
+    const fitted = fitText(
+      ctx,
+      excerpt(arabic, 420),
+      (size) => `${size}px ${ARABIC}`,
+      [66, 58, 50, 44],
+      4,
+      CONTENT_WIDTH,
+    );
+    ctx.font = `${fitted.size}px ${ARABIC}`;
+    ctx.fillStyle = c.ivoryPrimary;
+    ctx.direction = "rtl";
+    const lineHeight = fitted.size * 1.9; // room for diacritics
+    fitted.lines.forEach((line, i) => {
+      ctx.fillText(line, CENTER_X, cursor + fitted.size * 1.18 + i * lineHeight);
+    });
+    ctx.direction = "ltr";
+    cursor += fitted.lines.length * lineHeight + 16;
+    drawDivider(ctx, cursor, 130);
+    cursor += 40;
+  }
+
+  /* Body excerpt, centred in whatever room remains above the badges. */
+  const bodyTop = cursor;
+  const bodyBottom = badgesTop - 40;
+  const maxBodyLines = Math.max(
+    1,
+    Math.floor((bodyBottom - bodyTop) / 56),
+  );
+  ctx.font = `400 37px ${SERIF}`;
+  const bodyLines = truncateLines(
+    ctx,
+    wrapText(ctx, excerpt(entry.body, 640), CONTENT_WIDTH - 40),
+    maxBodyLines,
+    CONTENT_WIDTH - 40,
+  );
+  ctx.fillStyle = c.ivorySecondary;
+  const bodyHeight = bodyLines.length * 56;
+  const bodyStart =
+    bodyTop + Math.max(0, (bodyBottom - bodyTop - bodyHeight) * 0.38);
+  bodyLines.forEach((line, i) => {
+    ctx.fillText(line, CENTER_X, bodyStart + 37 + i * 56);
+  });
+
+  /* Strength / tier badges. */
+  ctx.font = `600 26px ${SANS}`;
+  badgeRows.forEach((row, rowIndex) => {
+    const rowWidth =
+      row.reduce((sum, pill) => sum + pill.width, 0) + (row.length - 1) * 16;
+    let x = CENTER_X - rowWidth / 2;
+    const y = badgesTop + rowIndex * (52 + 16);
+    for (const pill of row) {
+      roundedRectPath(ctx, x, y, pill.width, 52, 26);
+      ctx.fillStyle = c.goldSoft;
+      ctx.fill();
+      ctx.strokeStyle = c.borderHairlineStrong;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = c.ivoryPrimary;
+      ctx.fillText(pill.label, x + pill.width / 2, y + 35);
+      x += pill.width + 16;
+    }
+  });
+
+  /* Footer. */
+  drawDivider(ctx, FOOTER_BASELINE - 52, 150);
+  ctx.font = `500 30px ${SERIF}`;
+  ctx.fillStyle = c.ivoryMuted;
+  ctx.fillText("Ayat & Science — sciqh.vercel.app", CENTER_X, FOOTER_BASELINE);
+
+  return canvasToPngBlob(canvas);
+}

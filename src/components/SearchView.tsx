@@ -1,17 +1,20 @@
 import { useMemo, useState } from "react";
 import type { Entry } from "../lib/types";
 import { href } from "../lib/router";
-import { entryReference, resolvePath, searchEntries, STRENGTH_LABEL } from "../lib/taxonomy";
+import { entryReference, resolvePath, searchEntries, strengthLabel } from "../lib/taxonomy";
+import { t, tCount, type LangCode } from "../lib/i18n";
+import { scienceName, subcategoryName } from "../lib/i18n-taxonomy";
 import { UiIcon } from "./icons";
 
 interface Props {
   entries: Entry[];
+  lang: LangCode;
   initialQuery: string;
   initialType: "all" | "ayah" | "hadith";
 }
 
-/** Mockup 02 search bar + All/Ayahs/Hadith filter pills over entry rows. */
-export function SearchView({ entries, initialQuery, initialType }: Props) {
+/** Search bar + All/Ayahs/Hadith filter pills over entry rows. */
+export function SearchView({ entries, lang, initialQuery, initialType }: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState<"all" | "ayah" | "hadith">(initialType);
 
@@ -20,53 +23,64 @@ export function SearchView({ entries, initialQuery, initialType }: Props) {
     return type === "all" ? found : found.filter((e) => e.type === type);
   }, [entries, query, type]);
 
+  const sep = " › "; // bidi mirroring flips it visually in RTL
+
   return (
     <section>
-      <h1 className="lesson-title">Search</h1>
-      <p className="share-sheet__sub">References, keywords, topics — e.g. “23:12”, “Bukhari 3208”, “embryology”</p>
+      <h1 className="lesson-title">{t(lang, "navSearch")}</h1>
+      <p className="share-sheet__sub">{t(lang, "searchSub")}</p>
       <div className="search-bar">
         <UiIcon name="search" size={18} />
         <input
           type="search" value={query} autoFocus
-          placeholder="Search verses, hadith, or sciences…"
-          aria-label="Search verses, hadith, or sciences"
+          placeholder={t(lang, "searchPlaceholder")}
+          aria-label={t(lang, "searchPlaceholder")}
           onChange={(e) => setQuery(e.target.value)}
         />
         <UiIcon name="sliders" size={18} />
       </div>
-      <div className="filter-row" role="group" aria-label="Filter by type">
-        {(["all", "ayah", "hadith"] as const).map((t) => (
-          <button key={t} className={`filter-pill${type === t ? " is-active" : ""}`}
-            onClick={() => setType(t)}>
-            {t === "all" ? "All" : t === "ayah" ? "Ayahs" : "Hadith"}
+      <div className="filter-row" role="group" aria-label={t(lang, "filterByType")}>
+        {([
+          ["all", "filterAll"],
+          ["ayah", "filterAyahs"],
+          ["hadith", "filterHadith"],
+        ] as const).map(([value, key]) => (
+          <button key={value} className={`filter-pill${type === value ? " is-active" : ""}`}
+            onClick={() => setType(value)}>
+            {t(lang, key)}
           </button>
         ))}
       </div>
 
       <p className="muted result-count">
-        {results.length} {results.length === 1 ? "result" : "results"}
-        {query.trim() ? ` for “${query.trim()}”` : ""}
+        {tCount(lang, "resultsCount", results.length)}
+        {query.trim() ? ` ${t(lang, "resultsFor", { q: query.trim() })}` : ""}
       </p>
 
       {results.length === 0 ? (
         <div className="panel empty-state">
-          <p>No entries match. Try a surah:ayah reference, a hadith book and number, or a topic word.</p>
+          <p>{t(lang, "noMatch")}</p>
         </div>
       ) : (
         <div className="topic-list">
-          {results.map((e) => {
+          {results.slice(0, 100).map((e) => {
             const { science, subcategory, topic } = resolvePath(e.topicPath);
+            const path = [
+              science ? scienceName(lang, science.id, science.name) : null,
+              subcategory ? subcategoryName(lang, subcategory.id, subcategory.name) : null,
+              topic?.name ?? null,
+            ].filter(Boolean).join(sep);
             return (
               <a key={e.id} className="topic-row" href={href.entry(e.id)}>
                 <span className="topic-row__main">
-                  <span className="ref-badge">{entryReference(e)}</span>
+                  <span className="ref-badge">{entryReference(e, lang)}</span>
                   <span className="topic-row__title">{e.title}</span>
                   <span className="topic-row__desc">
-                    {[science?.name, subcategory?.name, topic?.name].filter(Boolean).join(" › ")}
-                    {" · "}{STRENGTH_LABEL[e.strength]}
+                    {path}
+                    {" · "}{strengthLabel(lang, e.strength)}
                   </span>
                 </span>
-                <UiIcon name="chevR" size={18} />
+                <span className="chev-flip"><UiIcon name="chevR" size={18} /></span>
               </a>
             );
           })}

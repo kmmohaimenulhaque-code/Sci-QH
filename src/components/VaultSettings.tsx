@@ -7,7 +7,9 @@ import {
 import {
   countCachedVerses, getSyncMeta, type Settings, type SyncMeta,
 } from "../lib/store";
+import { fmtDateTime, fmtDecimal, t, tCount } from "../lib/i18n";
 import { UiIcon } from "./icons";
+import { CompleteLibraryCard } from "./LibraryView";
 
 interface Props {
   entries: Entry[];
@@ -16,11 +18,13 @@ interface Props {
 }
 
 /**
- * Mockup 06 Offline Vault & Settings: Content Sync status with 7-day
- * countdown, Sync now, portable full collection export/import, language
- * and Arabic size controls. Honest unconfigured/offline states.
+ * Offline Vault: Content Sync status with 7-day countdown, Sync now
+ * (English + Bengali + chosen language), portable full collection
+ * export/import, Arabic size. App language itself lives in Settings.
+ * Honest unconfigured/offline states, all localised.
  */
 export function VaultSettings({ entries, settings, onSettingsChange }: Props) {
+  const lang = settings.lang;
   const [meta, setMeta] = useState<SyncMeta | null>(null);
   const [status, setStatus] = useState<QuranStatus | null>(null);
   const [cachedCount, setCachedCount] = useState<number | null>(null);
@@ -34,7 +38,7 @@ export function VaultSettings({ entries, settings, onSettingsChange }: Props) {
 
   async function onSync() {
     setSyncing(true);
-    const m = await syncNow();
+    const m = await syncNow(lang);
     setMeta(m);
     setCachedCount(await countCachedVerses());
     setSyncing(false);
@@ -45,77 +49,92 @@ export function VaultSettings({ entries, settings, onSettingsChange }: Props) {
   const countdown = meta ? daysUntilRefresh(meta) : null;
 
   const syncLine = !meta
-    ? "Checking sync state…"
+    ? t(lang, "syncChecking")
     : meta.status === "unconfigured"
-      ? "Quran Foundation credentials are not configured yet — ayah text cannot sync until the server is set up."
+      ? t(lang, "syncUnconfigured")
       : meta.lastSyncAt
-        ? `Synced ${new Date(meta.lastSyncAt).toLocaleString()}${countdown !== null ? ` · refresh due in ${countdown} day${countdown === 1 ? "" : "s"} (7-day cycle)` : ""}`
-        : "Not synced yet — connect once and tap Sync Now.";
+        ? countdown !== null
+          ? tCount(lang, "syncedLine", countdown, {
+              date: fmtDateTime(lang, new Date(meta.lastSyncAt)),
+            })
+          : t(lang, "syncedOnly", { date: fmtDateTime(lang, new Date(meta.lastSyncAt)) })
+        : t(lang, "notSyncedYet");
+
+  const statusLine = !status
+    ? null
+    : status.kind === "configured"
+      ? t(lang, "statusConfigured")
+      : status.kind === "unconfigured"
+        ? t(lang, "statusUnconfigured")
+        : status.kind === "offline"
+          ? t(lang, "statusOffline")
+          : t(lang, "statusHttp", { status: status.httpStatus ?? 0 });
 
   return (
     <section className="vault-view">
-      <h1 className="vault-title">Offline Vault &amp; Settings</h1>
-      <p className="share-sheet__sub vault-subtitle">LOCAL VAULT &amp; ARCHIVE</p>
+      <h1 className="vault-title">{t(lang, "vaultTitle")}</h1>
+      <p className="share-sheet__sub vault-subtitle">{t(lang, "vaultSubtitle")}</p>
 
       <div className="panel vault-card">
         <div className="vault-card__head">
-          <h2>{cachedCount && cachedCount > 0 ? "Offline Ready" : "Vault"}</h2>
-          <span className="pill-offline">{navigator.onLine ? "Online" : "Offline"}</span>
+          <h2>{cachedCount && cachedCount > 0 ? t(lang, "offlineReady") : t(lang, "vault")}</h2>
+          <span className="pill-offline">{navigator.onLine ? t(lang, "online") : t(lang, "offline")}</span>
         </div>
-        <p>Quran Foundation Content Sync</p>
+        <p>{t(lang, "qfSync")}</p>
         <p className="muted">{syncLine}</p>
-        {status && <p className="muted">{status.message}</p>}
-        {meta?.message && meta.status === "error" && <p className="muted">{meta.message}</p>}
+        {statusLine && <p className="muted">{statusLine}</p>}
+        {meta?.status === "error" && <p className="muted">{t(lang, "syncError")}</p>}
         <p className="muted">
-          {cachedCount === null ? "Counting cached verses…" : `${cachedCount} verse translation${cachedCount === 1 ? "" : "s"} cached on this device.`}
+          {cachedCount === null
+            ? t(lang, "countingCached")
+            : tCount(lang, "cachedVerses", cachedCount)}
         </p>
         <button className="btn-outline-gold btn-block" onClick={onSync} disabled={syncing}>
-          <UiIcon name="sync" size={16} /> {syncing ? "Syncing…" : "Sync Now"}
+          <UiIcon name="sync" size={16} /> {syncing ? t(lang, "syncing") : t(lang, "syncNow")}
         </button>
         <hr className="hairline" />
         <p className="vault-row">
-          <span>Hadith entries on device: {hadithCount} · Ayah links: {ayahCount}</span>
+          <span>{t(lang, "hadithAyahOnDevice", { h: hadithCount, a: ayahCount })}</span>
           <span className="gold-check"><UiIcon name="check" size={16} /></span>
         </p>
       </div>
 
+      <CompleteLibraryCard lang={lang} />
+
       <div className="panel vault-card">
-        <h2>Portable Full Collection</h2>
-        <p className="muted">Offline Data Transfer (.qscience)</p>
+        <h2>{t(lang, "portableCollection")}</h2>
+        <p className="muted">{t(lang, "offlineTransfer")}</p>
         <a className="btn-outline-gold btn-block" href={href.shareCollection}>
-          <UiIcon name="upload" size={16} /> Export Full .qscience Pack
+          <UiIcon name="upload" size={16} /> {t(lang, "exportPack")}
         </a>
         <a className="btn-outline-gold btn-block" href={href.import}>
-          <UiIcon name="download" size={16} /> Import Backup Pack
+          <UiIcon name="download" size={16} /> {t(lang, "importBackup")}
         </a>
       </div>
 
       <div className="panel vault-card">
-        <h2>Language &amp; Typography</h2>
-        <div className="vault-row">
-          <span>Translation</span>
-          <span className="lang-toggle">
-            <button className={settings.lang === "en" ? "is-active" : ""}
-              onClick={() => onSettingsChange({ ...settings, lang: "en" })}>English</button>
-            <button className={settings.lang === "bn" ? "is-active" : ""}
-              onClick={() => onSettingsChange({ ...settings, lang: "bn" })}>বাংলা</button>
-          </span>
-        </div>
+        <h2>{t(lang, "languageTypography")}</h2>
+        <p className="muted">{t(lang, "languageInSettings")}</p>
+        <a className="btn-outline-gold btn-block" href={href.settings}>
+          <UiIcon name="gear" size={16} /> {t(lang, "openSettings")}
+        </a>
         <hr className="hairline" />
         <div className="vault-row vault-row--slider">
           <span>
-            Arabic Font Size
-            <span className="muted block">{settings.arabicSizeRem.toFixed(2)}rem · Traditional Arabic</span>
+            {t(lang, "arabicFontSize")}
+            <span className="muted block">
+              {t(lang, "arabicFontSizeSub", { size: fmtDecimal(lang, settings.arabicSizeRem) })}
+            </span>
           </span>
           <input
             type="range" min={1.2} max={2.6} step={0.05} value={settings.arabicSizeRem}
-            aria-label="Arabic font size" className="gold-range"
+            aria-label={t(lang, "arabicFontSize")} className="gold-range"
             onChange={(e) => onSettingsChange({ ...settings, arabicSizeRem: Number(e.target.value) })}
           />
         </div>
         <p className="arabic-preview" dir="rtl" lang="ar" aria-hidden="true">ع</p>
         <p className="no-accounts-pill">
-          <UiIcon name="lock" size={14} /> No Accounts · No Tracking · No Ads
+          <UiIcon name="lock" size={14} /> {t(lang, "noAccounts")}
         </p>
       </div>
     </section>

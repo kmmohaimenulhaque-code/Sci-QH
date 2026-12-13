@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-13T10:20:22.497Z",
+ "packs": [
+  {
+   "science": "astronomy",
+   "file": "astronomy.json",
+   "ayahs": 106,
+   "hadith": 200,
+   "total": 306,
+   "bytes": 580118,
+   "sha256": "ab94af0af5e844c4fff9d78878c249ed1b2a9e00f20964aeeabc31ef4e90002d"
+  },
+  {
+   "science": "biology",
+   "file": "biology.json",
+   "ayahs": 147,
+   "hadith": 469,
+   "total": 616,
+   "bytes": 1207009,
+   "sha256": "7dfd0896c282f939d1189c0b0b97307486b5380bbdf243f6148e90411e1ea5e9"
+  },
+  {
+   "science": "chemistry",
+   "file": "chemistry.json",
+   "ayahs": 44,
+   "hadith": 387,
+   "total": 431,
+   "bytes": 825862,
+   "sha256": "37de84725def40cd8d6bbf9f4e5f5842a7c40a2142f0ff6f3f3bffa22e359593"
+  },
+  {
+   "science": "computer-science",
+   "file": "computer-science.json",
+   "ayahs": 6,
+   "hadith": 7,
+   "total": 13,
+   "bytes": 23653,
+   "sha256": "99babf615c311102d16b352c53b59974bcdd201fc977f6b880d6c4b442d8ad62"
+  },
+  {
+   "science": "ecology",
+   "file": "ecology.json",
+   "ayahs": 37,
+   "hadith": 207,
+   "total": 244,
+   "bytes": 484325,
+   "sha256": "fb89ce2c7ec28ed056d56b634eb94377deb4b68e78e6cdbf1ce475827a01032e"
+  },
+  {
+   "science": "engineering",
+   "file": "engineering.json",
+   "ayahs": 46,
+   "hadith": 60,
+   "total": 106,
+   "bytes": 177458,
+   "sha256": "361fd1760264744a3d2b3f09101fde8daaef5929c8c68e443bbc21ddc1002b65"
+  },
+  {
+   "science": "geology",
+   "file": "geology.json",
+   "ayahs": 114,
+   "hadith": 84,
+   "total": 198,
+   "bytes": 310223,
+   "sha256": "03b1a0720d18f52eeb72c9dc2af913c328b4dd327d2e2937df07888c82b1af34"
+  },
+  {
+   "science": "mathematics",
+   "file": "mathematics.json",
+   "ayahs": 51,
+   "hadith": 311,
+   "total": 362,
+   "bytes": 811913,
+   "sha256": "bf275bf4f018018acca4cec3de0e6c1a13950f7d7a671717b7382c587af20e93"
+  },
+  {
+   "science": "medicine",
+   "file": "medicine.json",
+   "ayahs": 20,
+   "hadith": 1031,
+   "total": 1051,
+   "bytes": 2305010,
+   "sha256": "68d6f470f5a9d4cded689054c9e1bd7cea6141eb54b6ffd1a4380102d77cb92d"
+  },
+  {
+   "science": "neuroscience",
+   "file": "neuroscience.json",
+   "ayahs": 26,
+   "hadith": 93,
+   "total": 119,
+   "bytes": 233898,
+   "sha256": "b4a08d19eb4e5cef2972cdefb0dcb25e0c4d08a13072e7a03d9c99cc035b71a3"
+  },
+  {
+   "science": "physics",
+   "file": "physics.json",
+   "ayahs": 48,
+   "hadith": 48,
+   "total": 96,
+   "bytes": 146814,
+   "sha256": "b5224b5c548f23f520b7caf2c5d5b640b6452b01ef22ffc013157b1c14fb63f1"
+  },
+  {
+   "science": "psychology",
+   "file": "psychology.json",
+   "ayahs": 37,
+   "hadith": 28,
+   "total": 65,
+   "bytes": 91536,
+   "sha256": "1144536c4f32d49290625b4a903873f503447d7cc8ccebea7e19ca8c7d9d93bb"
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+// Downloadable full-corpus packs (public/packs/<science>.json + manifest.json,
+// built by scripts/build-corpus-packs.mjs). A pack is fetched on demand, its
+// sha256 verified against the manifest before anything is stored, then its
+// entries are merged into IndexedDB via the store helpers. Curated entries
+// always win an id collision with corpus entries. Installed-pack records live
+// in the kv store so the UI can show what is on-device and whether a newer
+// pack is available. No Quran text rides in packs: ayahs are pointers only.
+import type { Entry } from "./types";
+import { getAllEntries, kvGet, kvPut, putEntries } from "./store";
+
+/** Provenance tiers a corpus-pack entry can carry (never "curated"). */
+export type CorpusTier = "qaf-verified" | "qaf-sampled" | "auto-classified";
+
+/** Entry as shipped in a corpus pack: tier/canonicalId/sourceUrl always set. */
+export type CorpusEntry = Entry & {
+  tier: CorpusTier;
+  canonicalId: string;
+  sourceUrl: string;
+};
+
+export interface PackManifestEntry {
+  science: string;
+  file: string; // e.g. "biology.json", relative to the packs directory
+  ayahs: number;
+  hadith: number;
+  total: number;
+  bytes: number;
+  sha256: string; // hex sha256 of the pack file bytes
+}
+
+export interface PackManifest {
+  version: 1;
+  generatedAt: string; // ISO timestamp
+  packs: PackManifestEntry[];
+}
+
+export interface PackFile {
+  version: 1;
+  science: string;
+  entries: CorpusEntry[];
+}
+
+export interface InstalledPack {
+  science: string;
+  file: string;
+  sha256: string; // checksum of the pack bytes that were installed
+  entries: number; // entries in the pack (before curated-wins merging)
+  installedAt: string; // ISO timestamp
+  manifestGeneratedAt: string;
+}
+
+export interface PackStatus {
+  science: string;
+  installed: boolean;
+  /** true/false when the manifest could be checked; null when unknown (offline). */
+  upToDate: boolean | null;
+  installedPack?: InstalledPack;
+  available?: PackManifestEntry;
+}
+
+const INSTALLED_KV_KEY = "corpus:installed-packs";
+const SHA256_HEX = /^[0-9a-f]{64}$/i;
+
+export interface CorpusOptions {
+  /** Directory the packs are served from. Default: `${BASE_URL}packs/`. */
+  baseUrl?: string;
+  fetchFn?: typeof fetch;
+}
+
+function packsBaseUrl(opts?: CorpusOptions): string {
+  const base = opts?.baseUrl ?? `${import.meta.env.BASE_URL ?? "/"}packs/`;
+  return base.endsWith("/") ? base : `${base}/`;
+}
+
+function isObj(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+function isNum(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+/** Validate + narrow an unknown JSON value to a PackManifest. Throws on bad shape. */
+export function parseManifest(raw: unknown): PackManifest {
+  if (!isObj(raw)) throw new Error("corpus manifest: not an object");
+  if (raw.version !== 1) throw new Error(`corpus manifest: unsupported version ${String(raw.version)}`);
+  if (typeof raw.generatedAt !== "string" || !raw.generatedAt) {
+    throw new Error("corpus manifest: missing generatedAt");
+  }
+  if (!Array.isArray(raw.packs)) throw new Error("corpus manifest: packs must be an array");
+  const packs = raw.packs.map((p, i) => {
+    const at = `corpus manifest packs[${i}]`;
+    if (!isObj(p)) throw new Error(`${at}: not an object`);
+    if (typeof p.science !== "string" || !p.science) throw new Error(`${at}: missing science`);
+    if (typeof p.file !== "string" || !p.file) throw new Error(`${at}: missing file`);
+    for (const k of ["ayahs", "hadith", "total", "bytes"] as const) {
+      if (!isNum(p[k]) || (p[k] as number) < 0) throw new Error(`${at}: ${k} must be a non-negative number`);
+    }
+    if (typeof p.sha256 !== "string" || !SHA256_HEX.test(p.sha256)) {
+      throw new Error(`${at}: sha256 must be 64 hex chars`);
+    }
+    return {
+      science: p.science,
+      file: p.file,
+      ayahs: p.ayahs as number,
+      hadith: p.hadith as number,
+      total: p.total as number,
+      bytes: p.bytes as number,
+      sha256: p.sha256.toLowerCase(),
+    };
+  });
+  return { version: 1, generatedAt: raw.generatedAt, packs };
+}
+
+/** Validate + narrow an unknown JSON value to a PackFile. Throws on bad shape. */
+export function parsePackFile(raw: unknown): PackFile {
+  if (!isObj(raw)) throw new Error("corpus pack: not an object");
+  if (raw.version !== 1) throw new Error(`corpus pack: unsupported version ${String(raw.version)}`);
+  if (typeof raw.science !== "string" || !raw.science) throw new Error("corpus pack: missing science");
+  if (!Array.isArray(raw.entries)) throw new Error("corpus pack: entries must be an array");
+  for (const [i, e] of raw.entries.entries()) {
+    if (!isObj(e) || typeof e.id !== "string" || !e.id) {
+      throw new Error(`corpus pack entries[${i}]: missing id`);
+    }
+    if (e.type !== "ayah" && e.type !== "hadith") {
+      throw new Error(`corpus pack entries[${i}]: bad type ${String(e.type)}`);
+    }
+    if (!Array.isArray(e.topicPath) || e.topicPath.length !== 3) {
+      throw new Error(`corpus pack entries[${i}]: topicPath must be a triple`);
+    }
+  }
+  return { version: 1, science: raw.science, entries: raw.entries as CorpusEntry[] };
+}
+
+export async function sha256HexBytes(bytes: Uint8Array | ArrayBuffer): Promise<string> {
+  const buf = bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes).buffer;
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** True iff the bytes hash to the expected sha256 hex (case-insensitive). */
+export async function verifyChecksum(
+  bytes: Uint8Array | ArrayBuffer,
+  expected: string,
+): Promise<boolean> {
+  if (!SHA256_HEX.test(expected)) return false;
+  return (await sha256HexBytes(bytes)) === expected.toLowerCase();
+}
+
+function isCurated(e: Entry): boolean {
+  return e.tier === undefined || e.tier === "curated";
+}
+
+/**
+ * Merge incoming entries into existing, deduped by id. Curated entries
+ * (tier absent or "curated") always win over corpus entries with the same
+ * id, whichever side they arrive on; on a tie the existing entry wins.
+ * Order: existing order first, then genuinely new incoming entries.
+ */
+export function mergeEntries<T extends Entry>(existing: T[], incoming: T[]): T[] {
+  const byId = new Map<string, T>();
+  const order: string[] = [];
+  for (const e of existing) {
+    if (!byId.has(e.id)) order.push(e.id);
+    byId.set(e.id, e);
+  }
+  for (const e of incoming) {
+    const current = byId.get(e.id);
+    if (!current) {
+      order.push(e.id);
+      byId.set(e.id, e);
+    } else if (isCurated(e) && !isCurated(current)) {
+      byId.set(e.id, e);
+    }
+  }
+  return order.map((id) => byId.get(id) as T);
+}
+
+let manifestCache: { baseUrl: string; promise: Promise<PackManifest> } | null = null;
+
+/** Fetch (and cache per base URL) the pack manifest. Pass force to refetch. */
+export function fetchManifest(
+  opts?: CorpusOptions & { force?: boolean },
+): Promise<PackManifest> {
+  const baseUrl = packsBaseUrl(opts);
+  if (!opts?.force && manifestCache?.baseUrl === baseUrl) return manifestCache.promise;
+  const fetchFn = opts?.fetchFn ?? fetch;
+  const promise = (async () => {
+    const res = await fetchFn(`${baseUrl}manifest.json`);
+    if (!res.ok) throw new Error(`corpus manifest: HTTP ${res.status}`);
+    return parseManifest(await res.json());
+  })();
+  manifestCache = { baseUrl, promise };
+  // A failed fetch must not poison the cache; the next call retries.
+  promise.catch(() => {
+    if (manifestCache?.promise === promise) manifestCache = null;
+  });
+  return promise;
+}
+
+async function readInstalled(): Promise<Record<string, InstalledPack>> {
+  return (await kvGet<Record<string, InstalledPack>>(INSTALLED_KV_KEY)) ?? {};
+}
+
+/** Science ids of packs installed on this device, sorted. */
+export async function listInstalledPacks(): Promise<string[]> {
+  return Object.keys(await readInstalled()).sort();
+}
+
+/** Full installed-pack records (checksum, counts, timestamps), sorted by science. */
+export async function listInstalledPackRecords(): Promise<InstalledPack[]> {
+  const installed = await readInstalled();
+  return Object.values(installed).sort((a, b) => a.science.localeCompare(b.science));
+}
+
+/**
+ * Download one science pack, verify its sha256 against the manifest, and
+ * store its entries (curated entries already on-device win id collisions).
+ * Nothing is stored if the checksum does not match. Returns the entries
+ * actually stored, so callers can merge them into in-memory state.
+ */
+export async function installPack(
+  science: string,
+  opts?: CorpusOptions,
+): Promise<CorpusEntry[]> {
+  const baseUrl = packsBaseUrl(opts);
+  const fetchFn = opts?.fetchFn ?? fetch;
+  const manifest = await fetchManifest(opts);
+  const pack = manifest.packs.find((p) => p.science === science);
+  if (!pack) throw new Error(`corpus pack: unknown science "${science}"`);
+
+  const res = await fetchFn(`${baseUrl}${pack.file}`);
+  if (!res.ok) throw new Error(`corpus pack ${science}: HTTP ${res.status}`);
+  const bytes = await res.arrayBuffer();
+  if (!(await verifyChecksum(bytes, pack.sha256))) {
+    throw new Error(`corpus pack ${science}: checksum mismatch, nothing installed`);
+  }
+  const parsed = parsePackFile(JSON.parse(new TextDecoder().decode(bytes)));
+  if (parsed.science !== science) {
+    throw new Error(`corpus pack ${science}: file contains "${parsed.science}"`);
+  }
+
+  const existing = await getAllEntries();
+  const merged = mergeEntries<Entry>(existing, parsed.entries);
+  const incoming = new Set<Entry>(parsed.entries);
+  const toStore = merged.filter((e) => incoming.has(e));
+  await putEntries(toStore);
+
+  const record: InstalledPack = {
+    science,
+    file: pack.file,
+    sha256: pack.sha256,
+    entries: parsed.entries.length,
+    installedAt: new Date().toISOString(),
+    manifestGeneratedAt: manifest.generatedAt,
+  };
+  const installed = await readInstalled();
+  installed[science] = record;
+  await kvPut(INSTALLED_KV_KEY, installed);
+  return toStore as CorpusEntry[];
+}
+
+/**
+ * Installed/available status for one science. When the manifest cannot be
+ * fetched (offline), upToDate is null rather than throwing, so the UI can
+ * still show what is installed. Pass a manifest to avoid a fetch.
+ */
+export async function packStatus(
+  science: string,
+  opts?: CorpusOptions & { manifest?: PackManifest },
+): Promise<PackStatus> {
+  const installedPack = (await readInstalled())[science];
+  let available: PackManifestEntry | undefined;
+  try {
+    const manifest = opts?.manifest ?? (await fetchManifest(opts));
+    available = manifest.packs.find((p) => p.science === science);
+  } catch {
+    available = undefined;
+  }
+  return {
+    science,
+    installed: installedPack !== undefined,
+    upToDate:
+      installedPack && available ? installedPack.sha256 === available.sha256 : null,
+    ...(installedPack ? { installedPack } : {}),
+    ...(available ? { available } : {}),
+  };
+}

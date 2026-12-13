@@ -7,31 +7,72 @@ import {
 } from "./lib/taxonomy";
 import {
   ensureSeeded, getSettings, putEntries, saveSettings,
-  DEFAULT_SETTINGS, type Lang, type Settings,
+  DEFAULT_SETTINGS, type Settings,
 } from "./lib/store";
 import { maybeAutoRefresh } from "./lib/quran";
+import {
+  applyDocumentLang, fmtNum, isLangCode, storedLang, t,
+  type LangCode, type MsgKey,
+} from "./lib/i18n";
+import { scienceName, subcategoryName } from "./lib/i18n-taxonomy";
 import { ScienceGrid } from "./components/ScienceGrid";
 import { Breadcrumbs } from "./components/Breadcrumbs";
 import { EntryCard } from "./components/EntryCard";
 import { ShareSheet } from "./components/ShareSheet";
 import { ImportPreview } from "./components/ImportPreview";
 import { VaultSettings } from "./components/VaultSettings";
+import { SettingsView } from "./components/SettingsView";
+import { usePrayerNotify, type PrayerNotifyState } from "./lib/usePrayerNotify";
 import { SearchView } from "./components/SearchView";
+import { LibraryView } from "./components/LibraryView";
 import { BrandMark, ScienceIcon, UiIcon } from "./components/icons";
+import {
+  DailyHero, ErrorBoundary, PrivacyPanel, RamadanArcBanner, SealBadge,
+  Shelves, useReadIds,
+} from "./components/Engage";
+import { entryTier, relatedChain } from "./lib/engage";
+
+/** Initial language before IndexedDB loads: ?lang=xx deep link wins, then
+ *  the localStorage mirror — so dir/lang are right on first paint. */
+function initialLang(): LangCode {
+  try {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (isLangCode(q)) return q;
+  } catch { /* ignore */ }
+  return storedLang() ?? DEFAULT_SETTINGS.lang;
+}
 
 export default function App() {
   const route = useHashRoute();
   const [entries, setEntries] = useState<Entry[] | null>(null);
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<Settings>(() => ({
+    ...DEFAULT_SETTINGS,
+    lang: initialLang(),
+  }));
   const [online, setOnline] = useState(navigator.onLine);
+  const lang = settings.lang;
 
   useEffect(() => {
     (async () => {
-      const [seeded, saved] = await Promise.all([ensureSeeded(bundledEntries), getSettings()]);
+      // Bulletproof shell: if IndexedDB stalls (old webview, corrupt DB),
+      // fall back to bundled entries instead of an infinite loading screen.
+      const withTimeout = <T,>(p: Promise<T>, fallback: T) =>
+        Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), 3000))]);
+      const [seeded, saved] = await Promise.all([
+        withTimeout(ensureSeeded(bundledEntries).catch(() => bundledEntries), bundledEntries),
+        withTimeout(getSettings().catch(() => ({ ...DEFAULT_SETTINGS })), { ...DEFAULT_SETTINGS }),
+      ]);
       setEntries(seeded);
-      setSettings(saved);
+      // A ?lang= deep link overrides the saved language for this visit and
+      // is then persisted like a Settings change.
+      const linked = initialLang();
+      const effective = linked !== saved.lang && storedLang() !== linked
+        ? { ...saved, lang: linked }
+        : saved;
+      setSettings(effective);
+      if (effective.lang !== saved.lang) saveSettings(effective).catch(() => undefined);
       // 7-day Content Sync refresh check (silent when offline/unconfigured).
-      maybeAutoRefresh().catch(() => undefined);
+      maybeAutoRefresh(effective.lang).catch(() => undefined);
     })();
     const onOnline = () => setOnline(true);
     const onOffline = () => setOnline(false);
@@ -47,10 +88,48 @@ export default function App() {
     document.documentElement.style.setProperty("--arabic-size", `${settings.arabicSizeRem}rem`);
   }, [settings.arabicSizeRem]);
 
+  // Full RTL for العربية/اردو, LTR otherwise — applied app-wide, no reload.
+  useEffect(() => {
+    applyDocumentLang(lang);
+    document.title = `${t(lang, "appTitle")} — Sci-QH`;
+  }, [lang]);
+
   const updateSettings = useCallback((next: Settings) => {
     setSettings(next);
     saveSettings(next).catch(() => undefined);
   }, []);
+
+  const [readIds, markRead] = useReadIds();
+  const [installedPacks, setInstalledPacks] = useState<string[]>([]);
+  useEffect(() => {
+    import("./lib/corpus").then((m) => m.listInstalledPacks?.())
+      .then((packs) => { if (Array.isArray(packs)) setInstalledPacks(packs as string[]); })
+      .catch(() => undefined);
+  }, []);
+  const installPack = useCallback(async (scienceId: string) => {
+    const m = await import("./lib/corpus");
+    const added = await m.installPack(scienceId);
+    setInstalledPacks((prev) => [...new Set([...prev, scienceId])]);
+    if (Array.isArray(added) && added.length > 0) {
+      setEntries((prev) => {
+        const byId = new Map((prev ?? []).map((e) => [e.id, e]));
+        for (const e of added as Entry[]) if (!byId.has(e.id)) byId.set(e.id, e);
+        return [...byId.values()];
+      });
+    } else {
+      const { getAllEntries } = await import("./lib/store");
+      setEntries(await getAllEntries());
+    }
+  }, []);
+  const pn = usePrayerNotify(settings, updateSettings, entries, lang);
+  const routeName = route.name;
+  useEffect(() => {
+    if (routeName === "entry") {
+      pn.noteCardCompleted();
+      if ("id" in route) markRead(route.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeName]);
 
   const toggleBookmark = useCallback((id: string) => {
     setSettings((prev) => {
@@ -68,11 +147,13 @@ export default function App() {
     setEntries(merged);
   }, []);
 
-  const cardProps = {
-    lang: settings.lang,
-    onLangChange: (lang: Lang) => updateSettings({ ...settings, lang }),
-    onToggleBookmark: toggleBookmark,
-  };
+  const navItems: { key: MsgKey; href: string; active: boolean }[] = [
+    { key: "navHome", href: href.home, active: route.name === "home" || route.name === "science" },
+    { key: "navSearch", href: href.search(), active: route.name === "search" },
+    { key: "navImport", href: href.import, active: route.name === "import" },
+    { key: "navVault", href: href.vault, active: route.name === "vault" },
+    { key: "navSettings", href: href.settings, active: route.name === "settings" },
+  ];
 
   return (
     <div className="app-shell">
@@ -80,24 +161,29 @@ export default function App() {
         <a className="brand" href={href.home}>
           <span className="brand-mark"><BrandMark size={28} /></span>
           <span>
-            <span className="brand-title">Ayat &amp; Science</span>
-            <span className="pill-offline brand-pill">{online ? "Offline Ready" : "Offline"}</span>
+            <span className="brand-title">{t(lang, "appTitle")}</span>
+            <span className="pill-offline brand-pill">
+              {online ? t(lang, "offlineReady") : t(lang, "offline")}
+            </span>
           </span>
         </a>
-        <nav className="topbar-nav" aria-label="Primary">
-          <a href={href.home} className={route.name === "home" || route.name === "science" ? "is-active" : ""}>Home</a>
-          <a href={href.search()} className={route.name === "search" ? "is-active" : ""}>Search</a>
-          <a href={href.import} className={route.name === "import" ? "is-active" : ""}>Import</a>
-          <a href={href.vault} className={route.name === "vault" ? "is-active" : ""}>Vault</a>
+        <nav className="topbar-nav" aria-label={t(lang, "primaryNav")}>
+          {navItems.map((item) => (
+            <a key={item.key} href={item.href} className={item.active ? "is-active" : ""}>
+              {t(lang, item.key)}
+            </a>
+          ))}
         </nav>
-        <a className="icon-btn topbar-gear" href={href.vault} aria-label="Vault and settings">
+        <a className="icon-btn topbar-gear" href={href.settings} aria-label={t(lang, "navSettings")}>
           <UiIcon name="gear" size={22} />
         </a>
       </header>
 
       <main className="desktop-grid">
-        <aside className="panel sidebar" aria-label="12-science taxonomy">
-          <div className="science-box__label">12-Science Taxonomy</div>
+        <aside className="panel sidebar" aria-label={t(lang, "taxonomyLabel", { n: taxonomy.sciences.length })}>
+          <div className="science-box__label">
+            {t(lang, "taxonomyLabel", { n: taxonomy.sciences.length })}
+          </div>
           <nav className="taxonomy-tree">
             {taxonomy.sciences.map((science, i) => {
               const active = "scienceId" in route && route.scienceId === science.id;
@@ -105,12 +191,12 @@ export default function App() {
                 <div key={science.id}>
                   <a href={href.science(science.id)} className={`taxonomy-tree__science${active ? " is-active" : ""}`}>
                     <ScienceIcon icon={science.icon} size={18} />
-                    <span>{i + 1}. {science.name}</span>
+                    <span>{fmtNum(lang, i + 1)}. {scienceName(lang, science.id, science.name)}</span>
                   </a>
                   {active && science.subcategories.map((sub) => (
                     <a key={sub.id} href={href.subcategory(science.id, sub.id)}
                       className={`taxonomy-tree__sub${"subId" in route && route.subId === sub.id ? " is-active" : ""}`}>
-                      {sub.name}
+                      {subcategoryName(lang, sub.id, sub.name)}
                     </a>
                   ))}
                 </div>
@@ -118,45 +204,71 @@ export default function App() {
             })}
           </nav>
           <p className="muted sidebar-foot">
-            {entries ? `${entries.length} entries on this device` : "Loading…"}
+            {entries ? t(lang, "entriesOnDevice", { n: entries.length }) : t(lang, "loading")}
           </p>
         </aside>
 
         <section className="content-column">
+          {pn.fetchFailed && !pn.cache && (
+            <div className="panel prayer-banner" role="alert">
+              <span>{t(lang, "prayerConnectError")}</span>
+              <a className="btn-outline-gold" href={href.settings}>{t(lang, "navSettings")}</a>
+            </div>
+          )}
+          {pn.showFirstCardPrompt && (
+            <div className="panel prayer-banner">
+              <span>{t(lang, "firstCardPrompt")}</span>
+              <span className="sound-choices">
+                <button className="btn-outline-gold" onClick={() => pn.enableNotifications()}>
+                  {t(lang, "enableNotifications")}
+                </button>
+                <button className="chip" onClick={pn.dismissFirstCardPrompt}>
+                  {t(lang, "dismiss")}
+                </button>
+              </span>
+            </div>
+          )}
           {entries === null ? (
-            <div className="panel empty-state"><p>Opening your offline vault…</p></div>
+            <div className="panel empty-state"><p>{t(lang, "openingVault")}</p></div>
           ) : (
-            <RouteView
-              route={route} entries={entries} settings={settings}
-              cardProps={cardProps} onImported={onImported}
-              onSettingsChange={updateSettings}
-            />
+            <ErrorBoundary lang={lang}>
+              <RouteView
+                route={route} entries={entries} settings={settings} pn={pn}
+                readIds={readIds} installedPacks={installedPacks}
+                onInstallPack={installPack}
+                onToggleBookmark={toggleBookmark} onImported={onImported}
+                onSettingsChange={updateSettings}
+              />
+            </ErrorBoundary>
           )}
         </section>
 
-        <aside className="right-rail" aria-label="Offline archive and sharing">
+        <aside className="right-rail" aria-label={t(lang, "offlineArchive")}>
           <div className="panel">
-            <div className="science-box__label">Offline Archive</div>
+            <div className="science-box__label">{t(lang, "offlineArchive")}</div>
             <p className="muted">
               {entries
-                ? `${entries.filter((e) => e.type === "ayah").length} ayah links · ${entries.filter((e) => e.type === "hadith").length} hadith entries, stored on this device.`
-                : "Loading…"}
+                ? t(lang, "archiveCounts", {
+                    a: entries.filter((e) => e.type === "ayah").length,
+                    h: entries.filter((e) => e.type === "hadith").length,
+                  })
+                : t(lang, "loading")}
             </p>
-            <p className="muted">Quran text syncs to your device only; packs never carry it.</p>
+            <p className="muted">{t(lang, "quranSyncNote")}</p>
           </div>
           <div className="panel">
-            <div className="science-box__label">Share &amp; Preserve</div>
-            <p className="muted">Zero-server transfer by chunked QR or .qscience file.</p>
+            <div className="science-box__label">{t(lang, "sharePreserve")}</div>
+            <p className="muted">{t(lang, "sharePreserveBody")}</p>
             <a className="btn-gold" href={href.shareCollection}>
-              <UiIcon name="share" size={16} /> Share Collection
+              <UiIcon name="share" size={16} /> {t(lang, "shareCollection")}
             </a>
             <a className="btn-outline-gold btn-block" href={href.import}>
-              <UiIcon name="import" size={16} /> Import a Pack
+              <UiIcon name="import" size={16} /> {t(lang, "importPack")}
             </a>
           </div>
           {settings.bookmarks.length > 0 && entries && (
             <div className="panel">
-              <div className="science-box__label">Saved</div>
+              <div className="science-box__label">{t(lang, "saved")}</div>
               {settings.bookmarks.map((id) => {
                 const e = entries.find((x) => x.id === id);
                 return e ? (
@@ -168,19 +280,22 @@ export default function App() {
         </aside>
       </main>
 
-      <nav className="bottom-nav" aria-label="Primary">
+      <nav className="bottom-nav" aria-label={t(lang, "primaryNav")}>
         <button className={route.name === "home" || route.name === "science" || route.name === "subcategory" || route.name === "topic" ? "is-active" : ""}
           onClick={() => navigate("/")}>
-          <UiIcon name="home" size={22} />Home
+          <UiIcon name="home" size={22} />{t(lang, "navHome")}
         </button>
         <button className={route.name === "search" ? "is-active" : ""} onClick={() => navigate("/search")}>
-          <UiIcon name="search" size={22} />Search
+          <UiIcon name="search" size={22} />{t(lang, "navSearch")}
         </button>
         <button className={route.name === "import" ? "is-active" : ""} onClick={() => navigate("/import")}>
-          <UiIcon name="import" size={22} />Import
+          <UiIcon name="import" size={22} />{t(lang, "navImport")}
         </button>
         <button className={route.name === "vault" ? "is-active" : ""} onClick={() => navigate("/vault")}>
-          <UiIcon name="vault" size={22} />Vault
+          <UiIcon name="vault" size={22} />{t(lang, "navVault")}
+        </button>
+        <button className={route.name === "settings" ? "is-active" : ""} onClick={() => navigate("/settings")}>
+          <UiIcon name="gear" size={22} />{t(lang, "navSettings")}
         </button>
       </nav>
     </div>
@@ -188,31 +303,30 @@ export default function App() {
 }
 
 interface ViewProps {
+  readIds: string[];
+  installedPacks: string[];
+  onInstallPack: (scienceId: string) => Promise<void>;
+  pn: PrayerNotifyState;
   route: Route;
   entries: Entry[];
   settings: Settings;
-  cardProps: {
-    lang: Lang;
-    onLangChange: (lang: Lang) => void;
-    onToggleBookmark: (id: string) => void;
-  };
+  onToggleBookmark: (id: string) => void;
   onImported: (merged: Entry[], summary: string) => Promise<void>;
   onSettingsChange: (s: Settings) => void;
 }
 
-function RouteView({ route, entries, settings, cardProps, onImported, onSettingsChange }: ViewProps) {
-  const relatedFor = (entry: Entry) =>
-    entry.relatedIds
-      .map((id) => entries.find((e) => e.id === id))
-      .filter((e): e is Entry => !!e);
+function RouteView({ route, entries, settings, pn, readIds, installedPacks, onInstallPack, onToggleBookmark, onImported, onSettingsChange }: ViewProps) {
+  const lang = settings.lang;
+  const relatedFor = (entry: Entry) => relatedChain(entry, entries, readIds, 3);
 
   const cards = (list: Entry[]) => (
     <div className="entry-list">
-      {list.map((entry) => (
+      {list.slice(0, 30).map((entry) => (
         <EntryCard
-          key={entry.id} entry={entry} {...cardProps}
+          key={entry.id} entry={entry} lang={lang}
           related={relatedFor(entry)}
           bookmarked={settings.bookmarks.includes(entry.id)}
+          onToggleBookmark={onToggleBookmark}
         />
       ))}
     </div>
@@ -223,46 +337,48 @@ function RouteView({ route, entries, settings, cardProps, onImported, onSettings
       return (
         <>
           <div className="home-head">
-            <h1 className="lesson-title">Ayat &amp; Science</h1>
-            <span className="pill-offline">Offline Ready</span>
+            <h1 className="lesson-title">{t(lang, "appTitle")}</h1>
+            <span className="pill-offline">{t(lang, "offlineReady")}</span>
           </div>
           <a className="search-bar search-bar--link" href={href.search()}>
             <UiIcon name="search" size={18} />
-            <span className="search-bar__placeholder">Search verses, hadith, or sciences…</span>
+            <span className="search-bar__placeholder">{t(lang, "searchPlaceholder")}</span>
             <UiIcon name="sliders" size={18} />
           </a>
-          <ScienceGrid entries={entries} />
-          <p className="muted home-note">
-            Quran verses and hadith of the six books, sorted by science. No accounts, no tracking, no ads —
-            everything works offline after first sync.
-          </p>
+          <RamadanArcBanner lang={lang} />
+          <DailyHero entries={entries} bookmarks={settings.bookmarks} readIds={readIds} lang={lang} />
+          <ScienceGrid entries={entries} lang={lang} />
+          <Shelves entries={entries} readIds={readIds} lang={lang}
+            onInstallPack={onInstallPack} installedPacks={installedPacks} />
+          <p className="muted home-note">{t(lang, "homeNote")}</p>
         </>
       );
 
     case "science": {
       const science = findScience(route.scienceId);
-      if (!science) return <NotFound what="science" />;
+      if (!science) return <NotFound whatKey="whatScience" lang={lang} />;
+      const name = scienceName(lang, science.id, science.name);
       return (
         <>
-          <Breadcrumbs crumbs={[{ label: "Home", href: href.home }, { label: science.name }]} />
+          <Breadcrumbs lang={lang} crumbs={[{ label: t(lang, "navHome"), href: href.home }, { label: name }]} />
           <div className="page-head">
-            <h1 className="lesson-title">{science.name}</h1>
-            <a className="icon-btn" href={href.shareScience(science.id)} aria-label={`Share ${science.name}`}>
+            <h1 className="lesson-title">{name}</h1>
+            <a className="icon-btn" href={href.shareScience(science.id)} aria-label={t(lang, "shareLabel", { name })}>
               <UiIcon name="share" size={20} />
             </a>
           </div>
-          <p className="share-sheet__sub">Exploring {science.name.toLowerCase()} and scriptural wisdom</p>
+          <p className="share-sheet__sub">{t(lang, "exploring", { name })}</p>
           <div className="topic-list">
             {science.subcategories.map((sub) => {
               const c = subcategoryCounts(entries, science.id, sub.id);
               return (
                 <a key={sub.id} className="topic-row" href={href.subcategory(science.id, sub.id)}>
                   <span className="topic-row__main">
-                    <span className="ref-badge">{c.ayahs} Ayahs · {c.hadith} Hadith</span>
-                    <span className="topic-row__title">{sub.name}</span>
-                    <span className="topic-row__desc">{sub.topics.map((t) => t.name).join(" · ")}</span>
+                    <span className="ref-badge">{t(lang, "ayahsHadithCounts", { a: c.ayahs, h: c.hadith })}</span>
+                    <span className="topic-row__title">{subcategoryName(lang, sub.id, sub.name)}</span>
+                    <span className="topic-row__desc">{sub.topics.map((topic) => topic.name).join(" · ")}</span>
                   </span>
-                  <UiIcon name="chevR" size={18} />
+                  <span className="chev-flip"><UiIcon name="chevR" size={18} /></span>
                 </a>
               );
             })}
@@ -274,32 +390,38 @@ function RouteView({ route, entries, settings, cardProps, onImported, onSettings
     case "subcategory": {
       const science = findScience(route.scienceId);
       const sub = science && findSubcategory(science, route.subId);
-      if (!science || !sub) return <NotFound what="subcategory" />;
+      if (!science || !sub) return <NotFound whatKey="whatSubcategory" lang={lang} />;
+      const scienceLabel = scienceName(lang, science.id, science.name);
+      const subLabel = subcategoryName(lang, sub.id, sub.name);
       return (
         <>
-          <Breadcrumbs crumbs={[
-            { label: "Home", href: href.home },
-            { label: science.name, href: href.science(science.id) },
-            { label: sub.name },
+          <Breadcrumbs lang={lang} crumbs={[
+            { label: t(lang, "navHome"), href: href.home },
+            { label: scienceLabel, href: href.science(science.id) },
+            { label: subLabel },
           ]} />
           <div className="page-head">
-            <h1 className="lesson-title">{sub.name}</h1>
-            <a className="icon-btn" href={href.shareSubcategory(science.id, sub.id)} aria-label={`Share ${sub.name}`}>
+            <h1 className="lesson-title">{subLabel}</h1>
+            <a className="icon-btn" href={href.shareSubcategory(science.id, sub.id)} aria-label={t(lang, "shareLabel", { name: subLabel })}>
               <UiIcon name="share" size={20} />
             </a>
           </div>
-          <p className="share-sheet__sub">{science.name} · {sub.topics.length} topics</p>
+          <p className="share-sheet__sub">
+            {scienceLabel} · {t(lang, "topicsCount", { n: sub.topics.length })}
+          </p>
+          <SealBadge entries={entries} readIds={readIds} lang={lang} scope="subcategory"
+            pathPrefix={[science.id, sub.id]} />
           <div className="topic-list">
             {sub.topics.map((topic) => {
               const c = topicCounts(entries, science.id, sub.id, topic.id);
               return (
                 <a key={topic.id} className="topic-row" href={href.topic(science.id, sub.id, topic.id)}>
                   <span className="topic-row__main">
-                    <span className="ref-badge">{c.ayahs} Ayahs · {c.hadith} Hadith</span>
+                    <span className="ref-badge">{t(lang, "ayahsHadithCounts", { a: c.ayahs, h: c.hadith })}</span>
                     <span className="topic-row__title">{topic.name}</span>
-                    {c.total === 0 && <span className="topic-row__desc">No entries curated here yet.</span>}
+                    {c.total === 0 && <span className="topic-row__desc">{t(lang, "noEntriesYet")}</span>}
                   </span>
-                  <UiIcon name="chevR" size={18} />
+                  <span className="chev-flip"><UiIcon name="chevR" size={18} /></span>
                 </a>
               );
             })}
@@ -312,27 +434,31 @@ function RouteView({ route, entries, settings, cardProps, onImported, onSettings
       const science = findScience(route.scienceId);
       const sub = science && findSubcategory(science, route.subId);
       const topic = sub && findTopic(sub, route.topicId);
-      if (!science || !sub || !topic) return <NotFound what="topic" />;
-      const list = entries.filter(
-        (e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id && e.topicPath[2] === topic.id,
-      );
+      if (!science || !sub || !topic) return <NotFound whatKey="whatTopic" lang={lang} />;
+      const tierRank = (e: Entry) => entryTier(e) === "curated" ? 0
+        : entryTier(e) === "qaf-verified" ? 1 : entryTier(e) === "qaf-sampled" ? 2 : 3;
+      const list = entries
+        .filter((e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id && e.topicPath[2] === topic.id)
+        .sort((a, b) => tierRank(a) - tierRank(b) || a.id.localeCompare(b.id));
       return (
         <>
-          <Breadcrumbs crumbs={[
-            { label: science.name, href: href.science(science.id) },
-            { label: sub.name, href: href.subcategory(science.id, sub.id) },
+          <Breadcrumbs lang={lang} crumbs={[
+            { label: scienceName(lang, science.id, science.name), href: href.science(science.id) },
+            { label: subcategoryName(lang, sub.id, sub.name), href: href.subcategory(science.id, sub.id) },
             { label: topic.name },
           ]} />
           <div className="page-head">
             <h1 className="lesson-title">{topic.name}</h1>
-            <a className="icon-btn" href={href.shareTopic(science.id, sub.id, topic.id)} aria-label={`Share ${topic.name}`}>
+            <a className="icon-btn" href={href.shareTopic(science.id, sub.id, topic.id)} aria-label={t(lang, "shareLabel", { name: topic.name })}>
               <UiIcon name="share" size={20} />
             </a>
           </div>
-          <p className="share-sheet__sub">Scriptural &amp; Scientific Concordance</p>
+          <p className="share-sheet__sub">{t(lang, "concordance")}</p>
+          <SealBadge entries={entries} readIds={readIds} lang={lang} scope="topic"
+            pathPrefix={[science.id, sub.id, topic.id]} />
           {list.length === 0 ? (
             <div className="panel empty-state">
-              <p>No entries curated under {topic.name} yet. Import a pack or check another topic.</p>
+              <p>{t(lang, "noEntriesTopic", { name: topic.name })}</p>
             </div>
           ) : cards(list)}
         </>
@@ -341,14 +467,14 @@ function RouteView({ route, entries, settings, cardProps, onImported, onSettings
 
     case "entry": {
       const entry = entries.find((e) => e.id === route.id);
-      if (!entry) return <NotFound what="entry" />;
+      if (!entry) return <NotFound whatKey="whatEntry" lang={lang} />;
       const { science, subcategory, topic } = resolvePath(entry.topicPath);
       return (
         <>
-          <Breadcrumbs crumbs={[
-            ...(science ? [{ label: science.name, href: href.science(science.id) }] : []),
+          <Breadcrumbs lang={lang} crumbs={[
+            ...(science ? [{ label: scienceName(lang, science.id, science.name), href: href.science(science.id) }] : []),
             ...(science && subcategory
-              ? [{ label: subcategory.name, href: href.subcategory(science.id, subcategory.id) }] : []),
+              ? [{ label: subcategoryName(lang, subcategory.id, subcategory.name), href: href.subcategory(science.id, subcategory.id) }] : []),
             ...(science && subcategory && topic
               ? [{ label: topic.name, href: href.topic(science.id, subcategory.id, topic.id) }] : []),
           ]} />
@@ -358,34 +484,56 @@ function RouteView({ route, entries, settings, cardProps, onImported, onSettings
     }
 
     case "search":
-      return <SearchView key={`${route.q}|${route.type}`} entries={entries}
+      return <SearchView key={`${route.q}|${route.type}`} entries={entries} lang={lang}
         initialQuery={route.q} initialType={route.type} />;
 
     case "import":
-      return <ImportPreview existing={entries} onImported={onImported} />;
+      return <ImportPreview existing={entries} lang={lang} onImported={onImported} />;
 
     case "vault":
-      return <VaultSettings entries={entries} settings={settings} onSettingsChange={onSettingsChange} />;
+      return (
+        <>
+          <VaultSettings entries={entries} settings={settings} onSettingsChange={onSettingsChange} />
+          <PrivacyPanel lang={lang} onExportAll={() => {
+            const blob = new Blob([JSON.stringify({
+              exportedAt: new Date().toISOString(), settings, readIds,
+              bookmarks: settings.bookmarks, entries,
+            }, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "sci-qh-my-data.json";
+            a.click();
+            URL.revokeObjectURL(a.href);
+          }} />
+        </>
+      );
+
+    case "library":
+      return <LibraryView lang={lang} />;
+
+    case "settings":
+      return <SettingsView settings={settings} onSettingsChange={onSettingsChange} pn={pn} />;
 
     case "share": {
-      const selection = selectShare(entries, route);
-      if (!selection) return <NotFound what="share target" />;
+      const selection = selectShare(entries, route, lang);
+      if (!selection) return <NotFound whatKey="whatShareTarget" lang={lang} />;
       return (
         <ShareSheet
-          entries={selection.entries} scope={route.scope}
+          entries={selection.entries} lang={lang} scope={route.scope}
           scopeLabel={selection.label} deepLinkPath={selection.deepLinkPath}
         />
       );
     }
 
     default:
-      return <NotFound what="page" />;
+      return <NotFound whatKey="whatPage" lang={lang} />;
   }
 }
 
 function selectShare(
   entries: Entry[],
   route: Extract<Route, { name: "share" }>,
+  lang: LangCode,
 ): { entries: Entry[]; label: string; deepLinkPath: string } | null {
   switch (route.scope) {
     case "card": {
@@ -399,7 +547,7 @@ function selectShare(
       if (!science) return null;
       return {
         entries: entries.filter((e) => e.topicPath[0] === science.id),
-        label: science.name, deepLinkPath: href.science(science.id),
+        label: scienceName(lang, science.id, science.name), deepLinkPath: href.science(science.id),
       };
     }
     case "subcategory": {
@@ -408,7 +556,7 @@ function selectShare(
       if (!science || !sub) return null;
       return {
         entries: entries.filter((e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id),
-        label: `${science.name} — ${sub.name}`,
+        label: `${scienceName(lang, science.id, science.name)} — ${subcategoryName(lang, sub.id, sub.name)}`,
         deepLinkPath: href.subcategory(science.id, sub.id),
       };
     }
@@ -421,23 +569,24 @@ function selectShare(
         entries: entries.filter(
           (e) => e.topicPath[0] === science.id && e.topicPath[1] === sub.id && e.topicPath[2] === topic.id,
         ),
-        label: `${science.name} — ${topic.name}`,
+        label: `${scienceName(lang, science.id, science.name)} — ${topic.name}`,
         deepLinkPath: href.topic(science.id, sub.id, topic.id),
       };
     }
     case "collection":
-      return { entries, label: "Full Collection", deepLinkPath: href.home };
+      return { entries, label: t(lang, "fullCollection"), deepLinkPath: href.home };
   }
 }
 
-function NotFound({ what }: { what: string }) {
+function NotFound({ whatKey, lang }: { whatKey: MsgKey; lang: LangCode }) {
   return (
     <div className="panel empty-state">
       <BrandMark size={40} />
-      <h1 className="lesson-title">Not found</h1>
-      <p className="muted">That {what} is not in this device's collection. It may arrive via an imported pack.</p>
-      <a className="btn-gold" href={href.home}>Back to the 12 sciences</a>
+      <h1 className="lesson-title">{t(lang, "notFound")}</h1>
+      <p className="muted">{t(lang, "notFoundBody", { what: t(lang, whatKey) })}</p>
+      <a className="btn-gold" href={href.home}>
+        {t(lang, "backToSciences", { n: taxonomy.sciences.length })}
+      </a>
     </div>
   );
 }
-
