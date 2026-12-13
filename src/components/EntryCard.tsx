@@ -6,6 +6,8 @@ import { hydrateAyah, type HydrationResult, type Lang } from "../lib/quran";
 import { fmtAyahRef, fmtNum, fmtRefNumber, isRtl, languageMeta, t } from "../lib/i18n";
 import { UiIcon } from "./icons";
 import { entryTier } from "../lib/engage";
+import { isWave1Gem } from "../lib/gems";
+import { pioneerNote, pioneersForScience } from "../lib/pioneers";
 import { ShareImageButton } from "./ShareImageButton";
 import { entryClassicalNote, entryExplanation, entryTitle, isTranslated, useLocaleContent } from "../lib/locale-content";
 
@@ -32,6 +34,7 @@ interface Props {
 export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, isRead, onMarkRead }: Props) {
   const [hydration, setHydration] = useState<HydrationResult | null>(null);
   const [showSources, setShowSources] = useState(false);
+  const [showPioneers, setShowPioneers] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,19 +57,23 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
     ? (gradedBy ? `${grade} · ${t(lang, "gradedBy", { scholar: gradedBy })}` : grade)
     : undefined;
   const translationLang = hydration?.translationLang ?? lang;
+  const pioneers = pioneersForScience(entry.topicPath[0]);
 
   return (
     <article className="entry-card">
       <div className="entry-card__header">
-        <span className="ref-badge">
+        <span className="ref-badge" dir="auto">
           {entry.type === "ayah" && entry.ayah
             ? `${t(lang, "surahWord")} ${fmtAyahRef(lang, entry.ayah.surah, entry.ayah.ayahFrom, entry.ayah.ayahTo).replace(":", " : ")}`
             : entryReference(entry, lang)}
         </span>
         <span className="entry-card__badges">
+          {isWave1Gem(entry.id) && (
+            <span className="strength-badge strength-badge--gem">{t(lang, "lesserKnownBadge")}</span>
+          )}
           {gradeBadge && (
             <span className="strength-badge strength-badge--grade">
-              <UiIcon name="star" size={12} /> {gradeBadge}
+              <UiIcon name="star" size={12} /> <bdi>{gradeBadge}</bdi>
             </span>
           )}
           <span className="strength-badge">{strengthLabel(lang, entry.strength)}</span>
@@ -224,8 +231,12 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
           </a>
         </p>
       )}
-      {/* TODO(correction-contact): wire user-chosen correction contact once resolved (no email/mailto/GitHub chosen yet). */}
-      <p className="scope-line">{t(lang, "scopeLine")}</p>
+      <p className="scope-line">
+        {t(lang, "scopeLine")} ·{" "}
+        <a href="https://github.com/kmmohaimenulhaque-code/sci-qh/issues" target="_blank" rel="noreferrer">
+          {t(lang, "reportCorrection")} ↗
+        </a>
+      </p>
       <div className="entry-card__actions">
         {onMarkRead && (
           <button
@@ -265,6 +276,27 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
           <UiIcon name="bookmark" size={16} /> {bookmarked ? t(lang, "savedBtn") : t(lang, "bookmark")}
         </button>
       </div>
+
+      {pioneers.length > 0 && (
+        <div className="pioneer-drawer">
+          <button type="button" className="link-gold" onClick={() => setShowPioneers((v) => !v)}>
+            {t(lang, "pioneersTitle")} — {t(lang, "pioneersToggle")} {showPioneers ? "↑" : isRtl(lang) ? "←" : "→"}
+          </button>
+          {showPioneers && (
+            <div className="pioneer-drawer__body">
+              <p className="muted pioneer-drawer__note">{t(lang, "pioneersNote")}</p>
+              <ul className="pioneer-list">
+                {pioneers.map((p) => (
+                  <li key={p.id}>
+                    <strong>{lang === "fa" ? p.faName : p.name}</strong> ({p.era}) — {pioneerNote(p, lang)}{" "}
+                    <span className="muted">[{p.source}]</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
     </article>
   );
 }

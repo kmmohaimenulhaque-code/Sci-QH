@@ -343,3 +343,8 @@ html[lang="ar"] body { line-height: 1.75; }
   gap: 0.35rem;
   margin-top: 0.5rem;
 }
+
+html[lang="fa"] body {
+  font-family: var(--font-farsi);
+  line-height: 1.85;
+}

@@ -7,6 +7,7 @@ import { scienceName, subcategoryName } from "../lib/i18n-taxonomy";
 import { UiIcon } from "./icons";
 import { entryTitle, topicName, useLocaleContent } from "../lib/locale-content";
 import { entryTier } from "../lib/engage";
+import { isWave1Gem } from "../lib/gems";
 
 interface Props {
   entries: Entry[];
@@ -22,18 +23,20 @@ export function SearchView({ entries, lang, initialQuery, initialType, showExten
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState<"all" | "ayah" | "hadith">(initialType);
   const [includeExtended, setIncludeExtended] = useState(showExtendedTiers);
+  const [onlyGems, setOnlyGems] = useState(false);
   const [limit, setLimit] = useState(100);
 
   const results = useMemo(() => {
-    const found = searchEntries(entries, query);
+    const found = searchEntries(entries, query, locale);
     const byTier = includeExtended
       ? found
       : found.filter((e) => {
           const tier = entryTier(e);
           return tier === "curated" || tier === "qaf-verified";
         });
-    return type === "all" ? byTier : byTier.filter((e) => e.type === type);
-  }, [entries, query, type, includeExtended]);
+    const byGem = onlyGems ? byTier.filter((e) => isWave1Gem(e.id)) : byTier;
+    return type === "all" ? byGem : byGem.filter((e) => e.type === type);
+  }, [entries, query, type, includeExtended, onlyGems, locale]);
 
   const sep = " › "; // bidi mirroring flips it visually in RTL
 
@@ -62,6 +65,10 @@ export function SearchView({ entries, lang, initialQuery, initialType, showExten
             {t(lang, key)}
           </button>
         ))}
+        <button type="button" className={`filter-pill${onlyGems ? " is-active" : ""}`}
+          onClick={() => setOnlyGems((v) => !v)}>
+          {t(lang, "lesserKnownSigns")}
+        </button>
         <button type="button" className={`filter-pill${includeExtended ? " is-active" : ""}`}
           onClick={() => setIncludeExtended((v) => !v)}>
           {t(lang, "showExtendedTiers")}

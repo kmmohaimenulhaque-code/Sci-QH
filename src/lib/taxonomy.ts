@@ -2,6 +2,7 @@ import taxonomyJson from "../data/taxonomy.json";
 import entriesJson from "../data/entries.json";
 import type { Entry, EntriesFile, Science, Subcategory, Taxonomy, Topic } from "./types";
 import { fmtAyahRef, fmtRefNumber, t, type LangCode } from "./i18n";
+import type { LocaleContent } from "./locale-content";
 
 export const taxonomy = taxonomyJson as Taxonomy;
 export const bundledEntries: Entry[] = (entriesJson as EntriesFile).entries;
@@ -69,20 +70,40 @@ export function strengthLabel(lang: LangCode, strength: Entry["strength"]): stri
   );
 }
 
-/** Search references, keywords, topics, titles, explanations, citations. */
-export function searchEntries(entries: Entry[], query: string): Entry[] {
-  const q = query.trim().toLowerCase();
+/** Normalise Arabic/Persian variants (ك->ک, ي/ى->ی, Alef, diacritics, ZWNJ, Eastern digits). */
+export function normalizeArabicPersian(s: string): string {
+  return s
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/\u0643/g, "\u06A9")
+    .replace(/[\u064A\u0649]/g, "\u06CC")
+    .replace(/[\u0622\u0623\u0625]/g, "\u0627")
+    .replace(/\u200C/g, " ")
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .toLowerCase();
+}
+
+/** Search references, keywords, topics, titles, explanations, citations (with optional locale). */
+export function searchEntries(
+  entries: Entry[],
+  query: string,
+  locale?: LocaleContent | null,
+): Entry[] {
+  const q = normalizeArabicPersian(query.trim());
   if (!q) return entries;
-  const terms = q.split(/\s+/);
+  const terms = q.split(/\s+/).filter(Boolean);
   return entries.filter((e) => {
     const { science, subcategory, topic } = resolvePath(e.topicPath);
-    const haystack = [
+    const locEntry = locale?.entries[e.id];
+    const locTopic = topic ? locale?.topics[topic.id] ?? "" : "";
+    const haystack = normalizeArabicPersian([
       e.title, e.explanation, e.classicalNote ?? "", entryReference(e),
-      science?.name ?? "", subcategory?.name ?? "", topic?.name ?? "",
+      locEntry?.title ?? "", locEntry?.explanation ?? "", locEntry?.classicalNote ?? "",
+      science?.name ?? "", subcategory?.name ?? "", topic?.name ?? "", locTopic,
       e.ayah ? `${e.ayah.surah}:${e.ayah.ayahFrom} ${e.ayah.surahName}` : "",
       e.hadith ? e.hadith.references.map((r) => `${r.book} ${r.number} ${r.grade}`).join(" ") : "",
       ...e.scienceCitations,
-    ].join(" ").toLowerCase();
-    return terms.every((t) => haystack.includes(t));
+    ].join(" "));
+    return terms.every((term) => haystack.includes(term));
   });
 }

@@ -5,10 +5,10 @@ import {
 import { SCIENCE_IDS, SUBCATEGORY_IDS, scienceName, subcategoryName } from "./i18n-taxonomy";
 import { taxonomy } from "./taxonomy";
 
-describe("13 app languages", () => {
-  it("has exactly the 13 required languages in picker order", () => {
+describe("14 app languages", () => {
+  it("has exactly the 14 required languages in picker order", () => {
     expect(LANGUAGES.map((l) => l.nativeName)).toEqual([
-      "English", "Français", "العربية", "Español", "Português", "Deutsch",
+      "English", "Français", "العربية", "فارسی", "Español", "Português", "Deutsch",
       "Русский", "普通话", "हिन्दी", "اردو", "বাংলা", "Bahasa Indonesia", "日本語",
     ]);
   });
@@ -34,8 +34,8 @@ describe("13 app languages", () => {
     }
   });
 
-  it("only Arabic and Urdu are RTL", () => {
-    expect(LANGUAGES.filter((l) => isRtl(l.code)).map((l) => l.code)).toEqual(["ar", "ur"]);
+  it("Arabic, Farsi and Urdu are RTL", () => {
+    expect(LANGUAGES.filter((l) => isRtl(l.code)).map((l) => l.code)).toEqual(["ar", "fa", "ur"]);
   });
 
   it("validates language codes", () => {
@@ -51,6 +51,7 @@ describe("native numerals", () => {
     expect(fmtNum("ar", 515)).toBe("٥١٥");
     expect(fmtNum("hi", 515)).toBe("५१५");
     expect(fmtNum("ur", 515)).toBe("۵۱۵");
+    expect(fmtNum("fa", 515)).toBe("۵۱۵");
     expect(fmtNum("en", 515)).toBe("515");
   });
 

@@ -502,11 +502,11 @@ export async function renderShareCardPng(entry: ShareCardEntry): Promise<Blob> {
     ctx.fillStyle = c.goldChampagne;
     ctx.fillText(scope, CENTER_X, 1188);
   }
-  // TODO(correction-contact): render user-chosen correction contact once resolved (no email/GitHub chosen yet).
+  // Correction contact resolved by user: GitHub Issues.
   drawDivider(ctx, FOOTER_BASELINE - 42, 150);
   ctx.font = `500 30px ${SERIF}`;
   ctx.fillStyle = c.ivoryMuted;
-  ctx.fillText("Ayat & Science — sciqh.vercel.app", CENTER_X, FOOTER_BASELINE);
+  ctx.fillText("Ayat & Science — sciqh.vercel.app · Corrections: github.com/kmmohaimenulhaque-code/sci-qh/issues", CENTER_X, FOOTER_BASELINE);
 
   return canvasToPngBlob(canvas);
 }

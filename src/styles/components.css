@@ -501,3 +501,116 @@ body {
 .pack-progress { height: 8px; border-radius: 999px; background: var(--surface-muted, #222); overflow: hidden; margin-top: 0.6rem; }
 .pack-progress > div { height: 100%; background: var(--gold, #c9a227); transition: width 0.2s ease; }
 .arabic-text { font-size: 1.35rem; line-height: 2; }
+
+/* Wave-1 Gems, Tonight's 3 Deck, Friday Tafakkur, Pioneers Drawer */
+.strength-badge--gem {
+  border-color: var(--gold, #c9a24d);
+  color: var(--gold, #c9a24d);
+}
+.tonight-deck__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tonight-deck__dots {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.tonight-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.tonight-dot.is-active {
+  background: var(--gold, #c9a24d);
+}
+.tonight-dot.is-read {
+  box-shadow: 0 0 0 1px var(--gold, #c9a24d);
+}
+.tonight-deck__ref {
+  font-size: 0.85rem;
+  margin: 4px 0;
+}
+.tonight-deck__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tonight-deck__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.gems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.gem-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 77, 0.25);
+  background: rgba(201, 162, 77, 0.05);
+  text-decoration: none;
+  color: inherit;
+}
+.gem-card:hover {
+  border-color: var(--gold, #c9a24d);
+}
+.gem-card__cat {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold, #c9a24d);
+}
+.gem-card__title {
+  font-size: 0.95rem;
+}
+.gem-card__meta {
+  font-size: 0.8rem;
+}
+.friday-banner {
+  border-color: var(--gold, #c9a24d);
+}
+.pioneer-drawer {
+  margin-top: 10px;
+}
+.pioneer-drawer__body {
+  margin-top: 8px;
+}
+.pioneer-list {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+}
+.scope-line a {
+  color: var(--gold, #c9a24d);
+  text-decoration: underline;
+}
+
+/* Bidi isolation & clean wrap for RTL/fa pills */
+.entry-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.strength-badge,
+.ref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  unicode-bidi: isolate;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

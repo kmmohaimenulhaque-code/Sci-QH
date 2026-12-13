@@ -11,7 +11,7 @@ import {
 } from "./lib/store";
 import { maybeAutoRefresh } from "./lib/quran";
 import {
-  applyDocumentLang, fmtNum, isLangCode, storedLang, t,
+  applyDocumentLang, fmtNum, isLangCode, persistLang, storedLang, t,
   type LangCode, type MsgKey,
 } from "./lib/i18n";
 import { scienceName, subcategoryName } from "./lib/i18n-taxonomy";
@@ -28,19 +28,24 @@ import { SearchView } from "./components/SearchView";
 import { LibraryView } from "./components/LibraryView";
 import { BrandMark, ScienceIcon, UiIcon } from "./components/icons";
 import {
-  DailyHero, ErrorBoundary, PrivacyPanel, RamadanArcBanner, SealBadge,
+  DailyHero, ErrorBoundary, FridayTafakkurBanner, HomePioneersDrawer, LesserKnownSignsSection, PrivacyPanel, RamadanArcBanner, SealBadge,
   Shelves, useReadIds,
 } from "./components/Engage";
 import { entryTier, relatedChain } from "./lib/engage";
 
 /** Initial language before IndexedDB loads: ?lang=xx deep link wins, then
  *  the localStorage mirror — so dir/lang are right on first paint. */
-function initialLang(): LangCode {
+function urlLang(): LangCode | null {
   try {
     const q = new URLSearchParams(window.location.search).get("lang");
-    if (isLangCode(q)) return q;
-  } catch { /* ignore */ }
-  return storedLang() ?? DEFAULT_SETTINGS.lang;
+    return isLangCode(q) ? q : null;
+  } catch {
+    return null;
+  }
+}
+
+function initialLang(): LangCode {
+  return urlLang() ?? storedLang() ?? DEFAULT_SETTINGS.lang;
 }
 
 export default function App() {
@@ -67,11 +72,12 @@ export default function App() {
       setEntries(seeded);
       // A ?lang= deep link overrides the saved language for this visit and
       // is then persisted like a Settings change.
-      const linked = initialLang();
-      const effective = linked !== saved.lang && storedLang() !== linked
-        ? { ...saved, lang: linked }
-        : saved;
+      const qLang = urlLang();
+      const lsLang = storedLang();
+      const effectiveLang = qLang ?? (lsLang && saved.lang === DEFAULT_SETTINGS.lang ? lsLang : saved.lang);
+      const effective = effectiveLang !== saved.lang ? { ...saved, lang: effectiveLang } : saved;
       setSettings(effective);
+      persistLang(effective.lang);
       if (effective.lang !== saved.lang) saveSettings(effective).catch(() => undefined);
       // 7-day Content Sync refresh check (silent when offline/unconfigured).
       maybeAutoRefresh(effective.lang).catch(() => undefined);
@@ -97,6 +103,7 @@ export default function App() {
   }, [lang]);
 
   const updateSettings = useCallback((next: Settings) => {
+    persistLang(next.lang);
     setSettings(next);
     saveSettings(next).catch(() => undefined);
   }, []);
@@ -349,10 +356,13 @@ function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installe
             <UiIcon name="sliders" size={18} />
           </a>
           <RamadanArcBanner lang={lang} />
-          <DailyHero entries={entries} bookmarks={settings.bookmarks} readIds={readIds} lang={lang} />
+          <FridayTafakkurBanner entries={entries} lang={lang} />
+          <DailyHero entries={entries} bookmarks={settings.bookmarks} readIds={readIds} lang={lang} onMarkRead={onMarkRead} />
+          <LesserKnownSignsSection entries={entries} lang={lang} />
           <ScienceGrid entries={entries} lang={lang} />
           <Shelves entries={entries} readIds={readIds} lang={lang}
             onInstallPack={onInstallPack} installedPacks={installedPacks} />
+          <HomePioneersDrawer lang={lang} />
           <p className="muted home-note">{t(lang, "homeNote")}</p>
         </>
       );

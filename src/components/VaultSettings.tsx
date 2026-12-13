@@ -133,6 +133,7 @@ export function VaultSettings({ entries, settings, onSettingsChange }: Props) {
           />
         </div>
         <p className="arabic-preview" dir="rtl" lang="ar" aria-hidden="true">ع</p>
+        <p className="muted">{t(lang, "dariTajikRoadmap")}</p>
         <p className="no-accounts-pill">
           <UiIcon name="lock" size={14} /> {t(lang, "noAccounts")}
         </p>

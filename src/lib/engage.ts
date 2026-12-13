@@ -2,6 +2,7 @@
 // related chain, collection shelves, completion seals, Ramadan arc.
 // All on-device; personalisation uses only local bookmarks/read state.
 import type { Entry } from "./types";
+import { isWave1Gem } from "./gems";
 
 export type Tier = "curated" | "qaf-verified" | "qaf-sampled" | "auto-classified";
 
@@ -145,4 +146,134 @@ export function chunkKeys<T>(items: T[], size = 300): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
+}
+
+/**
+ * Local date key with a 04:00 AM rollover boundary: times between 00:00 and
+ * 03:59 count as the previous night so late-night readers keep the same deck.
+ */
+export function rolloverDateKey(now: Date = new Date(), rolloverHour = 4): string {
+  const shifted = new Date(now.getTime());
+  if (shifted.getHours() < rolloverHour) {
+    shifted.setDate(shifted.getDate() - 1);
+  }
+  return dateKey(shifted);
+}
+
+/**
+ * Deterministic Tonight's 3 Wonders deck: 3 varied entries (preferring distinct
+ * sciences, curated/qaf-verified, unread first) stable for the 04:00-rollover night.
+ */
+export function tonightThreePicks(
+  entries: Entry[],
+  bookmarks: string[],
+  readIds: string[],
+  day: string = rolloverDateKey(),
+): Entry[] {
+  if (entries.length === 0) return [];
+  const bookmarkedSciences = new Set(
+    entries.filter((e) => bookmarks.includes(e.id)).map((e) => e.topicPath[0]),
+  );
+  const read = new Set(readIds);
+  const scored = entries.map((e) => {
+    let score = hashSeed(`tonight:${day}:${e.id}`) / 0xffffffff;
+    if (bookmarkedSciences.has(e.topicPath[0])) score += 0.45;
+    const tier = entryTier(e);
+    if (tier === "curated") score += 0.35;
+    else if (tier === "qaf-verified") score += 0.25;
+    else if (tier === "qaf-sampled") score += 0.1;
+    if (e.strength === "direct-mention") score += 0.1;
+    if (read.has(e.id)) score -= 0.8;
+    return { e, score };
+  });
+  scored.sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id));
+
+  const picked: Entry[] = [];
+  const usedSciences = new Set<string>();
+  // Slots 1 & 2: top distinct-science picks
+  for (const item of scored) {
+    if (picked.length >= 2) break;
+    if (!usedSciences.has(item.e.topicPath[0])) {
+      picked.push(item.e);
+      usedSciences.add(item.e.topicPath[0]);
+    }
+  }
+  // Slot 3: prioritise Wave-1 Lesser-Known Sign (distinct science first, then any gem)
+  if (picked.length < 3) {
+    const gemDistinct = scored.find(
+      (item) => isWave1Gem(item.e.id) && !picked.some((p) => p.id === item.e.id) && !usedSciences.has(item.e.topicPath[0]),
+    );
+    const gemAny = scored.find(
+      (item) => isWave1Gem(item.e.id) && !picked.some((p) => p.id === item.e.id),
+    );
+    const slot3 = gemDistinct ?? gemAny;
+    if (slot3) {
+      picked.push(slot3.e);
+      usedSciences.add(slot3.e.topicPath[0]);
+    }
+  }
+  for (const item of scored) {
+    if (picked.length >= 3) break;
+    if (!picked.some((p) => p.id === item.e.id) && !usedSciences.has(item.e.topicPath[0])) {
+      picked.push(item.e);
+      usedSciences.add(item.e.topicPath[0]);
+    }
+  }
+  for (const item of scored) {
+    if (picked.length >= 3) break;
+    if (!picked.some((p) => p.id === item.e.id)) {
+      picked.push(item.e);
+    }
+  }
+  return picked;
+}
+
+/** True when the effective 04:00-rollover local day is Friday (day === 5). */
+export function isFridayInRollover(now: Date = new Date(), rolloverHour = 4): boolean {
+  const shifted = new Date(now.getTime());
+  if (shifted.getHours() < rolloverHour) {
+    shifted.setDate(shifted.getDate() - 1);
+  }
+  return shifted.getDay() === 5;
+}
+
+/** Deterministic Friday Tafakkur pick (prioritises Wave-1 Lesser-Known Signs, then curated). */
+export function fridayTafakkurPick(entries: Entry[], now: Date = new Date()): Entry | null {
+  if (entries.length === 0) return null;
+  const key = rolloverDateKey(now);
+  const gemPool = entries.filter((e) => isWave1Gem(e.id));
+  const curatedPool = entries.filter((e) => entryTier(e) === "curated");
+  const list = gemPool.length > 0 ? gemPool : curatedPool.length > 0 ? curatedPool : entries;
+  const idx = hashSeed(`friday:${key}`) % list.length;
+  return list[idx];
+}
+
+/** Build an offline .ics calendar reminder for Friday Tafakkur (weekly or next Friday). */
+export function buildFridayIcs(entry: Entry, now: Date = new Date()): string {
+  const nextFri = new Date(now.getTime());
+  const daysAhead = (5 - nextFri.getDay() + 7) % 7;
+  nextFri.setDate(nextFri.getDate() + daysAhead);
+  const y = nextFri.getFullYear();
+  const m = String(nextFri.getMonth() + 1).padStart(2, "0");
+  const d = String(nextFri.getDate()).padStart(2, "0");
+  const startStamp = `${y}${m}${d}T090000`;
+  const endStamp = `${y}${m}${d}T091500`;
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+  const dtStampUtc = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+  const cleanTitle = entry.title.replace(/[\r\n,;]+/g, " ");
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Ayat & Science//Friday Tafakkur//EN",
+    "BEGIN:VEVENT",
+    `UID:friday-tafakkur-${y}${m}${d}@sci-qh.local`,
+    `DTSTAMP:${dtStampUtc}`,
+    `DTSTART:${startStamp}`,
+    `DTEND:${endStamp}`,
+    `SUMMARY:Friday Tafakkur — ${cleanTitle}`,
+    "DESCRIPTION:Parallel for reflection — not scientific proof. Open Ayat & Science for your Friday reflection.",
+    "RRULE:FREQ=WEEKLY;BYDAY=FR",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
 }

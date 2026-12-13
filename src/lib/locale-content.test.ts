@@ -5,7 +5,7 @@ import entriesData from "../data/entries.json";
 import taxonomyData from "../data/taxonomy.json";
 import type { LocaleContent } from "./locale-content";
 
-const LANGS = ["fr", "ar", "es", "pt", "de", "ru", "zh", "hi", "ur", "bn", "id", "ja"];
+const LANGS = ["fr", "ar", "fa", "es", "pt", "de", "ru", "zh", "hi", "ur", "bn", "id", "ja"];
 const entries = (entriesData as { entries: { id: string; classicalNote?: string }[] }).entries;
 const topicIds = (
   taxonomyData as {

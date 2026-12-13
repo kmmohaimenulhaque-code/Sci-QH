@@ -1,0 +1,40 @@
+{
+  "locale": "fa",
+  "scopeLine": "تطبیق برای تدبر — نه اثبات علمی.",
+  "normalization": {
+    "arabicKafToPersian": ["\u0643", "\u06a9"],
+    "arabicYehToPersian": ["\u064a", "\u06cc"],
+    "alefMaksuraToPersianYeh": ["\u0649", "\u06cc"]
+  },
+  "sciences": {
+    "physics": "فیزیک",
+    "chemistry": "شیمی",
+    "mathematics": "ریاضیات",
+    "biology": "زیست‌شناسی",
+    "neuroscience": "علوم اعصاب",
+    "astronomy": "نجوم و کیهان‌شناسی",
+    "geology": "زمین‌شناسی",
+    "medicine": "پزشکی و سلامت",
+    "psychology": "روان‌شناسی",
+    "ecology": "بوم‌شناسی",
+    "computer-science": "علوم رایانه",
+    "engineering": "مهندسی"
+  },
+  "commentators": {
+    "Ibn Kathir": "ابن کثیر",
+    "Al-Tabari": "طبری",
+    "Al-Qurtubi": "قرطبی",
+    "Fakhr al-Din al-Razi": "فخر رازی",
+    "Al-Nawawi": "نووی",
+    "Ibn Hajar": "ابن حجر عسقلانی",
+    "Al-Bayhaqi": "بیهقی",
+    "Al-Suyuti": "سیوطی"
+  },
+  "bannedPhrases": [
+    "علما گفته‌اند",
+    "اعجاز علمی",
+    "اثبات علمی قطعی",
+    "اولین بار در تاریخ",
+    "پیش‌بینی کرده است"
+  ]
+}

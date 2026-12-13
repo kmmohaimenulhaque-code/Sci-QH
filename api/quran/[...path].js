@@ -82,7 +82,7 @@ const CACHE_CONTROL =
 // The 13 app languages (Settings picker). Values are the language codes
 // Quran Foundation expects on /resources/translations?language=.
 const SUPPORTED_LANGS = [
-  "en", "fr", "ar", "es", "pt", "de", "ru", "zh", "hi", "ur", "bn", "id", "ja",
+  "en", "fr", "ar", "fa", "es", "pt", "de", "ru", "zh", "hi", "ur", "bn", "id", "ja",
 ];
 
 // Candidate translation resource ids (Quran.com/QF catalogue). Each is
@@ -93,6 +93,7 @@ const CANDIDATE_TRANSLATION_IDS = {
   en: "20", // Saheeh International (verified)
   fr: "31", // Muhammad Hamidullah
   ar: "91", // Al-Muyassar (Arabic tafsir-style rendering, if listed)
+  fa: "29", // Makarem Shirazi / Persian (resolved live via QF /resources/translations)
   es: "83", // Spanish (candidate)
   pt: "43", // Samir El-Hayek (candidate)
   de: "27", // Bubenheim & Elyas

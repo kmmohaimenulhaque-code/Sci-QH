@@ -1,13 +1,25 @@
 import { Component, useEffect, useState, type ReactNode } from "react";
 import type { Entry } from "../lib/types";
 import { href } from "../lib/router";
-import { fmtNum, t, type LangCode } from "../lib/i18n";
+import { fmtNum, isRtl, t, type LangCode } from "../lib/i18n";
 import { scienceName } from "../lib/i18n-taxonomy";
 import { entryExplanation, entryTitle, useLocaleContent } from "../lib/locale-content";
-import { taxonomy } from "../lib/taxonomy";
+import { entryReference, strengthLabel, taxonomy } from "../lib/taxonomy";
 import {
-  dailyPick, hijriToday, ramadanArc, sealFor, shelfProgress, tomorrowPick,
+  buildFridayIcs,
+  entryTier,
+  fridayTafakkurPick,
+  hijriToday,
+  isFridayInRollover,
+  ramadanArc,
+  sealFor,
+  shelfProgress,
+  tonightThreePicks,
 } from "../lib/engage";
+import { WAVE1_GEMS } from "../lib/gems";
+import { PIONEERS, pioneerNote } from "../lib/pioneers";
+import { ShareImageButton } from "./ShareImageButton";
+import { UiIcon } from "./icons";
 
 /** Bulletproof: one broken route/card never kills the whole app. */
 export class ErrorBoundary extends Component<
@@ -46,24 +58,223 @@ export function RamadanArcBanner({ lang }: { lang: LangCode }) {
   );
 }
 
-export function DailyHero({ entries, bookmarks, readIds, lang }: {
-  entries: Entry[]; bookmarks: string[]; readIds: string[]; lang: LangCode;
+/**
+ * Tonight's 3 Wonders Deck (P2): deterministic 3-card finite deck with 04:00
+ * local rollover, Prev/Next navigation, inline Mark Read feeding Gold Map,
+ * Share PNG with scope line, and a closing card.
+ */
+export function DailyHero({ entries, bookmarks, readIds, lang, onMarkRead }: {
+  entries: Entry[];
+  bookmarks: string[];
+  readIds: string[];
+  lang: LangCode;
+  onMarkRead?: (id: string) => void;
 }) {
   const locale = useLocaleContent(lang);
-  const pick = dailyPick(entries, bookmarks, readIds);
-  const tomorrow = tomorrowPick(entries, bookmarks, readIds);
-  if (!pick) return null;
+  const picks = tonightThreePicks(entries, bookmarks, readIds);
+  const [index, setIndex] = useState(0);
+  if (picks.length === 0) return null;
+
+  const isClosing = index >= picks.length;
+  const pick = isClosing ? picks[picks.length - 1] : picks[index];
+  const isRead = readIds.includes(pick.id);
+  const allRead = picks.every((p) => readIds.includes(p.id));
+  const title = entryTitle(locale, pick);
+  const explanation = entryExplanation(locale, pick);
+  const firstRef = pick.hadith?.references[0];
+  const gradeBadge = firstRef?.grade
+    ? (firstRef.gradedBy ? `${firstRef.grade} · ${t(lang, "gradedBy", { scholar: firstRef.gradedBy })}` : firstRef.grade)
+    : undefined;
+
   return (
-    <section className="panel daily-hero" aria-label={t(lang, "dailyCard")}>
-      <div className="science-box__label">{t(lang, "dailyCard")}</div>
-      <h2 className="daily-hero__title">{entryTitle(locale, pick)}</h2>
-      <p className="muted">{t(lang, "dailyCardSub")}</p>
-      <p className="daily-hero__excerpt">{entryExplanation(locale, pick)}</p>
-      <a className="btn-gold" href={href.entry(pick.id)}>{t(lang, "openCard")}</a>
-      {tomorrow && tomorrow.id !== pick.id && (
-        <p className="muted tomorrow-teaser">
-          {t(lang, "tomorrowTeaser")}: {entryTitle(locale, tomorrow)}
-        </p>
+    <section className="panel daily-hero tonight-deck" aria-label={t(lang, "tonightWonders")}>
+      <div className="tonight-deck__head">
+        <div className="science-box__label">{t(lang, "tonightWonders")}</div>
+        {!isClosing && (
+          <span className="muted tonight-deck__counter">
+            <bdi dir="ltr">{t(lang, "tonightCardOf", { i: index + 1, total: picks.length })}</bdi>
+          </span>
+        )}
+      </div>
+
+      {isClosing ? (
+        <div className="tonight-deck__closing">
+          <h2 className="daily-hero__title">
+            {allRead ? t(lang, "tonightAllRead") : t(lang, "tonightComplete")}
+          </h2>
+          <p className="muted">{t(lang, "tomorrowTeaser")}</p>
+          <div className="tonight-deck__actions">
+            <button type="button" className="btn-outline-gold" onClick={() => setIndex(0)}>
+              {t(lang, "tonightPrev")}
+            </button>
+            <a className="btn-gold" href={href.search()}>
+              {t(lang, "tonightContinueExploring")}
+            </a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="tonight-deck__dots" aria-hidden="true">
+            {picks.map((p, i) => (
+              <span
+                key={p.id}
+                className={`tonight-dot${i === index ? " is-active" : ""}${readIds.includes(p.id) ? " is-read" : ""}`}
+              />
+            ))}
+          </div>
+          <p className="muted tonight-deck__ref">{entryReference(pick, lang)}</p>
+          <h2 className="daily-hero__title">{title}</h2>
+          <p className="daily-hero__excerpt">{explanation}</p>
+          <p className="scope-line">{t(lang, "scopeLine")}</p>
+          <div className="tonight-deck__actions">
+            <a className="btn-gold" href={href.entry(pick.id)}>{t(lang, "openCard")}</a>
+            {onMarkRead && (
+              <button
+                type="button"
+                className={`btn-outline-gold${isRead ? " is-active" : ""}`}
+                onClick={() => onMarkRead(pick.id)}
+                aria-pressed={isRead}
+              >
+                <UiIcon name="check" size={16} /> {isRead ? t(lang, "markedRead") : t(lang, "markRead")}
+              </button>
+            )}
+            <ShareImageButton
+              className="btn-outline-gold"
+              label={t(lang, "shareImage")}
+              downloadLabel={t(lang, "downloadImage")}
+              title={title}
+              reference={entryReference(pick, lang)}
+              arabic={pick.type === "hadith" ? pick.hadith?.arabic : undefined}
+              body={pick.type === "hadith" ? (pick.hadith?.english ?? explanation) : explanation}
+              scopeLine={t(lang, "scopeLine")}
+              badges={[
+                strengthLabel(lang, pick.strength),
+                ...(gradeBadge ? [gradeBadge] : []),
+                t(lang, entryTier(pick) === "curated" ? "curatedTier" : "qafVerifiedTier"),
+              ]}
+            />
+          </div>
+          <div className="tonight-deck__nav">
+            <button
+              type="button"
+              className="chip"
+              disabled={index === 0}
+              onClick={() => setIndex((i) => Math.max(0, i - 1))}
+            >
+              {t(lang, "tonightPrev")}
+            </button>
+            <button
+              type="button"
+              className="chip is-active"
+              onClick={() => setIndex((i) => i + 1)}
+            >
+              {index + 1 >= picks.length ? t(lang, "tonightComplete") : t(lang, "tonightNext")}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Wave-1 Lesser-Known Signs (P1b): quarantine, optics, metrology, calendars,
+ * hygiene, agriculture — surfaced from existing 515 corpus with attributed grades.
+ */
+export function LesserKnownSignsSection({ entries, lang }: { entries: Entry[]; lang: LangCode }) {
+  const locale = useLocaleContent(lang);
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const items = WAVE1_GEMS
+    .map((gem) => ({ gem, entry: byId.get(gem.id) }))
+    .filter((x): x is { gem: (typeof WAVE1_GEMS)[number]; entry: Entry } => Boolean(x.entry));
+
+  if (items.length === 0) return null;
+
+  return (
+    <section className="panel gems-section" aria-label={t(lang, "lesserKnownSigns")}>
+      <div className="science-box__label">{t(lang, "lesserKnownSigns")}</div>
+      <p className="muted">{t(lang, "lesserKnownSignsSub")}</p>
+      <div className="gems-grid">
+        {items.map(({ gem, entry }) => {
+          const ref0 = entry.hadith?.references[0];
+          return (
+            <a key={entry.id} className="gem-card" href={href.entry(entry.id)}>
+              <span className="gem-card__cat">{t(lang, gem.categoryKey)}</span>
+              <strong className="gem-card__title">{entryTitle(locale, entry)}</strong>
+              <span className="muted gem-card__meta">
+                {entryReference(entry, lang)}
+                {ref0?.grade ? ` · ${ref0.grade} (${ref0.gradedBy})` : ""}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+      <p className="scope-line">{t(lang, "scopeLine")}</p>
+    </section>
+  );
+}
+
+/**
+ * Friday Tafakkur (P3): active on Friday in the 04:00-rollover local day,
+ * with deterministic pick and offline .ics calendar reminder download.
+ */
+export function FridayTafakkurBanner({ entries, lang }: { entries: Entry[]; lang: LangCode }) {
+  const locale = useLocaleContent(lang);
+  if (!isFridayInRollover()) return null;
+  const pick = fridayTafakkurPick(entries);
+  if (!pick) return null;
+
+  const downloadIcs = () => {
+    const ics = buildFridayIcs(pick);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "friday-tafakkur.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  return (
+    <section className="panel friday-banner" aria-label={t(lang, "fridayTafakkurTitle")}>
+      <div className="science-box__label">{t(lang, "fridayTafakkurTitle")}</div>
+      <p className="muted">{t(lang, "fridayTafakkurSub")}</p>
+      <h3 className="friday-banner__title">{entryTitle(locale, pick)}</h3>
+      <p className="scope-line">{t(lang, "scopeLine")}</p>
+      <div className="tonight-deck__actions">
+        <a className="btn-gold" href={href.entry(pick.id)}>{t(lang, "openCard")}</a>
+        <button type="button" className="btn-outline-gold" onClick={downloadIcs}>
+          {t(lang, "fridayAddCalendar")}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Muslim Pioneers Drawer (P4): attributed historical scholars only.
+ */
+export function HomePioneersDrawer({ lang }: { lang: LangCode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="panel pioneer-drawer" aria-label={t(lang, "pioneersTitle")}>
+      <button type="button" className="link-gold" onClick={() => setOpen((v) => !v)}>
+        {t(lang, "pioneersTitle")} {open ? "↑" : isRtl(lang) ? "←" : "→"}
+      </button>
+      {open && (
+        <div className="pioneer-drawer__body">
+          <p className="muted pioneer-drawer__note">{t(lang, "pioneersNote")}</p>
+          <ul className="pioneer-list">
+            {PIONEERS.map((p) => (
+              <li key={p.id}>
+                <strong>{lang === "fa" ? p.faName : p.name}</strong> ({p.era}) — {pioneerNote(p, lang)}{" "}
+                <span className="muted">[{p.source}]</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );

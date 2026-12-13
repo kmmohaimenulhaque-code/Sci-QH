@@ -76,6 +76,12 @@ export function SettingsView({ settings, onSettingsChange, pn }: Props) {
           </div>
         ))}
         <p className="muted">{t(lang, "ayahTranslationNote")}</p>
+        <p className="muted">{t(lang, "dariTajikRoadmap")}</p>
+        <p className="muted">
+          <a href="https://github.com/kmmohaimenulhaque-code/sci-qh/issues" target="_blank" rel="noreferrer">
+            {t(lang, "reportCorrection")} ↗
+          </a>
+        </p>
       </div>
 
       <div className="panel vault-card">
