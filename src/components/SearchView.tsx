@@ -49,7 +49,10 @@ export function SearchView({ entries, lang, initialQuery, initialType, showExten
   return (
     <section>
       <h1 className="lesson-title">{t(lang, "navSearch")}</h1>
-      <p className="share-sheet__sub">{t(lang, "searchSub")}</p>
+      <div className="tonight-deck__head">
+        <p className="share-sheet__sub">{t(lang, "searchSub")}</p>
+        <a className="chip is-active" href={href.map()}>{t(lang, "neuralMapOpen")}</a>
+      </div>
       <div className="search-bar">
         <UiIcon name="search" size={18} />
         <input

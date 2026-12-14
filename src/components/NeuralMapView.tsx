@@ -1,0 +1,1215 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Entry } from "../lib/types";
+import { fmtNum, isRtl, t, type LangCode } from "../lib/i18n";
+import { href } from "../lib/router";
+import { taxonomy } from "../lib/taxonomy";
+import { scienceName } from "../lib/i18n-taxonomy";
+import { useLocaleContent } from "../lib/locale-content";
+import { usePioneerLocale } from "../lib/pioneers";
+import { loadKeepsakeItems } from "../lib/keepsake";
+import { tonightThreePicks } from "../lib/engage";
+import {
+  MAX_PINS,
+  applyNeuralImport,
+  buildNeuralSharePackage,
+  decodeNeuralQrToken,
+  encodeNeuralQrPayload,
+  generateNeuralQrDataUrl,
+  loadPinnedIds,
+  loadUserNeuralState,
+  makeUserNodeId,
+  parseNeuralPack,
+  sanitizePlainText,
+  savePinnedIds,
+  saveUserNeuralState,
+  validateNodeTitle,
+  type ConflictPolicy,
+  type ImportMode,
+  type NeuralImportPreview,
+  type UserNeuralState,
+} from "../lib/neural-user";
+import {
+  buildNeuralGraph,
+  hitTestProjected,
+  matchesFilter,
+  projectAndCullFrame,
+  type NeuralCamera,
+  type NeuralFilter,
+  type NeuralNode,
+  type ProjectedNode,
+} from "../lib/neural-graph";
+
+export const MAP_SEEN_SESSION_KEY = "sci-qh-map-seen";
+export const MAP_CAM_SESSION_KEY = "sci-qh-map-cam";
+
+interface Props {
+  entries: Entry[];
+  lang: LangCode;
+  focusParam?: string;
+  initialAddTargetId?: string;
+  readIds: string[];
+  bookmarks: string[];
+}
+
+function prefersReducedMotion(): boolean {
+  try {
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
+function createGlowSprites(): Record<string, HTMLCanvasElement> {
+  const palette: Record<string, [string, string]> = {
+    science: ["#f5d97e", "rgba(212, 175, 55, 0)"],
+    topic: ["#cfc5b4", "rgba(207, 197, 180, 0)"],
+    ayah: ["#d4af37", "rgba(212, 175, 55, 0)"],
+    hadith: ["#5fd3a6", "rgba(95, 211, 166, 0)"],
+    gem: ["#ffb84d", "rgba(255, 184, 77, 0)"],
+    pioneer: ["#5ec2d6", "rgba(94, 194, 214, 0)"],
+    keepsake: ["#e69aa7", "rgba(230, 154, 167, 0)"],
+    user: ["#c87fd8", "rgba(200, 127, 216, 0)"],
+  };
+  const out: Record<string, HTMLCanvasElement> = {};
+  for (const [k, [inner, outer]] of Object.entries(palette)) {
+    const c = document.createElement("canvas");
+    c.width = 32;
+    c.height = 32;
+    const g = c.getContext("2d");
+    if (g) {
+      const grad = g.createRadialGradient(16, 16, 1, 16, 16, 16);
+      grad.addColorStop(0, inner);
+      grad.addColorStop(0.35, inner);
+      grad.addColorStop(1, outer);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 32);
+    }
+    out[k] = c;
+  }
+  return out;
+}
+
+function loadSavedCamera(reduced: boolean): NeuralCamera {
+  try {
+    const raw = sessionStorage.getItem(MAP_CAM_SESSION_KEY);
+    if (raw) {
+      const p = JSON.parse(raw) as Partial<NeuralCamera>;
+      if (typeof p.zoom === "number") {
+        return {
+          yaw: p.yaw ?? 0.35,
+          pitch: p.pitch ?? -0.18,
+          zoom: Math.min(3.2, Math.max(0.45, p.zoom)),
+          panX: p.panX ?? 0,
+          panY: p.panY ?? 0,
+          mode: reduced ? "2d" : p.mode === "2d" ? "2d" : "2.5d",
+        };
+      }
+    }
+  } catch { /* ignore */ }
+  return { yaw: 0.35, pitch: -0.18, zoom: 0.9, panX: 0, panY: 0, mode: reduced ? "2d" : "2.5d" };
+}
+
+export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }: Props) {
+  const locale = useLocaleContent(lang);
+  const pioneerLocale = usePioneerLocale(lang);
+  const reduced = useMemo(() => prefersReducedMotion(), []);
+
+  // Storage & User Graph state
+  const [{ state: initUser, resetNotice: initResetNotice }] = useState(() => loadUserNeuralState());
+  const [userState, setUserState] = useState<UserNeuralState>(initUser);
+  const [pinnedIds, setPinnedIds] = useState<string[]>(() => loadPinnedIds());
+  const [storageNotice, setStorageNotice] = useState<boolean>(initResetNotice);
+  const [undoSnapshot, setUndoSnapshot] = useState<{ state: UserNeuralState; pins: string[] } | null>(null);
+
+  const keepsakeIds = useMemo(() => new Set(loadKeepsakeItems().map((k) => k.id)), []);
+  const pinnedSet = useMemo(() => new Set(pinnedIds), [pinnedIds]);
+
+  const graph = useMemo(
+    () =>
+      buildNeuralGraph({
+        entries,
+        lang,
+        locale,
+        pioneerLocale,
+        keepsakeIds,
+        pinnedIds: pinnedSet,
+        userState,
+      }),
+    [entries, lang, locale, pioneerLocale, keepsakeIds, pinnedSet, userState],
+  );
+
+  // Loading Screen state (2.0s floor / 3.0s ceiling, 0ms on repeat/reduced-motion)
+  const [introDone, setIntroDone] = useState<boolean>(() => {
+    if (reduced) return true;
+    try { return sessionStorage.getItem(MAP_SEEN_SESSION_KEY) === "1"; } catch { return false; }
+  });
+  const [introStage, setIntroStage] = useState<0 | 1 | 2>(0);
+  const [stillLoading, setStillLoading] = useState(false);
+  const [liveAnnouncement, setLiveAnnouncement] = useState("");
+
+  // UI & Filter state
+  const [listView, setListView] = useState(false);
+  const [filter, setFilter] = useState<NeuralFilter>("all");
+  const [scienceFilter, setScienceFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  const [focusMode, setFocusMode] = useState(false);
+  const [showLegend, setShowLegend] = useState(false);
+  const [showHint, setShowHint] = useState(true);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [camera, setCamera] = useState<NeuralCamera>(() => loadSavedCamera(reduced));
+
+  // Modals: Add/Edit Node, Share Pack, Import Preview
+  const [nodeModalOpen, setNodeModalOpen] = useState(false);
+  const [editingNodeId, setEditingNodeId] = useState<string | null>(null);
+  const [nodeTitleInput, setNodeTitleInput] = useState("");
+  const [nodeNoteInput, setNodeNoteInput] = useState("");
+  const [nodeTargetId, setNodeTargetId] = useState<string>(() => graph.nodes.find((n) => n.kind === "entry")?.id ?? "");
+  const [nodeTitleError, setNodeTitleError] = useState<string | null>(null);
+
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [includeBookmarks, setIncludeBookmarks] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [qrOverCap, setQrOverCap] = useState(false);
+
+  const [importPreview, setImportPreview] = useState<NeuralImportPreview | null>(null);
+  const [importMode, setImportMode] = useState<ImportMode>("merge");
+  const [conflictPolicy, setConflictPolicy] = useState<ConflictPolicy>("keep-both");
+
+  // Auto-degrade performance tier (0 = full glow, 1 = flat circles, 2 = 2D + taxonomy only)
+  const [degradeLevel, setDegradeLevel] = useState<0 | 1 | 2>(0);
+  const slowFramesRef = useRef(0);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const introCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const projectedRef = useRef<ProjectedNode[]>([]);
+  const spritesRef = useRef<Record<string, HTMLCanvasElement> | null>(null);
+  const dragRef = useRef<{
+    active: boolean;
+    moved: boolean;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastY: number;
+    pinchDist: number | null;
+  }>({ active: false, moved: false, startX: 0, startY: 0, lastX: 0, lastY: 0, pinchDist: null });
+
+  const markIntroComplete = useCallback(() => {
+    try { sessionStorage.setItem(MAP_SEEN_SESSION_KEY, "1"); } catch { /* ignore */ }
+    setIntroDone(true);
+    setLiveAnnouncement(t(lang, "neuralMapReady"));
+    setTimeout(() => searchInputRef.current?.focus(), 20);
+  }, [lang]);
+
+  // Intro animation timer (2.0s floor, 3.0s ceiling, pauses on visibilitychange)
+  useEffect(() => {
+    if (introDone) return;
+    let elapsed = 0;
+    let lastTs = performance.now();
+    let raf = 0;
+    let hidden = document.hidden;
+
+    const onVis = () => {
+      hidden = document.hidden;
+      lastTs = performance.now();
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    const tick = (now: number) => {
+      if (!hidden) {
+        elapsed += Math.min(100, now - lastTs);
+      }
+      lastTs = now;
+      if (elapsed < 600) setIntroStage(0);
+      else if (elapsed < 1350) setIntroStage(1);
+      else setIntroStage(2);
+
+      // Draw intro synapse growth
+      const ic = introCanvasRef.current;
+      if (ic) {
+        const ctx = ic.getContext("2d");
+        const w = ic.width;
+        const h = ic.height;
+        if (ctx) {
+          ctx.fillStyle = "#0a0a0c";
+          ctx.fillRect(0, 0, w, h);
+          const cx = w / 2;
+          const cy = h / 2;
+          const prog = Math.min(1, elapsed / 2000);
+          // Central seed glow
+          const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 36 + prog * 28);
+          grad.addColorStop(0, "rgba(212, 175, 55, 0.95)");
+          grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 12 branching axons
+          const branchProg = Math.max(0, Math.min(1, (elapsed - 350) / 950));
+          const bloomProg = Math.max(0, Math.min(1, (elapsed - 1150) / 850));
+          for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
+            const len = Math.min(w, h) * 0.34 * branchProg;
+            const ex = cx + Math.cos(ang) * len;
+            const ey = cy + Math.sin(ang) * len;
+            ctx.strokeStyle = "rgba(201, 169, 98, 0.55)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.quadraticCurveTo(cx + Math.cos(ang + 0.25) * len * 0.5, cy + Math.sin(ang + 0.25) * len * 0.5, ex, ey);
+            ctx.stroke();
+            if (bloomProg > 0) {
+              ctx.fillStyle = "rgba(244, 236, 224, 0.85)";
+              ctx.beginPath();
+              ctx.arc(ex, ey, 3.5 * bloomProg, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      if (elapsed >= 2000 && entries.length > 0) {
+        markIntroComplete();
+        return;
+      }
+      if (elapsed >= 3000) {
+        setStillLoading(true);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVis);
+      try { sessionStorage.setItem(MAP_SEEN_SESSION_KEY, "1"); } catch { /* ignore */ }
+    };
+  }, [introDone, entries.length, markIntroComplete]);
+
+  // Handle focusParam deep link (#/map?focus=...) or QR ?pack= import
+  useEffect(() => {
+    if (!focusParam) return;
+    const match =
+      graph.nodeMap.get(focusParam) ??
+      graph.nodeMap.get(`entry:${focusParam}`) ??
+      graph.nodeMap.get(`pioneer:${focusParam}`) ??
+      graph.nodeMap.get(`sci:${focusParam}`);
+    if (match) {
+      setSelectedId(match.id);
+      setCamera((prev) => ({ ...prev, zoom: Math.max(prev.zoom, 1.65), panX: 0, panY: 0 }));
+    }
+  }, [focusParam, graph.nodeMap]);
+
+  useEffect(() => {
+    try {
+      const hash = window.location.hash;
+      const qIdx = hash.indexOf("?");
+      if (qIdx !== -1) {
+        const params = new URLSearchParams(hash.slice(qIdx + 1));
+        const packToken = params.get("pack");
+        if (packToken) {
+          const validIds = new Set(graph.nodeMap.keys());
+          const existingIds = new Set(userState.nodes.map((n) => n.id));
+          setImportPreview(decodeNeuralQrToken(packToken, validIds, existingIds));
+        }
+      }
+    } catch { /* ignore */ }
+    // Run once on mount for deep-linked QR pack
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Persist camera in sessionStorage for Browser Back
+  useEffect(() => {
+    try { sessionStorage.setItem(MAP_CAM_SESSION_KEY, JSON.stringify(camera)); } catch { /* ignore */ }
+  }, [camera]);
+
+  // Debounced ARIA live selection announcement
+  useEffect(() => {
+    if (!selectedId) return;
+    const n = graph.nodeMap.get(selectedId);
+    if (!n) return;
+    const timer = window.setTimeout(() => {
+      const deg = graph.neighbors.get(n.id)?.size ?? 0;
+      setLiveAnnouncement(`${n.label} — ${t(lang, "neuralMapConnections", { n: deg })}`);
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [selectedId, graph, lang]);
+
+  // Canvas render loop
+  useEffect(() => {
+    if (!introDone || listView) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (!spritesRef.current) spritesRef.current = createGlowSprites();
+
+    const drawFrame = () => {
+      const t0 = performance.now();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(300, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = "#0a0a0c";
+      ctx.fillRect(0, 0, w, h);
+
+      const effectiveCam: NeuralCamera = degradeLevel >= 2 ? { ...camera, mode: "2d" } : camera;
+      const frame = projectAndCullFrame(graph, effectiveCam, { width: w, height: h }, {
+        filter,
+        scienceFilter,
+        query,
+        selectedId,
+        focusMode,
+      });
+      projectedRef.current = frame.projected;
+
+      const focusNeighbors = selectedId ? graph.neighbors.get(selectedId) : undefined;
+
+      // Draw edges
+      for (const e of frame.edges) {
+        if (degradeLevel >= 2 && e.kind !== "taxonomy") continue;
+        const a = frame.projectedMap.get(e.from);
+        const b = frame.projectedMap.get(e.to);
+        if (!a || !b) continue;
+        const isFocusEdge =
+          !focusMode ||
+          !selectedId ||
+          e.from === selectedId ||
+          e.to === selectedId;
+        ctx.save();
+        ctx.globalAlpha = isFocusEdge ? (e.kind === "taxonomy" ? 0.28 : 0.55) : 0.06;
+        if (e.kind === "pioneer") {
+          ctx.strokeStyle = "#5ec2d6";
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+        } else if (e.kind === "related") {
+          ctx.strokeStyle = "#e5a93c";
+          ctx.setLineDash([2, 4]);
+          ctx.lineWidth = 1.0;
+        } else if (e.kind === "keepsake") {
+          ctx.strokeStyle = "#d88c9a";
+          ctx.lineWidth = 1.4;
+        } else if (e.kind === "user") {
+          ctx.strokeStyle = "#c87fd8";
+          ctx.lineWidth = 1.6;
+        } else {
+          ctx.strokeStyle = "#c9a962";
+          ctx.lineWidth = 1.2;
+        }
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        const mx = (a.sx + b.sx) * 0.5 + (b.sy - a.sy) * 0.06;
+        const my = (a.sy + b.sy) * 0.5 - (b.sx - a.sx) * 0.06;
+        ctx.quadraticCurveTo(mx, my, b.sx, b.sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw nodes with sprites + distinct non-hue shapes
+      const sprites = spritesRef.current!;
+      for (const p of frame.projected) {
+        const n = p.node;
+        const dimmed =
+          focusMode &&
+          selectedId &&
+          n.id !== selectedId &&
+          !focusNeighbors?.has(n.id);
+        ctx.save();
+        ctx.globalAlpha = dimmed ? 0.14 : 0.96;
+
+        const spriteKey =
+          n.kind === "science" ? "science"
+            : n.kind === "pioneer" ? "pioneer"
+              : n.kind === "user" ? "user"
+                : n.isKeepsake ? "keepsake"
+                  : n.isGem ? "gem"
+                    : n.entryType === "hadith" ? "hadith"
+                      : n.kind === "topic" ? "topic" : "ayah";
+
+        if (degradeLevel === 0 && sprites[spriteKey]) {
+          const sSize = p.r * 4.4;
+          ctx.drawImage(sprites[spriteKey], p.sx - sSize / 2, p.sy - sSize / 2, sSize, sSize);
+        }
+
+        const color =
+          spriteKey === "pioneer" ? "#5ec2d6"
+            : spriteKey === "user" ? "#c87fd8"
+              : spriteKey === "keepsake" ? "#e69aa7"
+                : spriteKey === "gem" ? "#ffb84d"
+                  : spriteKey === "hadith" ? "#5fd3a6"
+                    : spriteKey === "science" ? "#f5d97e" : "#d4af37";
+        ctx.fillStyle = color;
+
+        if (n.kind === "entry" && n.entryType === "hadith") {
+          // Diamond
+          ctx.beginPath();
+          ctx.moveTo(p.sx, p.sy - p.r);
+          ctx.lineTo(p.sx + p.r, p.sy);
+          ctx.lineTo(p.sx, p.sy + p.r);
+          ctx.lineTo(p.sx - p.r, p.sy);
+          ctx.closePath();
+          ctx.fill();
+        } else if (n.kind === "pioneer") {
+          // Hexagon
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = (k / 6) * Math.PI * 2;
+            const px = p.sx + Math.cos(ang) * p.r;
+            const py = p.sy + Math.sin(ang) * p.r;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (n.kind === "user") {
+          // Square
+          ctx.fillRect(p.sx - p.r, p.sy - p.r, p.r * 2, p.r * 2);
+        } else {
+          // Circle + optional outer ring for Gem/Selected
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (n.isGem || n.isPinned || n.id === selectedId) {
+            ctx.strokeStyle = n.id === selectedId ? "#ffffff" : "#ffb84d";
+            ctx.lineWidth = n.id === selectedId ? 2 : 1.2;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, p.r + 3.2, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Draw culled high-contrast labels
+      ctx.font = `500 11px Inter, Vazirmatn, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.direction = isRtl(lang) ? "rtl" : "ltr";
+      for (const p of frame.labels) {
+        const text = p.node.label.length > 26 ? `${p.node.label.slice(0, 25)}…` : p.node.label;
+        const tw = ctx.measureText(text).width;
+        const lx = p.sx + p.r + 6;
+        const ly = p.sy;
+        ctx.fillStyle = "rgba(10, 10, 12, 0.82)";
+        ctx.fillRect(lx - 4, ly - 9, tw + 8, 18);
+        ctx.fillStyle = p.node.id === selectedId ? "#ffffff" : "#f4ece0";
+        ctx.fillText(text, lx, ly);
+      }
+
+      ctx.restore();
+      const dt = performance.now() - t0;
+      if (dt > 24) {
+        slowFramesRef.current++;
+        if (slowFramesRef.current >= 3) {
+          slowFramesRef.current = 0;
+          setDegradeLevel((lvl) => (lvl < 2 ? ((lvl + 1) as 0 | 1 | 2) : lvl));
+        }
+      } else {
+        slowFramesRef.current = 0;
+      }
+    };
+
+    drawFrame();
+    const ro = new ResizeObserver(drawFrame);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  }, [introDone, listView, graph, camera, filter, scienceFilter, query, selectedId, focusMode, lang, degradeLevel]);
+
+  const selectedNode: NeuralNode | null = selectedId ? (graph.nodeMap.get(selectedId) ?? null) : null;
+  const selectedNeighbors = useMemo(() => {
+    if (!selectedNode) return [];
+    const ids = graph.neighbors.get(selectedNode.id);
+    if (!ids) return [];
+    return [...ids]
+      .map((id) => graph.nodeMap.get(id))
+      .filter((n): n is NeuralNode => Boolean(n))
+      .slice(0, 12);
+  }, [selectedNode, graph]);
+
+  const filteredListNodes = useMemo(
+    () =>
+      graph.nodes
+        .filter((n) => matchesFilter(n, filter, scienceFilter, query))
+        .slice(0, 120),
+    [graph.nodes, filter, scienceFilter, query],
+  );
+
+  const togglePin = (nodeId: string) => {
+    setPinnedIds((prev) => {
+      const next = prev.includes(nodeId)
+        ? prev.filter((x) => x !== nodeId)
+        : prev.length < MAX_PINS
+          ? [...prev, nodeId]
+          : prev;
+      savePinnedIds(next);
+      return next;
+    });
+  };
+
+  const openAddNodeModal = (prefillTargetId?: string, editNode?: NeuralNode) => {
+    setEditingNodeId(editNode ? editNode.id : null);
+    setNodeTitleInput(editNode ? editNode.label : "");
+    setNodeNoteInput(editNode ? (editNode.note ?? "") : "");
+    if (prefillTargetId) setNodeTargetId(prefillTargetId);
+    else if (!nodeTargetId && graph.nodes[0]) setNodeTargetId(graph.nodes[0].id);
+    setNodeTitleError(null);
+    setNodeModalOpen(true);
+  };
+
+  const handleSaveCustomNode = () => {
+    const check = validateNodeTitle(nodeTitleInput);
+    if (!check.ok) {
+      setNodeTitleError(t(lang, check.errorKey ?? "neuralMapNameErrorEmpty"));
+      return;
+    }
+    const cleanNote = sanitizePlainText(nodeNoteInput, 240);
+    setUserState((prev) => {
+      let next: UserNeuralState;
+      if (editingNodeId) {
+        next = {
+          nodes: prev.nodes.map((n) =>
+            n.id === editingNodeId ? { ...n, label: check.value, note: cleanNote } : n,
+          ),
+          edges: prev.edges,
+        };
+      } else {
+        const existing = new Set(prev.nodes.map((n) => n.id));
+        const id = makeUserNodeId(check.value, existing);
+        const target = nodeTargetId ? [nodeTargetId] : [];
+        next = {
+          nodes: [...prev.nodes, { id, label: check.value, note: cleanNote, targetIds: target, createdAt: Date.now() }],
+          edges: target.length > 0 ? [...prev.edges, { id: `ue:${id}->${target[0]}`, from: id, to: target[0] }] : prev.edges,
+        };
+        setSelectedId(id);
+      }
+      if (!saveUserNeuralState(next)) setStorageNotice(true);
+      return next;
+    });
+    setNodeModalOpen(false);
+    setShowHint(false);
+  };
+
+  const handleDeleteCustomNode = (nodeId: string) => {
+    setUserState((prev) => {
+      const next: UserNeuralState = {
+        nodes: prev.nodes.filter((n) => n.id !== nodeId),
+        edges: prev.edges.filter((e) => e.from !== nodeId && e.to !== nodeId),
+      };
+      saveUserNeuralState(next);
+      return next;
+    });
+    if (selectedId === nodeId) setSelectedId(null);
+  };
+
+  const openShareModal = async () => {
+    setShareModalOpen(true);
+    const pkg = buildNeuralSharePackage(userState, pinnedIds, { includeBookmarks });
+    const qrRes = encodeNeuralQrPayload(pkg, window.location.origin);
+    if ("overCap" in qrRes) {
+      setQrOverCap(true);
+      setQrDataUrl(null);
+    } else {
+      setQrOverCap(false);
+      setQrDataUrl(await generateNeuralQrDataUrl(qrRes.url));
+    }
+  };
+
+  useEffect(() => {
+    if (!shareModalOpen) return;
+    const pkg = buildNeuralSharePackage(userState, pinnedIds, { includeBookmarks });
+    const qrRes = encodeNeuralQrPayload(pkg, window.location.origin);
+    if ("overCap" in qrRes) {
+      setQrOverCap(true);
+      setQrDataUrl(null);
+    } else {
+      setQrOverCap(false);
+      generateNeuralQrDataUrl(qrRes.url).then(setQrDataUrl).catch(() => setQrDataUrl(null));
+    }
+  }, [includeBookmarks, shareModalOpen, userState, pinnedIds]);
+
+  // Canvas pointer/touch handlers
+  const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      pinchDist: null,
+    };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.lastX;
+    const dy = e.clientY - dragRef.current.lastY;
+    if (Math.hypot(e.clientX - dragRef.current.startX, e.clientY - dragRef.current.startY) > 6) {
+      dragRef.current.moved = true;
+      setShowHint(false);
+    }
+    dragRef.current.lastX = e.clientX;
+    dragRef.current.lastY = e.clientY;
+    if (!dragRef.current.moved) return;
+
+    setCamera((prev) =>
+      prev.mode === "2d" || e.shiftKey
+        ? { ...prev, panX: prev.panX + dx, panY: prev.panY + dy }
+        : {
+            ...prev,
+            yaw: prev.yaw + dx * 0.007,
+            pitch: Math.max(-1.2, Math.min(1.2, prev.pitch + dy * 0.007)),
+          },
+    );
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current.active) return;
+    const wasTap = !dragRef.current.moved;
+    dragRef.current.active = false;
+    if (wasTap && canvasRef.current) {
+      const rect = canvasRef.current.getBoundingClientRect();
+      const hit = hitTestProjected(projectedRef.current, e.clientX - rect.left, e.clientY - rect.top, 30);
+      setSelectedId(hit ? hit.node.id : null);
+      setShowHint(false);
+    }
+  };
+
+  const onWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? 0.9 : 1.11;
+    setCamera((prev) => ({ ...prev, zoom: Math.min(3.2, Math.max(0.45, prev.zoom * factor)) }));
+    setShowHint(false);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Escape") {
+      if (!introDone) { markIntroComplete(); return; }
+      if (selectedId) { setSelectedId(null); return; }
+      if (focusMode) { setFocusMode(false); return; }
+    }
+    if (e.key === "+" || e.key === "=") setCamera((c) => ({ ...c, zoom: Math.min(3.2, c.zoom * 1.15) }));
+    if (e.key === "-") setCamera((c) => ({ ...c, zoom: Math.max(0.45, c.zoom * 0.85) }));
+    if (e.key === "0") setCamera((c) => ({ ...c, yaw: 0.35, pitch: -0.18, zoom: 0.9, panX: 0, panY: 0 }));
+  };
+
+  const tonightWonder = useMemo(() => tonightThreePicks(entries, bookmarks, readIds)[0], [entries, bookmarks, readIds]);
+
+  return (
+    <section className="neural-view" aria-label={t(lang, "neuralMapTitle")} onKeyDown={onKeyDown}>
+      <div className="sr-only" aria-live="polite">{liveAnnouncement}</div>
+
+      {!introDone && (
+        <div className="neural-intro" role="dialog" aria-label={t(lang, "neuralMapTitle")}>
+          <button
+            type="button"
+            className="btn-outline-gold neural-intro__skip"
+            onClick={markIntroComplete}
+          >
+            {t(lang, "neuralMapSkip")}
+          </button>
+          <canvas ref={introCanvasRef} width={360} height={260} className="neural-intro__canvas" aria-hidden="true" />
+          <p className="neural-intro__stage">
+            {stillLoading
+              ? t(lang, "neuralMapStillLoading")
+              : introStage === 0
+                ? t(lang, "neuralMapLoadingStage1")
+                : introStage === 1
+                  ? t(lang, "neuralMapLoadingStage2")
+                  : t(lang, "neuralMapLoadingStage3")}
+          </p>
+          {stillLoading && (
+            <button
+              type="button"
+              className="btn-gold"
+              onClick={() => { setListView(true); markIntroComplete(); }}
+            >
+              {t(lang, "neuralMapOpenList")}
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="pioneers-nav-row">
+        <a className="link-gold" href={href.home}>{isRtl(lang) ? "→" : "←"} {t(lang, "navHome")}</a>
+        <div className="tonight-deck__actions">
+          <button
+            type="button"
+            className="chip is-active"
+            onClick={() => openAddNodeModal(selectedNode?.id)}
+          >
+            {t(lang, "neuralMapAddNode")}
+          </button>
+          <button type="button" className="chip" onClick={openShareModal}>
+            {t(lang, "neuralMapShareBtn")}
+          </button>
+          <label className="chip neural-file-label">
+            {t(lang, "neuralMapImportBtn")}
+            <input
+              type="file"
+              accept=".qscience,.json"
+              className="sr-only"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                file.text().then((txt) => {
+                  const validIds = new Set(graph.nodeMap.keys());
+                  const existingIds = new Set(userState.nodes.map((n) => n.id));
+                  setImportPreview(parseNeuralPack(txt, validIds, existingIds));
+                });
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+      </div>
+
+      <h1 className="lesson-title">{t(lang, "neuralMapTitle")}</h1>
+      <p className="muted">{t(lang, "neuralMapSub")}</p>
+
+      {storageNotice && (
+        <div className="panel pending-note" role="status">{t(lang, "neuralMapStorageResetNotice")}</div>
+      )}
+
+      {undoSnapshot && (
+        <div className="panel tonight-deck__head">
+          <button
+            type="button"
+            className="chip is-active"
+            onClick={() => {
+              setUserState(undoSnapshot.state);
+              setPinnedIds(undoSnapshot.pins);
+              saveUserNeuralState(undoSnapshot.state);
+              savePinnedIds(undoSnapshot.pins);
+              setUndoSnapshot(null);
+            }}
+          >
+            {t(lang, "neuralMapUndoImport")}
+          </button>
+        </div>
+      )}
+
+      {/* Search & Controls */}
+      <div className="neural-controls panel">
+        <div className="search-bar">
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={query}
+            placeholder={t(lang, "neuralMapSearchPlaceholder")}
+            aria-label={t(lang, "neuralMapSearchPlaceholder")}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <select
+            className="halaqah-input"
+            value={scienceFilter}
+            aria-label={t(lang, "taxonomyLabel", { n: taxonomy.sciences.length })}
+            onChange={(e) => setScienceFilter(e.target.value)}
+          >
+            <option value="all">{t(lang, "neuralMapFilterAll", { n: graph.census.totalBase })}</option>
+            {taxonomy.sciences.map((s) => (
+              <option key={s.id} value={s.id}>{scienceName(lang, s.id, s.name)}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-row">
+          {([
+            ["all", t(lang, "neuralMapFilterAll", { n: graph.nodes.length })],
+            ["ayah", t(lang, "filterAyahs")],
+            ["hadith", t(lang, "filterHadith")],
+            ["gems", t(lang, "neuralMapFilterGems")],
+            ["pioneers", t(lang, "pioneersTitle")],
+            ["keepsake", t(lang, "neuralMapFilterKeepsake")],
+            ["pinned", t(lang, "neuralMapFilterPinned", { n: fmtNum(lang, pinnedIds.length) as unknown as number })],
+            ["user", t(lang, "neuralMapFilterMyNodes", { n: fmtNum(lang, userState.nodes.length) as unknown as number })],
+          ] as [NeuralFilter, string][]).map(([val, label]) => (
+            <button
+              key={val}
+              type="button"
+              className={`filter-pill neural-target-btn${filter === val ? " is-active" : ""}`}
+              onClick={() => setFilter(val)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="tonight-deck__actions">
+          <button
+            type="button"
+            className={`chip neural-target-btn${listView ? " is-active" : ""}`}
+            aria-pressed={listView}
+            onClick={() => setListView((v) => !v)}
+          >
+            {listView ? t(lang, "neuralMapCanvasToggle") : t(lang, "neuralMapListToggle")}
+          </button>
+          <button
+            type="button"
+            className={`chip neural-target-btn${camera.mode === "2d" ? " is-active" : ""}`}
+            onClick={() => setCamera((c) => ({ ...c, mode: c.mode === "2d" ? "2.5d" : "2d" }))}
+          >
+            {camera.mode === "2d" ? t(lang, "neuralMapMode2D") : t(lang, "neuralMapMode25D")}
+          </button>
+          <button
+            type="button"
+            className={`chip neural-target-btn${focusMode ? " is-active" : ""}`}
+            aria-pressed={focusMode}
+            onClick={() => setFocusMode((f) => !f)}
+          >
+            {t(lang, "neuralMapFocusMode")}
+          </button>
+          <button
+            type="button"
+            className="chip neural-target-btn"
+            aria-label={t(lang, "neuralMapZoomIn")}
+            onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(3.2, c.zoom * 1.2) }))}
+          >+</button>
+          <button
+            type="button"
+            className="chip neural-target-btn"
+            aria-label={t(lang, "neuralMapZoomOut")}
+            onClick={() => setCamera((c) => ({ ...c, zoom: Math.max(0.45, c.zoom * 0.82) }))}
+          >−</button>
+          <button
+            type="button"
+            className="chip neural-target-btn"
+            onClick={() => setCamera((c) => ({ ...c, yaw: 0.35, pitch: -0.18, zoom: 0.9, panX: 0, panY: 0 }))}
+          >
+            {t(lang, "neuralMapResetView")}
+          </button>
+          <button
+            type="button"
+            className={`chip neural-target-btn${showLegend ? " is-active" : ""}`}
+            onClick={() => setShowLegend((v) => !v)}
+          >
+            {t(lang, "neuralMapLegend")}
+          </button>
+        </div>
+      </div>
+
+      {showLegend && (
+        <div className="panel neural-legend">
+          <div className="related-chips">
+            <span className="chip">{t(lang, "neuralMapLegendTaxonomy")}</span>
+            <span className="chip">{t(lang, "neuralMapLegendPioneer")}</span>
+            <span className="chip">{t(lang, "neuralMapLegendRelated")}</span>
+            <span className="chip">{t(lang, "neuralMapLegendKeepsake")}</span>
+            <span className="chip">{t(lang, "neuralMapLegendUser")}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Main Canvas Stage OR Accessible List Fallback */}
+      {listView ? (
+        <div className="panel neural-list-view" role="region" aria-label={t(lang, "neuralMapListToggle")}>
+          <ul className="pioneer-list">
+            {filteredListNodes.map((n) => (
+              <li key={n.id} className="neural-list-row">
+                <button
+                  type="button"
+                  className="link-gold neural-target-btn"
+                  onClick={() => setSelectedId(n.id)}
+                >
+                  <strong>{n.label}</strong>
+                </button>{" "}
+                <span className="muted">({n.subLabel})</span>
+                {n.href && (
+                  <>
+                    {" "}
+                    <a className="chip" href={n.href}>{t(lang, "neuralMapOpenInApp")}</a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className="neural-stage">
+          <canvas
+            ref={canvasRef}
+            className="neural-canvas"
+            tabIndex={0}
+            aria-label={t(lang, "neuralMapTitle")}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onWheel={onWheel}
+          />
+          {showHint && (
+            <div className="neural-hint-bar">
+              <span>{t(lang, "neuralMapHint")}</span>
+              <div className="tonight-deck__actions">
+                {tonightWonder && (
+                  <button
+                    type="button"
+                    className="chip is-active"
+                    onClick={() => {
+                      setSelectedId(`entry:${tonightWonder.id}`);
+                      setCamera((c) => ({ ...c, zoom: 1.7 }));
+                      setShowHint(false);
+                    }}
+                  >
+                    {t(lang, "neuralMapStarterFocus")}
+                  </button>
+                )}
+                {userState.nodes.length === 0 && (
+                  <button type="button" className="chip" onClick={() => openAddNodeModal()}>
+                    {t(lang, "neuralMapAddFirst")}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Preview Sheet */}
+      {selectedNode && (
+        <aside className="panel neural-sheet" role="dialog" aria-label={selectedNode.label}>
+          <div className="tonight-deck__head">
+            <span className="strength-badge">{selectedNode.kind}</span>
+            <button
+              type="button"
+              className="chip neural-target-btn"
+              onClick={() => setSelectedId(null)}
+            >
+              {t(lang, "neuralMapClose")}
+            </button>
+          </div>
+          <h2 className="daily-hero__title">{selectedNode.label}</h2>
+          <p className="muted">{selectedNode.subLabel}</p>
+          {selectedNode.grade && (
+            <p className="strength-badge strength-badge--grade">
+              {selectedNode.grade}{selectedNode.gradedBy ? ` · ${t(lang, "gradedBy", { scholar: selectedNode.gradedBy })}` : ""}
+            </p>
+          )}
+          {selectedNode.isGem && <p className="muted">{t(lang, "neuralMapGemAuraReason")}</p>}
+          {selectedNode.isKeepsake && <p className="muted">{t(lang, "neuralMapKeepsakeAuraReason")}</p>}
+          <p className="scope-line">{t(lang, "scopeLine")}</p>
+
+          <div className="tonight-deck__actions">
+            {selectedNode.href && (
+              <a className="btn-gold neural-target-btn" href={selectedNode.href}>
+                {t(lang, "neuralMapOpenInApp")}
+              </a>
+            )}
+            <button
+              type="button"
+              className={`btn-outline-gold neural-target-btn${pinnedSet.has(selectedNode.id) ? " is-active" : ""}`}
+              onClick={() => togglePin(selectedNode.id)}
+            >
+              {pinnedSet.has(selectedNode.id) ? t(lang, "neuralMapUnpin") : t(lang, "neuralMapPin")}
+            </button>
+            <button
+              type="button"
+              className="btn-outline-gold neural-target-btn"
+              onClick={() => openAddNodeModal(selectedNode.id)}
+            >
+              {t(lang, "neuralMapConnect")}
+            </button>
+            {selectedNode.kind === "user" && (
+              <>
+                <button
+                  type="button"
+                  className="chip neural-target-btn"
+                  onClick={() => openAddNodeModal(undefined, selectedNode)}
+                >
+                  {t(lang, "neuralMapSaveNode")}
+                </button>
+                <button
+                  type="button"
+                  className="chip neural-target-btn"
+                  onClick={() => handleDeleteCustomNode(selectedNode.id)}
+                >
+                  {t(lang, "neuralMapDeleteNode")}
+                </button>
+              </>
+            )}
+          </div>
+
+          {selectedNeighbors.length > 0 && (
+            <div className="related-chips">
+              {selectedNeighbors.map((nb) => (
+                <button
+                  key={nb.id}
+                  type="button"
+                  className="related-chip"
+                  onClick={() => setSelectedId(nb.id)}
+                >
+                  {nb.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </aside>
+      )}
+
+      {/* Custom Node Modal */}
+      {nodeModalOpen && (
+        <div className="panel neural-modal" role="dialog" aria-label={t(lang, "neuralMapAddNode")}>
+          <label htmlFor="neural-node-title">{t(lang, "neuralMapNodeNameLabel")}</label>
+          <input
+            id="neural-node-title"
+            type="text"
+            className="halaqah-input"
+            maxLength={80}
+            dir="auto"
+            value={nodeTitleInput}
+            aria-invalid={Boolean(nodeTitleError)}
+            aria-describedby={nodeTitleError ? "neural-title-err" : undefined}
+            onChange={(e) => { setNodeTitleInput(e.target.value); setNodeTitleError(null); }}
+          />
+          {nodeTitleError && <p id="neural-title-err" className="pending-note" role="alert">{nodeTitleError}</p>}
+
+          <label htmlFor="neural-node-note">{t(lang, "neuralMapNodeNoteLabel")}</label>
+          <textarea
+            id="neural-node-note"
+            className="halaqah-input"
+            maxLength={240}
+            dir="auto"
+            rows={2}
+            value={nodeNoteInput}
+            onChange={(e) => setNodeNoteInput(e.target.value)}
+          />
+
+          {!editingNodeId && (
+            <>
+              <label htmlFor="neural-node-target">{t(lang, "neuralMapNodeTargetLabel")}</label>
+              <select
+                id="neural-node-target"
+                className="halaqah-input"
+                value={nodeTargetId}
+                onChange={(e) => setNodeTargetId(e.target.value)}
+              >
+                {graph.nodes.slice(0, 80).map((n) => (
+                  <option key={n.id} value={n.id}>{n.label}</option>
+                ))}
+              </select>
+            </>
+          )}
+
+          <div className="tonight-deck__actions">
+            <button type="button" className="btn-gold" onClick={handleSaveCustomNode}>{t(lang, "neuralMapSaveNode")}</button>
+            <button type="button" className="chip" onClick={() => setNodeModalOpen(false)}>{t(lang, "neuralMapClose")}</button>
+          </div>
+        </div>
+      )}
+
+      {/* Share Pack Modal */}
+      {shareModalOpen && (
+        <div className="panel neural-modal" role="dialog" aria-label={t(lang, "neuralMapShareBtn")}>
+          <label className="chip">
+            <input
+              type="checkbox"
+              checked={includeBookmarks}
+              onChange={(e) => setIncludeBookmarks(e.target.checked)}
+            />{" "}
+            {t(lang, "neuralMapShareIncludePins", { n: pinnedIds.length })}
+          </label>
+          <p className="muted">
+            {t(lang, "neuralMapShareSummary", {
+              nodes: userState.nodes.length,
+              edges: userState.edges.length,
+              pins: includeBookmarks ? pinnedIds.length : 0,
+            })}
+          </p>
+          {qrOverCap ? (
+            <p className="pending-note">{t(lang, "neuralMapQrOverCap")}</p>
+          ) : (
+            qrDataUrl && <img src={qrDataUrl} alt="Neural Pack QR" width={200} height={200} className="halaqah-qr-img" />
+          )}
+          <div className="tonight-deck__actions">
+            <button
+              type="button"
+              className="btn-gold"
+              onClick={() => {
+                const pkg = buildNeuralSharePackage(userState, pinnedIds, { includeBookmarks });
+                const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "neural-map-pack.qscience";
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}
+            >
+              {t(lang, "neuralMapExportQscience")}
+            </button>
+            <button type="button" className="chip" onClick={() => setShareModalOpen(false)}>{t(lang, "neuralMapClose")}</button>
+          </div>
+        </div>
+      )}
+
+      {/* Import Preview Modal */}
+      {importPreview && (
+        <div className="panel neural-modal" role="dialog" aria-label={t(lang, "neuralMapImportBtn")}>
+          {!importPreview.ok ? (
+            <p className="pending-note" role="alert">{importPreview.error}</p>
+          ) : (
+            <>
+              <p>
+                {t(lang, "neuralMapImportPreview", {
+                  nodes: importPreview.nodes.length,
+                  edges: importPreview.edges.length,
+                  pins: importPreview.pinnedIds.length,
+                  dropped: importPreview.droppedInvalidEdges,
+                  conflicts: importPreview.conflicts,
+                })}
+              </p>
+              <div className="filter-row">
+                <button type="button" className={`filter-pill${importMode === "merge" ? " is-active" : ""}`} onClick={() => setImportMode("merge")}>
+                  {t(lang, "neuralMapImportMerge")}
+                </button>
+                <button type="button" className={`filter-pill${importMode === "replace" ? " is-active" : ""}`} onClick={() => setImportMode("replace")}>
+                  {t(lang, "neuralMapImportReplace")}
+                </button>
+              </div>
+              {importMode === "merge" && importPreview.conflicts > 0 && (
+                <div className="filter-row">
+                  <button type="button" className={`filter-pill${conflictPolicy === "keep-both" ? " is-active" : ""}`} onClick={() => setConflictPolicy("keep-both")}>
+                    {t(lang, "neuralMapConflictKeepBoth")}
+                  </button>
+                  <button type="button" className={`filter-pill${conflictPolicy === "skip" ? " is-active" : ""}`} onClick={() => setConflictPolicy("skip")}>
+                    {t(lang, "neuralMapConflictSkip")}
+                  </button>
+                  <button type="button" className={`filter-pill${conflictPolicy === "overwrite" ? " is-active" : ""}`} onClick={() => setConflictPolicy("overwrite")}>
+                    {t(lang, "neuralMapConflictOverwrite")}
+                  </button>
+                </div>
+              )}
+              <div className="tonight-deck__actions">
+                <button
+                  type="button"
+                  className="btn-gold"
+                  onClick={() => {
+                    if (importMode === "replace" && !window.confirm(t(lang, "neuralMapImportReplaceConfirm"))) return;
+                    const res = applyNeuralImport(userState, pinnedIds, importPreview, importMode, conflictPolicy);
+                    setUndoSnapshot({ state: res.undoState, pins: res.undoPins });
+                    setUserState(res.nextState);
+                    setPinnedIds(res.nextPins);
+                    saveUserNeuralState(res.nextState);
+                    savePinnedIds(res.nextPins);
+                    setImportPreview(null);
+                  }}
+                >
+                  {t(lang, "neuralMapApplyImport")}
+                </button>
+                <button type="button" className="chip" onClick={() => setImportPreview(null)}>{t(lang, "neuralMapClose")}</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

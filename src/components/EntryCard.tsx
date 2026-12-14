@@ -267,6 +267,9 @@ export function EntryCard({ entry, lang, related, bookmarked, onToggleBookmark, 
             <UiIcon name="check" size={16} /> {isRead ? t(lang, "markedRead") : t(lang, "markRead")}
           </button>
         )}
+        <a className="btn-outline-gold" href={href.map(`entry:${entry.id}`)}>
+          {t(lang, "neuralMapViewNode")}
+        </a>
         <a className="btn-outline-gold" href={href.shareCard(entry.id)}>
           <UiIcon name="share" size={16} /> {t(lang, "share")}
         </a>

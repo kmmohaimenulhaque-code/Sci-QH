@@ -121,6 +121,7 @@ export function PioneersView({ entries, lang, selectedId }: Props) {
           <p className="scope-line">{t(lang, "pioneersNote")}</p>
 
           <div className="tonight-deck__actions">
+            <a className="btn-gold" href={href.map(`pioneer:${selected.id}`)}>{t(lang, "neuralMapViewNode")}</a>
             <ShareImageButton
               className="btn-outline-gold"
               label={t(lang, "shareImage")}

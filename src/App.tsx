@@ -28,6 +28,7 @@ import { SearchView } from "./components/SearchView";
 import { HalaqahView } from "./components/HalaqahView";
 import { KeepsakeView } from "./components/KeepsakeView";
 const PioneersView = lazy(() => import("./components/PioneersView").then((m) => ({ default: m.PioneersView })));
+const NeuralMapView = lazy(() => import("./components/NeuralMapView").then((m) => ({ default: m.NeuralMapView })));
 import { applyDocumentTheme, persistTheme, storedTheme, type ThemeId } from "./lib/theme";
 import { LibraryView } from "./components/LibraryView";
 import { BrandMark, ScienceIcon, UiIcon } from "./components/icons";
@@ -197,6 +198,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <a className={`chip${route.name === "map" ? " is-active" : ""}`} href={href.map()}>{t(lang, "neuralMapTitle")}</a>
         <a className="icon-btn topbar-gear" href={href.settings} aria-label={t(lang, "navSettings")}>
           <UiIcon name="gear" size={22} />
         </a>
@@ -376,6 +378,14 @@ function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installe
           <RamadanArcBanner lang={lang} />
           <FridayTafakkurBanner entries={entries} lang={lang} />
           <DailyHero entries={entries} bookmarks={settings.bookmarks} readIds={readIds} lang={lang} onMarkRead={onMarkRead} />
+          <section className="panel neural-home-cta" aria-label={t(lang, "neuralMapTitle")}>
+            <div className="tonight-deck__head">
+              <div className="science-box__label">{t(lang, "neuralMapTitle")}</div>
+              <a className="btn-gold" href={href.map()}>{t(lang, "neuralMapOpen")}</a>
+            </div>
+            <p className="muted">{t(lang, "neuralMapSub")}</p>
+            <p className="scope-line">{t(lang, "scopeLine")}</p>
+          </section>
           <LesserKnownSignsSection entries={entries} lang={lang} />
           <ScienceGrid entries={entries} lang={lang} />
           <Shelves entries={entries} readIds={readIds} lang={lang}
@@ -563,14 +573,25 @@ function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installe
     case "settings":
       return <SettingsView settings={settings} onSettingsChange={onSettingsChange} pn={pn} theme={theme} onThemeChange={onThemeChange} />;
 
-    case "pioneers":
-      return <PioneersView entries={entries} lang={lang} selectedId={route.id} />;
-
     case "halaqah":
       return <HalaqahView entries={entries} lang={lang} token={route.token} />;
 
     case "keepsake":
       return <KeepsakeView entries={entries} readIds={readIds} lang={lang} theme={theme} onThemeChange={onThemeChange} />;
+
+    case "pioneers":
+      return (
+        <Suspense fallback={null}>
+          <PioneersView entries={entries} lang={lang} selectedId={route.id} />
+        </Suspense>
+      );
+
+    case "map":
+      return (
+        <Suspense fallback={<div className="panel">{t(lang, "loading")}</div>}>
+          <NeuralMapView entries={entries} lang={lang} focusParam={route.focus} readIds={readIds} bookmarks={settings.bookmarks} />
+        </Suspense>
+      );
 
     case "share": {
       const selection = selectShare(locale, entries, route, lang);
