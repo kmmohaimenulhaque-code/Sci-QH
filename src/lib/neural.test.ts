@@ -1,7 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
+import { APP_SPLASH_SEEN_KEY, shouldShowAppSplash } from "../components/AppSplash";
 import { bundledEntries } from "./taxonomy";
 import type { Entry } from "./types";
-import { LANGUAGES, t, type MsgKey } from "./i18n";
+import { LANGUAGES, isRtl, persistLang, storedLang, t, type MsgKey } from "./i18n";
+import { DEFAULT_SETTINGS, SETTINGS_MIRROR_KEY, getSettings, saveSettings } from "./store";
 import { parseHash } from "./router";
 import {
   ExtendedCorpusManager,
@@ -10,7 +14,12 @@ import {
   HARD_MAX_DRAWN_NODES,
   LOD_TIERS,
   MAX_LOADED_SHARDS,
+  applyWheelZoom,
   buildNeuralGraph,
+  hitTestProjected,
+  isDoubleTapHit,
+  mergeExtendedShardsIntoGraph,
+  nodeOscillationOffset,
   projectAndCullFrame,
   type NeuralEdge,
   type NeuralGraph,
@@ -24,10 +33,18 @@ import {
   applyNeuralImport,
   buildNeuralSharePackage,
   encodeNeuralQrPayload,
+  NEURAL_PINS_STORAGE_KEY,
+  NEURAL_PREFS_STORAGE_KEY,
+  loadNeuralMapPrefs,
+  loadPinnedIds,
   loadUserNeuralState,
   makeUserNodeId,
+  migrateLegacyNeuralStorage,
   parseNeuralPack,
   sanitizePlainText,
+  saveNeuralMapPrefs,
+  savePinnedIds,
+  saveUserNeuralState,
   validateNodeTitle,
 } from "./neural-user";
 
@@ -35,6 +52,12 @@ const entries = bundledEntries as Entry[];
 
 function ensureLocalStorageMock(): void {
   const store = new Map<string, string>();
+  if (typeof (globalThis as Record<string, unknown>).window === "undefined") {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: globalThis,
+    });
+  }
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
     value: {
@@ -322,6 +345,21 @@ describe("14-Language Completeness & Routing", () => {
       "neuralMapShareSummary",
       "neuralMapImportPreview",
       "neuralMapUndoImport",
+      "neuralMapFullscreenEnter",
+      "neuralMapFullscreenExit",
+      "neuralMapMotion",
+      "neuralMapBackdrop",
+      "neuralMapHint",
+      "neuralMapFullCorpus",
+      "neuralMapFullCorpusProgress",
+      "neuralMapFullCorpusCancel",
+      "neuralMapFullCorpusPartialFail",
+      "neuralMapFullCorpusRetry",
+      "neuralMapFullCorpusCaps",
+      "neuralMapFullCorpusDone",
+      "splashWelcome",
+      "splashLoading",
+      "neuralMapStorageQuotaNotice",
     ];
     expect(LANGUAGES).toHaveLength(14);
     for (const l of LANGUAGES) {
@@ -337,5 +375,313 @@ describe("14-Language Completeness & Routing", () => {
       name: "map",
       focus: "entry:phys-light-vision",
     });
+  });
+});
+
+describe("Fix Patch: Wheel Zoom, Double-Tap, and Reduced-Motion Oscillation", () => {
+  it("zooms toward cursor on wheel and ignores zero-delta / horizontal-only events", () => {
+    const cam0 = { yaw: 0.3, pitch: -0.2, zoom: 1.0, panX: 0, panY: 0, mode: "2.5d" as const };
+    expect(applyWheelZoom(cam0, 0, 200, 200, 400, 400)).toEqual(cam0);
+
+    const zoomedIn = applyWheelZoom(cam0, -100, 300, 200, 400, 400);
+    expect(zoomedIn.zoom).toBeGreaterThan(1.0);
+    expect(zoomedIn.zoom).toBeLessThanOrEqual(3.2);
+    // Zooming toward right-of-center (300 > 200) shifts panX left to keep cursor point anchored
+    expect(zoomedIn.panX).toBeLessThan(0);
+
+    const zoomedOut = applyWheelZoom({ ...cam0, zoom: 0.45 }, 120, 200, 200, 400, 400);
+    expect(zoomedOut.zoom).toBe(0.45);
+  });
+
+  it("detects double-tap within 320ms and 24px on the same node, rejecting drags and mismatched nodes", () => {
+    const t1 = { nodeId: "entry:a", ts: 1000, x: 100, y: 100 };
+    expect(isDoubleTapHit(t1, { nodeId: "entry:a", ts: 1200, x: 105, y: 104 })).toBe(true);
+    expect(isDoubleTapHit(t1, { nodeId: "entry:b", ts: 1150, x: 100, y: 100 })).toBe(false);
+    expect(isDoubleTapHit(t1, { nodeId: "entry:a", ts: 1400, x: 100, y: 100 })).toBe(false);
+    expect(isDoubleTapHit(t1, { nodeId: "entry:a", ts: 1150, x: 140, y: 100 })).toBe(false);
+  });
+
+  it("produces zero oscillation when reduced-motion/disabled and matches hit-test when enabled", () => {
+    expect(nodeOscillationOffset("entry:phys-light-vision", 1500, false)).toEqual({
+      dx: 0,
+      dy: 0,
+      rScale: 1,
+      glowAlpha: 1,
+    });
+
+    const o1 = nodeOscillationOffset("entry:phys-light-vision", 1500, true);
+    const o2 = nodeOscillationOffset("entry:astr-star-life", 1500, true);
+    expect(Math.abs(o1.dx)).toBeLessThanOrEqual(2.21);
+    expect(Math.abs(o1.dy)).toBeLessThanOrEqual(2.21);
+    expect(o1.dx).not.toBe(o2.dx);
+
+    const graph = buildNeuralGraph({
+      entries,
+      lang: "en",
+      locale: null,
+      pioneerLocale: null,
+      keepsakeIds: new Set(),
+      pinnedIds: new Set(),
+      userState: { nodes: [], edges: [] },
+    });
+    const frame = projectAndCullFrame(
+      graph,
+      { yaw: 0.35, pitch: -0.18, zoom: 1.2, panX: 0, panY: 0, mode: "2.5d" },
+      { width: 600, height: 500 },
+      { filter: "all", scienceFilter: "all", query: "", selectedId: null, focusMode: false, timeMs: 2500, oscillationEnabled: true },
+    );
+    const sample = frame.projected[0];
+    expect(sample).toBeDefined();
+    const hit = hitTestProjected(frame.projected, sample.sx, sample.sy, 10);
+    expect(hit?.node.id).toBe(sample.node.id);
+  });
+});
+
+describe("Fix2: Load Full Corpus Progressive Shards, Partial Failure & Cancel", () => {
+  it("loads shards progressively, tolerates partial failure, supports AbortSignal cancel, and preserves hard caps", async () => {
+    const mgr = new ExtendedCorpusManager(async (url) => {
+      if (url.includes("astronomy")) {
+        return new Response("Not Found", { status: 404 });
+      }
+      const sci = url.split("neural-shard-")[1].replace(".json", "");
+      return new Response(
+        JSON.stringify({
+          scienceId: sci,
+          nodes: [
+            {
+              id: `ext:${sci}:1`,
+              rawId: `${sci}-1`,
+              kind: "entry",
+              label: `Extended ${sci} Entry`,
+              subLabel: sci,
+              scienceId: sci,
+              x: 50,
+              y: 40,
+              z: 20,
+              radius: 4.5,
+              entryType: "ayah",
+            },
+          ],
+          edges: [{ id: `ee:${sci}:1`, from: `ext:${sci}:1`, to: `sci:${sci}`, kind: "taxonomy" }],
+          crossScienceStubs: [],
+        }),
+        { status: 200 },
+      );
+    });
+
+    const events: number[] = [];
+    const res = await mgr.loadShardsProgressively(["physics", "astronomy", "biology"], {
+      onProgress: (p) => events.push(p.attempted),
+    });
+
+    expect(events).toEqual([1, 2, 3]);
+    expect(res.cancelled).toBe(false);
+    expect(res.shards).toHaveLength(2);
+    expect(res.failed).toEqual(["astronomy"]);
+
+    const base = buildNeuralGraph({
+      entries,
+      lang: "en",
+      locale: null,
+      pioneerLocale: null,
+      keepsakeIds: new Set(),
+      pinnedIds: new Set(),
+      userState: { nodes: [], edges: [] },
+    });
+    const merged = mergeExtendedShardsIntoGraph(base, res.shards);
+    expect(merged.nodes.length).toBe(base.nodes.length + 2);
+    expect(merged.nodeMap.has("ext:physics:1")).toBe(true);
+
+    const frame = projectAndCullFrame(
+      merged,
+      { yaw: 0.35, pitch: -0.18, zoom: 1.6, panX: 0, panY: 0, mode: "2.5d" },
+      { width: 360, height: 520 },
+      { filter: "all", scienceFilter: "all", query: "Extended physics", selectedId: null, focusMode: false },
+    );
+    expect(frame.projected.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_NODES);
+    expect(frame.edges.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_EDGES);
+    expect(frame.labels.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_LABELS);
+    expect(frame.projected.some((p) => p.node.id === "ext:physics:1")).toBe(true);
+
+    // AbortSignal cancel stops immediately
+    const ac = new AbortController();
+    ac.abort();
+    const cancelledRes = await mgr.loadShardsProgressively(["physics", "biology"], { signal: ac.signal });
+    expect(cancelledRes.cancelled).toBe(true);
+    expect(cancelledRes.shards).toHaveLength(0);
+  });
+});
+
+describe("Fix3: App-Open Splash Session Gate & Real Generated Corpus Shards", () => {
+  it("shows AppSplash once per session via sessionStorage", () => {
+    const ss = new Map<string, string>();
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: {
+        getItem: (k: string) => ss.get(k) ?? null,
+        setItem: (k: string, v: string) => ss.set(k, String(v)),
+        removeItem: (k: string) => ss.delete(k),
+        clear: () => ss.clear(),
+        key: (i: number) => Array.from(ss.keys())[i] ?? null,
+        get length() {
+          return ss.size;
+        },
+      } satisfies Storage,
+    });
+
+    expect(shouldShowAppSplash()).toBe(true);
+    sessionStorage.setItem(APP_SPLASH_SEEN_KEY, "1");
+    expect(shouldShowAppSplash()).toBe(false);
+  });
+
+  it("loads and merges real generated public/data/neural-shard-physics.json onto the 725-node core", async () => {
+    const physicsPath = path.join(process.cwd(), "public/data/neural-shard-physics.json");
+    expect(fs.existsSync(physicsPath)).toBe(true);
+    const raw = fs.readFileSync(physicsPath, "utf8");
+
+    const mgr = new ExtendedCorpusManager(async (url) => {
+      if (url.includes("neural-shard-physics.json")) {
+        return new Response(raw, { status: 200 });
+      }
+      return new Response("Not Found", { status: 404 });
+    });
+
+    const res = await mgr.loadShardsProgressively(["physics"]);
+    expect(res.shards).toHaveLength(1);
+    expect(res.shards[0].nodes.length).toBe(96);
+
+    const base = buildNeuralGraph({
+      entries,
+      lang: "en",
+      locale: null,
+      pioneerLocale: null,
+      keepsakeIds: new Set(),
+      pinnedIds: new Set(),
+      userState: { nodes: [], edges: [] },
+    });
+    const merged = mergeExtendedShardsIntoGraph(base, res.shards);
+    expect(merged.nodes.length).toBe(725 + 96);
+
+    const frame = projectAndCullFrame(
+      merged,
+      { yaw: 0.35, pitch: -0.18, zoom: 1.3, panX: 0, panY: 0, mode: "2.5d" },
+      { width: 360, height: 520 },
+      { filter: "all", scienceFilter: "all", query: "", selectedId: null, focusMode: false },
+    );
+    expect(frame.projected.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_NODES);
+    expect(frame.edges.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_EDGES);
+    expect(frame.labels.length).toBeLessThanOrEqual(HARD_MAX_DRAWN_LABELS);
+  });
+});
+
+describe("Fix4: Durable Persistence Across Close/Reopen, Migration, Isolation & Quota Fallback", () => {
+  it("persists language (ar RTL + bn), settings, custom nodes/edges, pins, keepsake/notes, and map prefs across simulated reload", async () => {
+    // 1. Write user state before close
+    persistLang("ar");
+    await saveSettings({ ...DEFAULT_SETTINGS, lang: "ar", showExtendedTiers: true, bookmarks: ["phys-light-vision"] });
+    saveUserNeuralState({
+      nodes: [{ id: "user:rtl-1", label: "تأمل في النور", note: "ملاحظة", targetIds: ["entry:phys-light-vision"], createdAt: 1700000000000 }],
+      edges: [{ id: "ue:rtl-1", from: "user:rtl-1", to: "entry:phys-light-vision" }],
+    });
+    savePinnedIds(["entry:phys-light-vision", "user:rtl-1"]);
+    saveNeuralMapPrefs({
+      motionEnabled: false,
+      backdropEnabled: false,
+      fullCorpusOn: true,
+      filter: "gems",
+      scienceFilter: "physics",
+      focusMode: true,
+      camera: { yaw: 0.75, pitch: 0.12, zoom: 1.85, panX: 24, panY: -16, mode: "2d" },
+    });
+    localStorage.setItem("sci-qh-keepsake", JSON.stringify([{ id: "phys-light-vision", night: 3, addedDay: "2026-12-14" }]));
+    localStorage.setItem("sci-qh-notes", JSON.stringify({ "phys-light-vision": "My Ramadan note" }));
+
+    // 2. Simulate reopen: read fresh from storage
+    expect(storedLang()).toBe("ar");
+    expect(isRtl("ar")).toBe(true);
+    const reloadedSettings = await getSettings();
+    expect(reloadedSettings.lang).toBe("ar");
+    expect(reloadedSettings.showExtendedTiers).toBe(true);
+    expect(reloadedSettings.bookmarks).toEqual(["phys-light-vision"]);
+
+    const reloadedNodes = loadUserNeuralState();
+    expect(reloadedNodes.resetNotice).toBe(false);
+    expect(reloadedNodes.state.nodes).toHaveLength(1);
+    expect(reloadedNodes.state.nodes[0].label).toBe("تأمل في النور");
+    expect(reloadedNodes.state.edges).toHaveLength(1);
+
+    expect(loadPinnedIds()).toEqual(["entry:phys-light-vision", "user:rtl-1"]);
+
+    const reloadedPrefs = loadNeuralMapPrefs(false);
+    expect(reloadedPrefs.resetNotice).toBe(false);
+    expect(reloadedPrefs.prefs.fullCorpusOn).toBe(true);
+    expect(reloadedPrefs.prefs.motionEnabled).toBe(false);
+    expect(reloadedPrefs.prefs.backdropEnabled).toBe(false);
+    expect(reloadedPrefs.prefs.filter).toBe("gems");
+    expect(reloadedPrefs.prefs.scienceFilter).toBe("physics");
+    expect(reloadedPrefs.prefs.camera.zoom).toBe(1.85);
+    expect(JSON.parse(localStorage.getItem("sci-qh-keepsake")!)[0].night).toBe(3);
+    expect(JSON.parse(localStorage.getItem("sci-qh-notes")!)["phys-light-vision"]).toBe("My Ramadan note");
+
+    // Non-RTL language switch also survives reopen
+    persistLang("bn");
+    expect(storedLang()).toBe("bn");
+    expect(isRtl("bn")).toBe(false);
+  });
+
+  it("isolates corrupt keys without wiping other stores and migrates legacy keys forward", async () => {
+    persistLang("fa");
+    savePinnedIds(["entry:phys-light-vision"]);
+    localStorage.setItem(NEURAL_PREFS_STORAGE_KEY, "{corrupt-prefs");
+    localStorage.setItem(SETTINGS_MIRROR_KEY, "{corrupt-settings");
+
+    const prefsRes = loadNeuralMapPrefs(false);
+    expect(prefsRes.resetNotice).toBe(true);
+    expect(localStorage.getItem(NEURAL_PREFS_STORAGE_KEY)).toBeNull();
+    expect(storedLang()).toBe("fa");
+    expect(loadPinnedIds()).toEqual(["entry:phys-light-vision"]);
+
+    // Corrupting pins key resets only pins, leaving sci-qh-lang ("fa") untouched
+    localStorage.setItem(NEURAL_PINS_STORAGE_KEY, "{corrupt-pins");
+    expect(loadPinnedIds()).toEqual([]);
+    expect(localStorage.getItem(NEURAL_PINS_STORAGE_KEY)).toBeNull();
+    expect(storedLang()).toBe("fa");
+
+    // Legacy migration from sessionStorage camera & v0 user key
+    const ss = new Map<string, string>([
+      ["sci-qh-map-cam", JSON.stringify({ yaw: 0.9, pitch: 0.1, zoom: 2.1, panX: 12, panY: -8, mode: "2d" })],
+    ]);
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: {
+        getItem: (k: string) => ss.get(k) ?? null,
+        setItem: (k: string, v: string) => ss.set(k, String(v)),
+        removeItem: (k: string) => ss.delete(k),
+        clear: () => ss.clear(),
+        key: (i: number) => Array.from(ss.keys())[i] ?? null,
+        get length() { return ss.size; },
+      } satisfies Storage,
+    });
+    localStorage.setItem(
+      "sci-qh-neural-user-v0",
+      JSON.stringify({ nodes: [{ id: "user:legacy", label: "Legacy Node", note: "", targetIds: [], createdAt: 1 }], edges: [] }),
+    );
+    migrateLegacyNeuralStorage();
+    expect(loadNeuralMapPrefs(false).prefs.camera.zoom).toBe(2.1);
+    expect(loadUserNeuralState().state.nodes[0].id).toBe("user:legacy");
+  });
+
+  it("handles storage quota / private-mode write failures gracefully without throwing", () => {
+    const orig = globalThis.localStorage;
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        ...orig,
+        setItem: () => { throw new Error("QuotaExceededError"); },
+      },
+    });
+    expect(saveUserNeuralState({ nodes: [], edges: [] })).toBe(false);
+    expect(savePinnedIds(["entry:phys-light-vision"])).toBe(false);
+    expect(saveNeuralMapPrefs(loadNeuralMapPrefs(false).prefs)).toBe(false);
   });
 });

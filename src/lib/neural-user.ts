@@ -1,8 +1,27 @@
 import QRCode from "qrcode";
+import { kvGet, kvPut } from "./store";
 
 export const NEURAL_USER_STORAGE_KEY = "sci-qh-neural-user";
 export const NEURAL_PINS_STORAGE_KEY = "sci-qh-neural-pins";
+export const NEURAL_PREFS_STORAGE_KEY = "sci-qh-neural-prefs";
 export const NEURAL_LAYOUT_VERSION = 1;
+
+export interface NeuralMapPrefs {
+  motionEnabled: boolean;
+  backdropEnabled: boolean;
+  fullCorpusOn: boolean;
+  filter: string;
+  scienceFilter: string;
+  focusMode: boolean;
+  camera: {
+    yaw: number;
+    pitch: number;
+    zoom: number;
+    panX: number;
+    panY: number;
+    mode: "2.5d" | "2d";
+  };
+}
 
 export const MAX_USER_NODES = 100;
 export const MAX_USER_EDGES = 250;
@@ -135,19 +154,56 @@ export function loadUserNeuralState(): { state: UserNeuralState; resetNotice: bo
   }
 }
 
-export function saveUserNeuralState(state: UserNeuralState): boolean {
+export function migrateLegacyNeuralStorage(): void {
   try {
-    localStorage.setItem(
-      NEURAL_USER_STORAGE_KEY,
-      JSON.stringify({
-        nodes: state.nodes.slice(0, MAX_USER_NODES),
-        edges: state.edges.slice(0, MAX_USER_EDGES),
-      }),
-    );
+    if (!localStorage.getItem(NEURAL_USER_STORAGE_KEY)) {
+      const legacyUser = localStorage.getItem("sci-qh-neural-user-v0");
+      if (legacyUser) localStorage.setItem(NEURAL_USER_STORAGE_KEY, legacyUser);
+    }
+    if (!localStorage.getItem(NEURAL_PINS_STORAGE_KEY)) {
+      const legacyPins = localStorage.getItem("sci-qh-neural-pins-v0");
+      if (legacyPins) localStorage.setItem(NEURAL_PINS_STORAGE_KEY, legacyPins);
+    }
+    if (!localStorage.getItem(NEURAL_PREFS_STORAGE_KEY) && typeof sessionStorage !== "undefined") {
+      const legacyCam = sessionStorage.getItem("sci-qh-map-cam");
+      if (legacyCam) {
+        const cam = JSON.parse(legacyCam);
+        if (cam && typeof cam.zoom === "number") {
+          localStorage.setItem(NEURAL_PREFS_STORAGE_KEY, JSON.stringify({ camera: cam }));
+        }
+      }
+    }
+  } catch {
+    /* never wipe on migration error */
+  }
+}
+
+export function saveUserNeuralState(state: UserNeuralState): boolean {
+  const payload = {
+    nodes: state.nodes.slice(0, MAX_USER_NODES),
+    edges: state.edges.slice(0, MAX_USER_EDGES),
+  };
+  kvPut("neural-user-state", payload).catch(() => undefined);
+  try {
+    localStorage.setItem(NEURAL_USER_STORAGE_KEY, JSON.stringify(payload));
     return true;
   } catch {
     return false;
   }
+}
+
+export async function hydrateUserNeuralStateFromIdb(): Promise<UserNeuralState | null> {
+  try {
+    if (localStorage.getItem(NEURAL_USER_STORAGE_KEY)) return null;
+    const saved = await kvGet<UserNeuralState>("neural-user-state");
+    if (saved && Array.isArray(saved.nodes) && Array.isArray(saved.edges)) {
+      try { localStorage.setItem(NEURAL_USER_STORAGE_KEY, JSON.stringify(saved)); } catch { /* ignore */ }
+      return saved;
+    }
+  } catch {
+    /* ignore */
+  }
+  return null;
 }
 
 export function loadPinnedIds(): string[] {
@@ -155,15 +211,86 @@ export function loadPinnedIds(): string[] {
     const raw = localStorage.getItem(NEURAL_PINS_STORAGE_KEY);
     if (!raw) return [];
     const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr.filter((x): x is string => typeof x === "string").slice(0, MAX_PINS) : [];
+    if (!Array.isArray(arr)) {
+      localStorage.removeItem(NEURAL_PINS_STORAGE_KEY);
+      return [];
+    }
+    return arr.filter((x): x is string => typeof x === "string").slice(0, MAX_PINS);
   } catch {
+    try { localStorage.removeItem(NEURAL_PINS_STORAGE_KEY); } catch { /* ignore */ }
     return [];
   }
 }
 
 export function savePinnedIds(pins: string[]): boolean {
+  const deduped = [...new Set(pins)].slice(0, MAX_PINS);
+  kvPut("neural-pins", deduped).catch(() => undefined);
   try {
-    localStorage.setItem(NEURAL_PINS_STORAGE_KEY, JSON.stringify([...new Set(pins)].slice(0, MAX_PINS)));
+    localStorage.setItem(NEURAL_PINS_STORAGE_KEY, JSON.stringify(deduped));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function defaultNeuralMapPrefs(reducedMotion: boolean): NeuralMapPrefs {
+  return {
+    motionEnabled: !reducedMotion,
+    backdropEnabled: true,
+    fullCorpusOn: false,
+    filter: "all",
+    scienceFilter: "all",
+    focusMode: false,
+    camera: {
+      yaw: 0.35,
+      pitch: -0.18,
+      zoom: 0.9,
+      panX: 0,
+      panY: 0,
+      mode: reducedMotion ? "2d" : "2.5d",
+    },
+  };
+}
+
+export function loadNeuralMapPrefs(reducedMotion: boolean): { prefs: NeuralMapPrefs; resetNotice: boolean } {
+  const def = defaultNeuralMapPrefs(reducedMotion);
+  try {
+    const raw = localStorage.getItem(NEURAL_PREFS_STORAGE_KEY);
+    if (!raw) return { prefs: def, resetNotice: false };
+    const p = JSON.parse(raw) as Partial<NeuralMapPrefs>;
+    if (!p || typeof p !== "object") {
+      localStorage.removeItem(NEURAL_PREFS_STORAGE_KEY);
+      return { prefs: def, resetNotice: true };
+    }
+    const cam = p.camera && typeof p.camera === "object" ? p.camera : def.camera;
+    return {
+      prefs: {
+        motionEnabled: reducedMotion ? false : (typeof p.motionEnabled === "boolean" ? p.motionEnabled : def.motionEnabled),
+        backdropEnabled: typeof p.backdropEnabled === "boolean" ? p.backdropEnabled : def.backdropEnabled,
+        fullCorpusOn: typeof p.fullCorpusOn === "boolean" ? p.fullCorpusOn : def.fullCorpusOn,
+        filter: typeof p.filter === "string" ? p.filter : def.filter,
+        scienceFilter: typeof p.scienceFilter === "string" ? p.scienceFilter : def.scienceFilter,
+        focusMode: typeof p.focusMode === "boolean" ? p.focusMode : def.focusMode,
+        camera: {
+          yaw: typeof cam.yaw === "number" ? cam.yaw : def.camera.yaw,
+          pitch: typeof cam.pitch === "number" ? cam.pitch : def.camera.pitch,
+          zoom: typeof cam.zoom === "number" ? Math.min(3.2, Math.max(0.45, cam.zoom)) : def.camera.zoom,
+          panX: typeof cam.panX === "number" ? cam.panX : def.camera.panX,
+          panY: typeof cam.panY === "number" ? cam.panY : def.camera.panY,
+          mode: reducedMotion ? "2d" : cam.mode === "2d" ? "2d" : "2.5d",
+        },
+      },
+      resetNotice: false,
+    };
+  } catch {
+    try { localStorage.removeItem(NEURAL_PREFS_STORAGE_KEY); } catch { /* ignore */ }
+    return { prefs: def, resetNotice: true };
+  }
+}
+
+export function saveNeuralMapPrefs(prefs: NeuralMapPrefs): boolean {
+  try {
+    localStorage.setItem(NEURAL_PREFS_STORAGE_KEY, JSON.stringify(prefs));
     return true;
   } catch {
     return false;

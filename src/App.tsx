@@ -6,7 +6,7 @@ import {
   subcategoryCounts, taxonomy, topicCounts,
 } from "./lib/taxonomy";
 import {
-  ensureSeeded, getSettings, putEntries, saveSettings,
+  ensureSeeded, getSettings, putEntries, requestPersistentStorage, saveSettings,
   DEFAULT_SETTINGS, type Settings,
 } from "./lib/store";
 import { maybeAutoRefresh } from "./lib/quran";
@@ -27,6 +27,34 @@ import { usePrayerNotify, type PrayerNotifyState } from "./lib/usePrayerNotify";
 import { SearchView } from "./components/SearchView";
 import { HalaqahView } from "./components/HalaqahView";
 import { KeepsakeView } from "./components/KeepsakeView";
+import { AppSplash, shouldShowAppSplash } from "./components/AppSplash";
+
+function NeuralNetworkMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="neural-mark-svg"
+    >
+      <circle cx="12" cy="5" r="2.2" />
+      <circle cx="5.5" cy="15.5" r="2.2" />
+      <circle cx="18.5" cy="15.5" r="2.2" />
+      <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none" />
+      <line x1="12" y1="7.2" x2="12" y2="9.6" />
+      <line x1="7.4" y1="14.4" x2="10" y2="12.9" />
+      <line x1="16.6" y1="14.4" x2="14" y2="12.9" />
+      <line x1="7.7" y1="15.5" x2="16.3" y2="15.5" strokeOpacity="0.55" />
+    </svg>
+  );
+}
+
 const PioneersView = lazy(() => import("./components/PioneersView").then((m) => ({ default: m.PioneersView })));
 const NeuralMapView = lazy(() => import("./components/NeuralMapView").then((m) => ({ default: m.NeuralMapView })));
 import { applyDocumentTheme, persistTheme, storedTheme, type ThemeId } from "./lib/theme";
@@ -66,6 +94,7 @@ export default function App() {
   const locale = useLocaleContent(lang);
 
   useEffect(() => {
+    requestPersistentStorage().catch(() => undefined);
     (async () => {
       // Bulletproof shell: if IndexedDB stalls (old webview, corrupt DB),
       // fall back to bundled entries instead of an infinite loading screen.
@@ -123,6 +152,7 @@ export default function App() {
     saveSettings(next).catch(() => undefined);
   }, []);
 
+  const [showSplash, setShowSplash] = useState<boolean>(() => shouldShowAppSplash());
   const [readIds, markRead] = useReadIds();
   const [installedPacks, setInstalledPacks] = useState<string[]>([]);
   useEffect(() => {
@@ -181,6 +211,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {showSplash && <AppSplash lang={lang} onDone={() => setShowSplash(false)} />}
       <header className="topbar">
         <a className="brand" href={href.home}>
           <span className="brand-mark"><BrandMark size={28} /></span>
@@ -198,7 +229,7 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <a className={`chip${route.name === "map" ? " is-active" : ""}`} href={href.map()}>{t(lang, "neuralMapTitle")}</a>
+        <a className={`chip neural-pill-link${route.name === "map" ? " is-active" : ""}`} href={href.map()} aria-label={t(lang, "neuralMapTitle")}><NeuralNetworkMark size={16} /><span>{t(lang, "neuralMapTitle")}</span></a>
         <a className="icon-btn topbar-gear" href={href.settings} aria-label={t(lang, "navSettings")}>
           <UiIcon name="gear" size={22} />
         </a>
@@ -380,8 +411,18 @@ function RouteView({ route, entries, settings, pn, readIds, onMarkRead, installe
           <DailyHero entries={entries} bookmarks={settings.bookmarks} readIds={readIds} lang={lang} onMarkRead={onMarkRead} />
           <section className="panel neural-home-cta" aria-label={t(lang, "neuralMapTitle")}>
             <div className="tonight-deck__head">
-              <div className="science-box__label">{t(lang, "neuralMapTitle")}</div>
-              <a className="btn-gold" href={href.map()}>{t(lang, "neuralMapOpen")}</a>
+              <div className="science-box__label neural-home-label">
+                <NeuralNetworkMark size={18} />
+                <span>{t(lang, "neuralMapTitle")}</span>
+              </div>
+              <a
+                className="btn-gold neural-home-btn"
+                href={href.map()}
+                aria-label={`${t(lang, "neuralMapTitle")} — ${t(lang, "neuralMapOpen")}`}
+              >
+                <NeuralNetworkMark size={18} />
+                <span>{t(lang, "neuralMapOpen")}</span>
+              </a>
             </div>
             <p className="muted">{t(lang, "neuralMapSub")}</p>
             <p className="scope-line">{t(lang, "scopeLine")}</p>

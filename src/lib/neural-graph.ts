@@ -82,9 +82,80 @@ export interface ProjectedNode {
   node: NeuralNode;
   sx: number;
   sy: number;
+  baseSx: number;
+  baseSy: number;
   depth: number;
   scale: number;
   r: number;
+  glowAlpha: number;
+}
+
+export interface TapRecord {
+  nodeId: string;
+  ts: number;
+  x: number;
+  y: number;
+}
+
+export const DOUBLE_TAP_WINDOW_MS = 320;
+export const DOUBLE_TAP_MAX_DIST_PX = 24;
+
+/**
+ * Deterministic render-only sinusoidal breathing offset per node.
+ * Never mutates layout coordinates; returns zero offset when disabled (e.g. prefers-reduced-motion).
+ */
+export function nodeOscillationOffset(
+  nodeId: string,
+  timeMs: number,
+  enabled: boolean,
+): { dx: number; dy: number; rScale: number; glowAlpha: number } {
+  if (!enabled) return { dx: 0, dy: 0, rScale: 1, glowAlpha: 1 };
+  const phase = (hashSeed(`osc:${nodeId}`) / 0xffffffff) * Math.PI * 2;
+  return {
+    dx: Math.sin(timeMs * 0.0012 + phase) * 2.2,
+    dy: Math.cos(timeMs * 0.0010 + phase * 1.3) * 2.2,
+    rScale: 1 + 0.08 * Math.sin(timeMs * 0.002 + phase),
+    glowAlpha: 0.85 + 0.15 * Math.sin(timeMs * 0.002 + phase),
+  };
+}
+
+/**
+ * Cursor-centered wheel zoom (plain wheel or ctrl/meta pinch-wheel),
+ * ignoring horizontal deltaX drift so the page/canvas never scrolls horizontally.
+ */
+export function applyWheelZoom(
+  prev: NeuralCamera,
+  deltaY: number,
+  cursorX: number,
+  cursorY: number,
+  viewportW: number,
+  viewportH: number,
+): NeuralCamera {
+  if (!Number.isFinite(deltaY) || deltaY === 0) return prev;
+  const clampedDelta = Math.max(-160, Math.min(160, deltaY));
+  const factor = Math.exp(-clampedDelta * 0.0022);
+  const nextZoom = Math.min(3.2, Math.max(0.45, prev.zoom * factor));
+  if (nextZoom === prev.zoom) return prev;
+  const ratio = nextZoom / prev.zoom;
+  const dx = cursorX - viewportW * 0.5 - prev.panX;
+  const dy = cursorY - viewportH * 0.5 - prev.panY;
+  return {
+    ...prev,
+    zoom: nextZoom,
+    panX: prev.panX - dx * (ratio - 1),
+    panY: prev.panY - dy * (ratio - 1),
+  };
+}
+
+/**
+ * Check whether two clean taps on the same node fall within the double-tap window & distance.
+ */
+export function isDoubleTapHit(prev: TapRecord | null, next: TapRecord): boolean {
+  if (!prev) return false;
+  if (prev.nodeId !== next.nodeId) return false;
+  const dt = next.ts - prev.ts;
+  if (dt < 0 || dt > DOUBLE_TAP_WINDOW_MS) return false;
+  return Math.hypot(next.x - prev.x, next.y - prev.y) <= DOUBLE_TAP_MAX_DIST_PX;
 }
 
 export type NeuralFilter = "all" | "ayah" | "hadith" | "gems" | "pioneers" | "keepsake" | "pinned" | "user";
@@ -424,6 +495,8 @@ export function projectAndCullFrame(
     query: string;
     selectedId: string | null;
     focusMode: boolean;
+    timeMs?: number;
+    oscillationEnabled?: boolean;
   },
 ): {
   projected: ProjectedNode[];
@@ -463,18 +536,23 @@ export function projectAndCullFrame(
     const z2 = n.y * sinP + z1 * cosP;
 
     const persp = camera.mode === "2d" ? camera.zoom * 0.72 : (focal / Math.max(180, focal - z2)) * camera.zoom * 0.72;
-    const sx = cx + x1 * persp;
-    const sy = cy + y2 * persp;
+    const baseSx = cx + x1 * persp;
+    const baseSy = cy + y2 * persp;
 
-    if (sx < -60 || sx > width + 60 || sy < -60 || sy > height + 60) continue;
+    if (baseSx < -60 || baseSx > width + 60 || baseSy < -60 || baseSy > height + 60) continue;
 
+    const osc = nodeOscillationOffset(n.id, opts.timeMs ?? 0, Boolean(opts.oscillationEnabled));
+    const baseR = Math.max(2.4, n.radius * Math.min(1.6, Math.max(0.7, persp)));
     candidates.push({
       node: n,
-      sx,
-      sy,
+      sx: baseSx + osc.dx,
+      sy: baseSy + osc.dy,
+      baseSx,
+      baseSy,
       depth: z2,
       scale: persp,
-      r: Math.max(2.4, n.radius * Math.min(1.6, Math.max(0.7, persp))),
+      r: baseR * osc.rScale,
+      glowAlpha: osc.glowAlpha,
     });
   }
 
@@ -575,7 +653,7 @@ export class ExtendedCorpusManager {
   private loadedShards = new Map<string, ExtendedShardPayload>();
   private lruOrder: string[] = [];
 
-  constructor(private fetcher: (url: string) => Promise<Response> = (u) => fetch(u)) {}
+  constructor(private fetcher: (url: string, init?: RequestInit) => Promise<Response> = (u, init) => fetch(u, init)) {}
 
   async loadSearchIndex(): Promise<{ items: ExtendedSearchItem[]; degraded: boolean }> {
     if (this.searchIndex) return { items: this.searchIndex, degraded: false };
@@ -620,4 +698,130 @@ export class ExtendedCorpusManager {
   loadedShardIds(): string[] {
     return [...this.lruOrder];
   }
+
+  /**
+   * Progressively fetch extended per-science shards without blocking first paint.
+   * Respects AbortSignal and preserves already-loaded shards if some fail.
+   */
+  async loadShardsProgressively(
+    scienceIds: string[],
+    opts: {
+      signal?: AbortSignal;
+      onProgress?: (p: ShardLoadProgress) => void;
+    } = {},
+  ): Promise<{ shards: ExtendedShardPayload[]; failed: string[]; cancelled: boolean }> {
+    const shards: ExtendedShardPayload[] = [];
+    const failed: string[] = [];
+    let nodesLoaded = 0;
+    const total = scienceIds.length;
+
+    for (let i = 0; i < scienceIds.length; i++) {
+      if (opts.signal?.aborted) {
+        return { shards, failed, cancelled: true };
+      }
+      const scienceId = scienceIds[i];
+      try {
+        const res = await this.fetcher(`/data/neural-shard-${scienceId}.json`, { signal: opts.signal });
+        if (opts.signal?.aborted) {
+          return { shards, failed, cancelled: true };
+        }
+        if (!res.ok) {
+          failed.push(scienceId);
+        } else {
+          const payload = (await res.json()) as ExtendedShardPayload;
+          if (payload && Array.isArray(payload.nodes)) {
+            shards.push(payload);
+            nodesLoaded += payload.nodes.length;
+          } else {
+            failed.push(scienceId);
+          }
+        }
+      } catch {
+        if (opts.signal?.aborted) {
+          return { shards, failed, cancelled: true };
+        }
+        failed.push(scienceId);
+      }
+
+      opts.onProgress?.({
+        loaded: shards.length,
+        attempted: i + 1,
+        total,
+        nodesLoaded,
+        failed: [...failed],
+        done: i === scienceIds.length - 1,
+      });
+    }
+
+    return { shards, failed, cancelled: false };
+  }
+}
+
+export interface ShardLoadProgress {
+  loaded: number;
+  attempted: number;
+  total: number;
+  nodesLoaded: number;
+  failed: string[];
+  done: boolean;
+}
+
+/**
+ * Merge loaded extended-corpus shards onto the 725-node core graph without
+ * mutating base coordinates; per-frame LOD/hard caps still apply in projectAndCullFrame.
+ */
+export function mergeExtendedShardsIntoGraph(
+  base: NeuralGraph,
+  shards: ExtendedShardPayload[],
+): NeuralGraph {
+  if (shards.length === 0) return base;
+  const nodes = [...base.nodes];
+  const edges = [...base.edges];
+  const nodeMap = new Map(base.nodeMap);
+  const neighbors = new Map<string, Set<string>>();
+  for (const [k, v] of base.neighbors.entries()) {
+    neighbors.set(k, new Set(v));
+  }
+  const edgeKeys = new Set(base.edges.map((e) => `${e.from}|${e.to}|${e.kind}`));
+  let addedEntries = 0;
+
+  for (const shard of shards) {
+    for (const n of shard.nodes) {
+      if (nodeMap.has(n.id)) continue;
+      nodes.push(n);
+      nodeMap.set(n.id, n);
+      neighbors.set(n.id, new Set());
+      addedEntries++;
+    }
+    for (const e of shard.edges ?? []) {
+      if (!nodeMap.has(e.from) || !nodeMap.has(e.to)) continue;
+      const key = `${e.from}|${e.to}|${e.kind}`;
+      if (edgeKeys.has(key)) continue;
+      edgeKeys.add(key);
+      edges.push(e);
+      neighbors.get(e.from)?.add(e.to);
+      neighbors.get(e.to)?.add(e.from);
+    }
+    for (const stub of shard.crossScienceStubs ?? []) {
+      const target = `sci:${stub.toScienceId}`;
+      if (!nodeMap.has(stub.from) || !nodeMap.has(target)) continue;
+      const key = `${stub.from}|${target}|related`;
+      if (edgeKeys.has(key)) continue;
+      edgeKeys.add(key);
+      edges.push({ id: `stub:${stub.from}->${target}`, from: stub.from, to: target, kind: "related" });
+      neighbors.get(stub.from)?.add(target);
+      neighbors.get(target)?.add(stub.from);
+    }
+  }
+
+  return {
+    nodes,
+    edges,
+    nodeMap,
+    neighbors,
+    census: {
+      ...base.census,
+      entries: base.census.entries + addedEntries,
+    },
+  };
 }

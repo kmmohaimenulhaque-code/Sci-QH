@@ -15,11 +15,15 @@ import {
   decodeNeuralQrToken,
   encodeNeuralQrPayload,
   generateNeuralQrDataUrl,
+  hydrateUserNeuralStateFromIdb,
+  loadNeuralMapPrefs,
   loadPinnedIds,
   loadUserNeuralState,
   makeUserNodeId,
+  migrateLegacyNeuralStorage,
   parseNeuralPack,
   sanitizePlainText,
+  saveNeuralMapPrefs,
   savePinnedIds,
   saveUserNeuralState,
   validateNodeTitle,
@@ -29,14 +33,21 @@ import {
   type UserNeuralState,
 } from "../lib/neural-user";
 import {
+  ExtendedCorpusManager,
+  applyWheelZoom,
   buildNeuralGraph,
   hitTestProjected,
+  isDoubleTapHit,
   matchesFilter,
+  mergeExtendedShardsIntoGraph,
   projectAndCullFrame,
+  type ExtendedShardPayload,
   type NeuralCamera,
   type NeuralFilter,
   type NeuralNode,
   type ProjectedNode,
+  type ShardLoadProgress,
+  type TapRecord,
 } from "../lib/neural-graph";
 
 export const MAP_SEEN_SESSION_KEY = "sci-qh-map-seen";
@@ -114,17 +125,30 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
   const pioneerLocale = usePioneerLocale(lang);
   const reduced = useMemo(() => prefersReducedMotion(), []);
 
-  // Storage & User Graph state
-  const [{ state: initUser, resetNotice: initResetNotice }] = useState(() => loadUserNeuralState());
+  // Storage & User Graph state (migrates legacy keys once, corrupt-one-key safe)
+  const [{ initUser, initPrefs, initResetNotice }] = useState(() => {
+    migrateLegacyNeuralStorage();
+    const u = loadUserNeuralState();
+    const p = loadNeuralMapPrefs(reduced);
+    return { initUser: u.state, initPrefs: p.prefs, initResetNotice: u.resetNotice || p.resetNotice };
+  });
   const [userState, setUserState] = useState<UserNeuralState>(initUser);
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => loadPinnedIds());
   const [storageNotice, setStorageNotice] = useState<boolean>(initResetNotice);
+  const [quotaNotice, setQuotaNotice] = useState<boolean>(false);
   const [undoSnapshot, setUndoSnapshot] = useState<{ state: UserNeuralState; pins: string[] } | null>(null);
 
   const keepsakeIds = useMemo(() => new Set(loadKeepsakeItems().map((k) => k.id)), []);
   const pinnedSet = useMemo(() => new Set(pinnedIds), [pinnedIds]);
 
-  const graph = useMemo(
+  const [fullCorpusOn, setFullCorpusOn] = useState<boolean>(() => initPrefs.fullCorpusOn);
+  const [fullCorpusLoading, setFullCorpusLoading] = useState(false);
+  const [extendedShards, setExtendedShards] = useState<ExtendedShardPayload[]>([]);
+  const [corpusProgress, setCorpusProgress] = useState<ShardLoadProgress | null>(null);
+  const corpusMgrRef = useRef<ExtendedCorpusManager | null>(null);
+  const corpusAbortRef = useRef<AbortController | null>(null);
+
+  const baseGraph = useMemo(
     () =>
       buildNeuralGraph({
         entries,
@@ -138,6 +162,57 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
     [entries, lang, locale, pioneerLocale, keepsakeIds, pinnedSet, userState],
   );
 
+  const graph = useMemo(
+    () => (fullCorpusOn && extendedShards.length > 0 ? mergeExtendedShardsIntoGraph(baseGraph, extendedShards) : baseGraph),
+    [baseGraph, fullCorpusOn, extendedShards],
+  );
+
+  const startFullCorpusLoad = useCallback(() => {
+    corpusAbortRef.current?.abort();
+    const ac = new AbortController();
+    corpusAbortRef.current = ac;
+    if (!corpusMgrRef.current) corpusMgrRef.current = new ExtendedCorpusManager();
+    const scienceIds = taxonomy.sciences.map((s) => s.id);
+    setFullCorpusLoading(true);
+    setCorpusProgress({ loaded: 0, attempted: 0, total: scienceIds.length, nodesLoaded: 0, failed: [], done: false });
+
+    corpusMgrRef.current
+      .loadShardsProgressively(scienceIds, {
+        signal: ac.signal,
+        onProgress: (p) => {
+          setCorpusProgress(p);
+        },
+      })
+      .then((res) => {
+        if (ac.signal.aborted) return;
+        setExtendedShards(res.shards);
+        setFullCorpusLoading(false);
+      })
+      .catch(() => {
+        if (!ac.signal.aborted) setFullCorpusLoading(false);
+      });
+  }, []);
+
+  const stopFullCorpusLoad = useCallback(() => {
+    corpusAbortRef.current?.abort();
+    corpusAbortRef.current = null;
+    setFullCorpusLoading(false);
+  }, []);
+
+  const toggleFullCorpus = useCallback(() => {
+    if (fullCorpusOn) {
+      stopFullCorpusLoad();
+      setFullCorpusOn(false);
+      setExtendedShards([]);
+      setCorpusProgress(null);
+    } else {
+      setFullCorpusOn(true);
+      startFullCorpusLoad();
+    }
+  }, [fullCorpusOn, startFullCorpusLoad, stopFullCorpusLoad]);
+
+  useEffect(() => () => corpusAbortRef.current?.abort(), []);
+
   // Loading Screen state (2.0s floor / 3.0s ceiling, 0ms on repeat/reduced-motion)
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (reduced) return true;
@@ -147,16 +222,16 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
   const [stillLoading, setStillLoading] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
 
-  // UI & Filter state
+  // UI & Filter state (durable via localStorage sci-qh-neural-prefs)
   const [listView, setListView] = useState(false);
-  const [filter, setFilter] = useState<NeuralFilter>("all");
-  const [scienceFilter, setScienceFilter] = useState("all");
+  const [filter, setFilter] = useState<NeuralFilter>(() => initPrefs.filter as NeuralFilter);
+  const [scienceFilter, setScienceFilter] = useState(() => initPrefs.scienceFilter);
   const [query, setQuery] = useState("");
-  const [focusMode, setFocusMode] = useState(false);
+  const [focusMode, setFocusMode] = useState(() => initPrefs.focusMode);
   const [showLegend, setShowLegend] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [camera, setCamera] = useState<NeuralCamera>(() => loadSavedCamera(reduced));
+  const [camera, setCamera] = useState<NeuralCamera>(() => initPrefs.camera);
 
   // Modals: Add/Edit Node, Share Pack, Import Preview
   const [nodeModalOpen, setNodeModalOpen] = useState(false);
@@ -179,11 +254,19 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
   const [degradeLevel, setDegradeLevel] = useState<0 | 1 | 2>(0);
   const slowFramesRef = useRef(0);
 
+  const [motionEnabled, setMotionEnabled] = useState<boolean>(() => initPrefs.motionEnabled);
+  const [backdropEnabled, setBackdropEnabled] = useState<boolean>(() => initPrefs.backdropEnabled);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [cssFullscreen, setCssFullscreen] = useState<boolean>(false);
+  const [stageVisible, setStageVisible] = useState<boolean>(true);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const introCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const projectedRef = useRef<ProjectedNode[]>([]);
   const spritesRef = useRef<Record<string, HTMLCanvasElement> | null>(null);
+  const lastTapRef = useRef<TapRecord | null>(null);
   const dragRef = useRef<{
     active: boolean;
     moved: boolean;
@@ -319,10 +402,69 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Persist camera in sessionStorage for Browser Back
+  // Hydrate user nodes from IndexedDB if localStorage was empty
   useEffect(() => {
-    try { sessionStorage.setItem(MAP_CAM_SESSION_KEY, JSON.stringify(camera)); } catch { /* ignore */ }
-  }, [camera]);
+    hydrateUserNeuralStateFromIdb().then((idbState) => {
+      if (idbState && idbState.nodes.length > 0) {
+        setUserState((prev) => (prev.nodes.length === 0 ? idbState : prev));
+      }
+    }).catch(() => undefined);
+  }, []);
+
+  // Resume Load Full Corpus automatically if user left it ON before closing
+  useEffect(() => {
+    if (initPrefs.fullCorpusOn) {
+      startFullCorpusLoad();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Debounced write-through for durable Neural Map prefs + immediate flush on visibilitychange/pagehide
+  const latestPersistRef = useRef({
+    prefs: {
+      motionEnabled,
+      backdropEnabled,
+      fullCorpusOn,
+      filter,
+      scienceFilter,
+      focusMode,
+      camera,
+    },
+    userState,
+    pinnedIds,
+  });
+  latestPersistRef.current = {
+    prefs: { motionEnabled, backdropEnabled, fullCorpusOn, filter, scienceFilter, focusMode, camera },
+    userState,
+    pinnedIds,
+  };
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!saveNeuralMapPrefs(latestPersistRef.current.prefs)) setQuotaNotice(true);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [motionEnabled, backdropEnabled, fullCorpusOn, filter, scienceFilter, focusMode, camera]);
+
+  useEffect(() => {
+    const flushAll = () => {
+      const snap = latestPersistRef.current;
+      const ok1 = saveNeuralMapPrefs(snap.prefs);
+      const ok2 = saveUserNeuralState(snap.userState);
+      const ok3 = savePinnedIds(snap.pinnedIds);
+      if (!ok1 || !ok2 || !ok3) setQuotaNotice(true);
+    };
+    const onVis = () => {
+      if (document.hidden) flushAll();
+    };
+    window.addEventListener("pagehide", flushAll);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      flushAll();
+      window.removeEventListener("pagehide", flushAll);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
 
   // Debounced ARIA live selection announcement
   useEffect(() => {
@@ -336,14 +478,85 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
     return () => window.clearTimeout(timer);
   }, [selectedId, graph, lang]);
 
-  // Canvas render loop
+  // Sync native fullscreenchange
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active || cssFullscreen);
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, [cssFullscreen]);
+
+  const toggleFullscreen = useCallback(() => {
+    if (isFullscreen) {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      setCssFullscreen(false);
+      setIsFullscreen(false);
+      return;
+    }
+    const el = stageRef.current;
+    if (el && typeof el.requestFullscreen === "function") {
+      el.requestFullscreen()
+        .then(() => {
+          setCssFullscreen(false);
+          setIsFullscreen(true);
+        })
+        .catch(() => {
+          setCssFullscreen(true);
+          setIsFullscreen(true);
+        });
+    } else {
+      setCssFullscreen(true);
+      setIsFullscreen(true);
+    }
+  }, [isFullscreen]);
+
+  // Pause oscillation when stage is off-screen
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entriesList) => {
+        setStageVisible(entriesList[0]?.isIntersecting ?? true);
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [introDone, listView]);
+
+  // Non-passive native wheel listener so desktop wheel ONLY zooms (never scrolls page/horizontally)
+  useEffect(() => {
+    if (!introDone || listView) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      setCamera((prev) => applyWheelZoom(prev, e.deltaY, cx, cy, rect.width, rect.height));
+      setShowHint(false);
+    };
+    canvas.addEventListener("wheel", handleWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", handleWheel);
+  }, [introDone, listView]);
+
+  // Canvas render loop (with rhythmic per-node oscillation when enabled & visible)
   useEffect(() => {
     if (!introDone || listView) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (!spritesRef.current) spritesRef.current = createGlowSprites();
 
-    const drawFrame = () => {
+    let rafId = 0;
+    const oscActive = motionEnabled && !reduced && degradeLevel < 2 && stageVisible;
+
+    const drawFrame = (nowMs = performance.now()) => {
       const t0 = performance.now();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const rect = canvas.getBoundingClientRect();
@@ -358,8 +571,12 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = "#0a0a0c";
-      ctx.fillRect(0, 0, w, h);
+      if (backdropEnabled) {
+        ctx.clearRect(0, 0, w, h);
+      } else {
+        ctx.fillStyle = "#0a0a0c";
+        ctx.fillRect(0, 0, w, h);
+      }
 
       const effectiveCam: NeuralCamera = degradeLevel >= 2 ? { ...camera, mode: "2d" } : camera;
       const frame = projectAndCullFrame(graph, effectiveCam, { width: w, height: h }, {
@@ -368,6 +585,8 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
         query,
         selectedId,
         focusMode,
+        timeMs: nowMs,
+        oscillationEnabled: oscActive,
       });
       projectedRef.current = frame.projected;
 
@@ -435,8 +654,11 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
                       : n.kind === "topic" ? "topic" : "ayah";
 
         if (degradeLevel === 0 && sprites[spriteKey]) {
+          const prevAlpha = ctx.globalAlpha;
+          ctx.globalAlpha = prevAlpha * p.glowAlpha;
           const sSize = p.r * 4.4;
           ctx.drawImage(sprites[spriteKey], p.sx - sSize / 2, p.sy - sSize / 2, sSize, sSize);
+          ctx.globalAlpha = prevAlpha;
         }
 
         const color =
@@ -495,9 +717,9 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
       for (const p of frame.labels) {
         const text = p.node.label.length > 26 ? `${p.node.label.slice(0, 25)}…` : p.node.label;
         const tw = ctx.measureText(text).width;
-        const lx = p.sx + p.r + 6;
-        const ly = p.sy;
-        ctx.fillStyle = "rgba(10, 10, 12, 0.82)";
+        const lx = p.baseSx + p.r + 6;
+        const ly = p.baseSy;
+        ctx.fillStyle = "rgba(10, 10, 12, 0.88)";
         ctx.fillRect(lx - 4, ly - 9, tw + 8, 18);
         ctx.fillStyle = p.node.id === selectedId ? "#ffffff" : "#f4ece0";
         ctx.fillText(text, lx, ly);
@@ -516,11 +738,27 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
       }
     };
 
-    drawFrame();
-    const ro = new ResizeObserver(drawFrame);
+    drawFrame(performance.now());
+    const ro = new ResizeObserver(() => drawFrame(performance.now()));
     ro.observe(canvas);
-    return () => ro.disconnect();
-  }, [introDone, listView, graph, camera, filter, scienceFilter, query, selectedId, focusMode, lang, degradeLevel]);
+
+    const loop = (ts: number) => {
+      if (!document.hidden && oscActive) {
+        drawFrame(ts);
+      }
+      if (oscActive) {
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+    if (oscActive) {
+      rafId = requestAnimationFrame(loop);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [introDone, listView, graph, camera, filter, scienceFilter, query, selectedId, focusMode, lang, degradeLevel, motionEnabled, reduced, stageVisible, backdropEnabled, isFullscreen]);
 
   const selectedNode: NeuralNode | null = selectedId ? (graph.nodeMap.get(selectedId) ?? null) : null;
   const selectedNeighbors = useMemo(() => {
@@ -671,6 +909,14 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
     );
   };
 
+  const openNodeInApp = useCallback((node: NeuralNode) => {
+    if (node.href) {
+      window.location.hash = node.href;
+    } else if (node.kind === "user") {
+      openAddNodeModal(undefined, node);
+    }
+  }, []);
+
   const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dragRef.current.active) return;
     const wasTap = !dragRef.current.moved;
@@ -678,23 +924,39 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
     if (wasTap && canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect();
       const hit = hitTestProjected(projectedRef.current, e.clientX - rect.left, e.clientY - rect.top, 30);
-      setSelectedId(hit ? hit.node.id : null);
       setShowHint(false);
+      if (hit) {
+        setSelectedId(hit.node.id);
+        const tap: TapRecord = { nodeId: hit.node.id, ts: Date.now(), x: e.clientX, y: e.clientY };
+        if (isDoubleTapHit(lastTapRef.current, tap)) {
+          lastTapRef.current = null;
+          openNodeInApp(hit.node);
+        } else {
+          lastTapRef.current = tap;
+        }
+      } else {
+        setSelectedId(null);
+        lastTapRef.current = null;
+      }
     }
-  };
-
-  const onWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const factor = e.deltaY > 0 ? 0.9 : 1.11;
-    setCamera((prev) => ({ ...prev, zoom: Math.min(3.2, Math.max(0.45, prev.zoom * factor)) }));
-    setShowHint(false);
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === "Escape") {
       if (!introDone) { markIntroComplete(); return; }
+      if (cssFullscreen) { setCssFullscreen(false); setIsFullscreen(false); return; }
       if (selectedId) { setSelectedId(null); return; }
       if (focusMode) { setFocusMode(false); return; }
+    }
+    if (e.key === "Enter" && e.target === canvasRef.current) {
+      e.preventDefault();
+      if (selectedId) {
+        const current = graph.nodeMap.get(selectedId);
+        if (current) openNodeInApp(current);
+      } else if (projectedRef.current[0]) {
+        setSelectedId(projectedRef.current[0].node.id);
+      }
+      return;
     }
     if (e.key === "+" || e.key === "=") setCamera((c) => ({ ...c, zoom: Math.min(3.2, c.zoom * 1.15) }));
     if (e.key === "-") setCamera((c) => ({ ...c, zoom: Math.max(0.45, c.zoom * 0.85) }));
@@ -777,6 +1039,9 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
 
       {storageNotice && (
         <div className="panel pending-note" role="status">{t(lang, "neuralMapStorageResetNotice")}</div>
+      )}
+      {quotaNotice && (
+        <div className="panel pending-note" role="status">{t(lang, "neuralMapStorageQuotaNotice")}</div>
       )}
 
       {undoSnapshot && (
@@ -886,6 +1151,32 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
           >
             {t(lang, "neuralMapResetView")}
           </button>
+          {!reduced && (
+            <button
+              type="button"
+              className={`chip neural-target-btn${motionEnabled ? " is-active" : ""}`}
+              aria-pressed={motionEnabled}
+              onClick={() => setMotionEnabled((v) => !v)}
+            >
+              {t(lang, "neuralMapMotion")}
+            </button>
+          )}
+          <button
+            type="button"
+            className={`chip neural-target-btn${backdropEnabled ? " is-active" : ""}`}
+            aria-pressed={backdropEnabled}
+            onClick={() => setBackdropEnabled((v) => !v)}
+          >
+            {t(lang, "neuralMapBackdrop")}
+          </button>
+          <button
+            type="button"
+            className={`chip neural-target-btn${fullCorpusOn ? " is-active" : ""}`}
+            aria-pressed={fullCorpusOn}
+            onClick={toggleFullCorpus}
+          >
+            {t(lang, "neuralMapFullCorpus")}
+          </button>
           <button
             type="button"
             className={`chip neural-target-btn${showLegend ? " is-active" : ""}`}
@@ -895,6 +1186,47 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
           </button>
         </div>
       </div>
+
+      {fullCorpusOn && corpusProgress && (
+        <div className="panel neural-corpus-status" role="status" aria-live="polite">
+          <div className="neural-corpus-status__row">
+            <span>
+              {fullCorpusLoading
+                ? t(lang, "neuralMapFullCorpusProgress", {
+                    loaded: fmtNum(lang, corpusProgress.loaded) as unknown as number,
+                    total: fmtNum(lang, corpusProgress.total) as unknown as number,
+                    nodes: fmtNum(lang, corpusProgress.nodesLoaded) as unknown as number,
+                  })
+                : corpusProgress.failed.length > 0
+                  ? t(lang, "neuralMapFullCorpusPartialFail", {
+                      failed: fmtNum(lang, corpusProgress.failed.length) as unknown as number,
+                      total: fmtNum(lang, corpusProgress.total) as unknown as number,
+                      loaded: fmtNum(lang, corpusProgress.loaded) as unknown as number,
+                    })
+                  : t(lang, "neuralMapFullCorpusDone", {
+                      loaded: fmtNum(lang, corpusProgress.loaded) as unknown as number,
+                      total: fmtNum(lang, corpusProgress.total) as unknown as number,
+                      nodes: fmtNum(lang, corpusProgress.nodesLoaded) as unknown as number,
+                    })}
+            </span>
+            <div className="tonight-deck__actions">
+              {fullCorpusLoading && (
+                <button type="button" className="chip neural-target-btn" onClick={stopFullCorpusLoad}>
+                  {t(lang, "neuralMapFullCorpusCancel")}
+                </button>
+              )}
+              {!fullCorpusLoading && corpusProgress.failed.length > 0 && (
+                <button type="button" className="chip is-active neural-target-btn" onClick={startFullCorpusLoad}>
+                  {t(lang, "neuralMapFullCorpusRetry")}
+                </button>
+              )}
+            </div>
+          </div>
+          <p className="muted" style={{ margin: 0, fontSize: "0.82rem" }}>
+            {t(lang, "neuralMapFullCorpusCaps")}
+          </p>
+        </div>
+      )}
 
       {showLegend && (
         <div className="panel neural-legend">
@@ -933,7 +1265,33 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
           </ul>
         </div>
       ) : (
-        <div className="neural-stage">
+        <div ref={stageRef} className={`neural-stage${cssFullscreen ? " is-css-fullscreen" : ""}`}>
+          {backdropEnabled && <div className="neural-nebula" aria-hidden="true" />}
+          <button
+            type="button"
+            className="chip neural-target-btn neural-fs-btn"
+            aria-label={isFullscreen ? t(lang, "neuralMapFullscreenExit") : t(lang, "neuralMapFullscreenEnter")}
+            aria-pressed={isFullscreen}
+            onClick={toggleFullscreen}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {isFullscreen ? (
+                <>
+                  <polyline points="4 14 10 14 10 20" />
+                  <polyline points="20 10 14 10 14 4" />
+                  <line x1="14" y1="10" x2="21" y2="3" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </>
+              ) : (
+                <>
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </>
+              )}
+            </svg>
+          </button>
           <canvas
             ref={canvasRef}
             className="neural-canvas"
@@ -943,7 +1301,6 @@ export function NeuralMapView({ entries, lang, focusParam, readIds, bookmarks }:
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            onWheel={onWheel}
           />
           {showHint && (
             <div className="neural-hint-bar">

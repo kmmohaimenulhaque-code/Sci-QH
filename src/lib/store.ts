@@ -142,9 +142,56 @@ export async function putEntries(entries: Entry[]): Promise<void> {
   await tx.done;
 }
 
+export const SETTINGS_MIRROR_KEY = "sci-qh-settings-v1";
+
+function readSettingsMirror(): Partial<Settings> | undefined {
+  try {
+    const raw = window.localStorage.getItem(SETTINGS_MIRROR_KEY);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as Partial<Settings>;
+    return parsed && typeof parsed === "object" ? parsed : undefined;
+  } catch {
+    // Corrupt-one-key isolation: reset only SETTINGS_MIRROR_KEY, never clear other keys
+    try { window.localStorage.removeItem(SETTINGS_MIRROR_KEY); } catch { /* ignore */ }
+    return undefined;
+  }
+}
+
+function writeSettingsMirror(settings: Settings): boolean {
+  try {
+    window.localStorage.setItem(SETTINGS_MIRROR_KEY, JSON.stringify(settings));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function requestPersistentStorage(): Promise<boolean> {
+  try {
+    if (typeof navigator !== "undefined" && navigator.storage?.persist) {
+      return await navigator.storage.persist();
+    }
+  } catch {
+    /* ignore unsupported / private mode */
+  }
+  return false;
+}
+
+
 export async function getSettings(): Promise<Settings> {
-  if (!hasIDB) return memory.settings ?? { ...DEFAULT_SETTINGS };
-  const saved = (await (await db()).get("settings", "app")) as Partial<Settings> | undefined;
+  let saved: Partial<Settings> | undefined;
+  if (hasIDB) {
+    try {
+      saved = (await (await db()).get("settings", "app")) as Partial<Settings> | undefined;
+    } catch {
+      saved = undefined;
+    }
+  } else {
+    saved = memory.settings ?? undefined;
+  }
+  if (!saved) {
+    saved = readSettingsMirror();
+  }
   const merged: Settings = {
     ...DEFAULT_SETTINGS, ...(saved ?? {}),
     prayer: { ...DEFAULT_PRAYER_PREFS, ...(saved?.prayer ?? {}) },
@@ -161,8 +208,14 @@ export async function getSettings(): Promise<Settings> {
 
 export async function saveSettings(settings: Settings): Promise<void> {
   persistLang(settings.lang); // localStorage mirror for pre-paint dir/lang
-  if (!hasIDB) { memory.settings = settings; return; }
-  await (await db()).put("settings", settings, "app");
+  writeSettingsMirror(settings);
+  memory.settings = settings;
+  if (!hasIDB) return;
+  try {
+    await (await db()).put("settings", settings, "app");
+  } catch {
+    /* mirror in localStorage already written */
+  }
 }
 
 export function verseKey(surah: number, ayah: number, lang: Lang): string {
